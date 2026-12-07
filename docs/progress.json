@@ -1,0 +1,98 @@
+{
+  "current_phase": "0",
+  "phase_status": "REVIEWED_PENDING_PUSH",
+  "student": {
+    "name": "Võ Hữu Thắng",
+    "student_id": "23120355",
+    "class_or_cohort": null,
+    "deadline_moodle": null,
+    "deferred_by_student": [
+      "class_or_cohort",
+      "deadline_moodle"
+    ]
+  },
+  "api_selection": {
+    "status": "CONFIRMED",
+    "feature_selection_source": "HW02 report: scope statement only",
+    "old_cases_or_decisions_imported": false,
+    "nonduplicate_group_confirmed": true,
+    "apis": [
+      {
+        "id": "API-A",
+        "pool": "A",
+        "feature": "FR-04 Profile",
+        "method": "PUT",
+        "path": "/api/users/me"
+      },
+      {
+        "id": "API-B",
+        "pool": "B",
+        "feature": "FR-08 Checkout",
+        "method": "POST",
+        "path": "/api/checkout"
+      },
+      {
+        "id": "API-C",
+        "pool": "C",
+        "feature": "FR-15 Product update",
+        "method": "PUT",
+        "path": "/api/products/:id"
+      }
+    ]
+  },
+  "decisions": {
+    "sut_modification_allowed": false,
+    "commit_and_push_owner": "HUMAN",
+    "video_demo_selected": true,
+    "ci_strategy": "two verified passing cases -> add one verified bug case -> expand to full suite",
+    "ci_scope_disclosure_required": true
+  },
+  "human_actions_pending": [
+    "Push phase-00 commit when ready"
+  ],
+  "plan_source": {
+    "source_ordinal": 905,
+    "timestamp_utc": "2026-12-07T11:35:56.826Z",
+    "sha256_utf8": "4c6d6d157e069e9c1126ef28f53ca7a019465f7e68c552d3078c88c43bbbc7a3"
+  },
+  "baseline": {
+    "git_head": "70b2f6188bf7649ba368aabfe411bb4f8a96b2c3",
+    "sut_file_count": 66,
+    "manifest": "docs/sut-baseline.json"
+  },
+  "execution": {
+    "api_calls_made": false,
+    "dependencies_installed": false,
+    "sut_seeded_or_reset": false,
+    "test_cases_generated": 0,
+    "test_cases_executed": 0,
+    "ci_runs": 0
+  },
+  "phases": {
+    "0": "REVIEWED_PENDING_PUSH",
+    "1": "NOT_STARTED",
+    "2": "NOT_STARTED",
+    "3": "NOT_STARTED",
+    "4": "NOT_STARTED",
+    "5": "NOT_STARTED",
+    "final_submission": "NOT_STARTED"
+  },
+  "course_reading": {
+    "confirmed_by_student": true,
+    "source_message_id": "M001100",
+    "timestamp_utc": "2026-12-07T11:55:50.920Z"
+  },
+  "phase_00_review": {
+    "approved": true,
+    "source_message_id": "M001158",
+    "timestamp_utc": "2026-12-07T12:02:18.065Z",
+    "evidence": "docs/phase-00-review.json"
+  },
+  "phase_00_commit_authorization": {
+    "executor": "AI",
+    "delegated_by": "HUMAN",
+    "scope": "Phase 0 documents only",
+    "sha_source": "Git history; hash not embedded into the commit itself",
+    "push": false
+  }
+}

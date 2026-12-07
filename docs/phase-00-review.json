@@ -1,0 +1,25 @@
+{
+  "source_message": {
+    "message_id": "M001158",
+    "source_ordinal": 1158,
+    "turn_id": "01a25062-2010-7f90-8cee-3e6146c6232f",
+    "timestamp_utc": "2026-12-07T12:02:18.065Z",
+    "timestamp_local": "2026-12-07T19:02:18.065000+07:00",
+    "role": "user",
+    "phase": null,
+    "kind": "chat",
+    "content": [
+      {
+        "type": "input_text",
+        "text": "tôi đã review checklist rồi, và tôi agree với kế hoạch đó. Hãy commit giai đoạn 0 này cho tôi luôn.\n",
+        "sha256_utf8": "75ed942fa045a909058f01b9345338c1971ea39d85731e8cf9dd54b8850a1d86"
+      }
+    ]
+  },
+  "approved": [
+    "requirement checklist",
+    "execution plan"
+  ],
+  "local_commit_delegated_to": "AI",
+  "push_authorized_in_this_request": false
+}
