@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-07T17:48:26.593Z",
+  "finishedAt": "2026-12-07T17:48:34.518Z",
+  "executor": "AI delegated by student",
+  "command": [
+    "postman",
+    "collection",
+    "run",
+    "tools/environment-smoke.postman_collection.json",
+    "-e",
+    "tools/postman-environment.template.json",
+    "--no-report-events",
+    "--timeout-request",
+    "10000",
+    "--verbose"
+  ],
+  "exitCode": 0,
+  "error": null,
+  "collectionSha256": "951e1417e7986ea3c7efa244a0e2122f4988bfdae2aef14cf9ffefbb63fe480c",
+  "environmentSha256": "62950030b23414b554214ec28c8b48ab52e3b0f029b476473e3f53189de130c8",
+  "environmentContainsSessionTokens": false,
+  "replaces": "Mandatory Postman Desktop workspace-import check",
+  "formalHw06TestCasesCounted": 0,
+  "studentPerformedDesktopActions": false
+}

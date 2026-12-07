@@ -1,0 +1,97 @@
+{
+  "recordedAt": "2026-12-07T12:24:20.200Z",
+  "purpose": "Phase 1 environment verification; not assignment test execution",
+  "baseUrl": "http://127.0.0.1:3000",
+  "studentId": "23120355",
+  "versions": {
+    "node": "v24.20.0",
+    "npm": "11.19.0",
+    "postmanCli": "1.75.0",
+    "newman": "6.2.3",
+    "htmlReporter": "1.23.1",
+    "sqlite3": "6.0.1",
+    "sqliteLibrary": "3.52.0"
+  },
+  "repository": {
+    "defaultBranchRef": {
+      "name": "main"
+    },
+    "nameWithOwner": "vhthawng/software-testing-hw06",
+    "url": "https://github.com/vhthawng/software-testing-hw06",
+    "visibility": "PUBLIC"
+  },
+  "git": {
+    "localHead": "729f896f7c8e43a1bb69b17db1c003e00aad330a",
+    "originRefs": "729f896f7c8e43a1bb69b17db1c003e00aad330a\tHEAD\n729f896f7c8e43a1bb69b17db1c003e00aad330a\trefs/heads/main",
+    "phase0PresentOnOrigin": true
+  },
+  "source": {
+    "checkedFiles": 66,
+    "unchanged": true,
+    "revision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+    "acceptedRepresentations": "original audited worktree or exact upstream Git blob"
+  },
+  "runtime": {
+    "running": true,
+    "ready": true,
+    "instanceId": "c51c58d8-6a48-4e8d-abed-1c7e106f535a",
+    "resetOnStart": true,
+    "fixturesReused": true,
+    "prepareRunningServerRefused": true
+  },
+  "publicFixture": {
+    "users": {
+      "admin": {
+        "id": 1,
+        "role": "admin"
+      },
+      "userA": {
+        "id": 3,
+        "role": "user"
+      },
+      "userB": {
+        "id": 4,
+        "role": "user"
+      }
+    },
+    "categoryId": 1,
+    "targetProductId": 6,
+    "controlProductId": 7,
+    "cart": {
+      "owner": "userA",
+      "productId": 6,
+      "quantity": 2,
+      "nominalTotal": 200000
+    },
+    "ordersCreated": 0
+  },
+  "ignoreVerified": [
+    ".local/fixtures.private.json",
+    ".local/postman-environment.private.json",
+    ".local/sut/backend/database.sqlite",
+    "node_modules/newman/package.json",
+    "audit-evidence/backups/test.md"
+  ],
+  "publicCandidatesScannedForLiveFixtureTokens": 139,
+  "formalHw06TestCases": 0,
+  "infrastructureSmoke": {
+    "purpose": "Phase 1 infrastructure only",
+    "formalHw06TestCases": 0,
+    "executedAt": "2026-12-07T12:24:19.699Z",
+    "baseUrl": "http://127.0.0.1:3000",
+    "studentId": "23120355",
+    "requests": 1,
+    "assertions": 2,
+    "failures": 0,
+    "source": {
+      "checkedFiles": 66,
+      "unchanged": true,
+      "revision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+      "acceptedRepresentations": "original audited worktree or exact upstream Git blob"
+    }
+  },
+  "manualChecks": {
+    "postmanWorkspaceImport": "PENDING_STUDENT",
+    "screenshotStudentHeader": "PENDING_STUDENT_IN_TEST_EXECUTION_PHASE"
+  }
+}

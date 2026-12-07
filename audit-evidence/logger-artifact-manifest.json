@@ -1,0 +1,37 @@
+[
+  {
+    "path": ".agents/skills/ai-audit-log/SKILL.md",
+    "sha256": "b56a4697509a2f0fcd5f2ab1d470a3183e7f5e2311903ac7269631552fa4c276",
+    "bytes": 5071
+  },
+  {
+    "path": ".agents/skills/ai-audit-log/references/format.md",
+    "sha256": "2d76e3c9a1c2acc08de581686c4aa6f58bb5b81a371f6ff298d28fd4d2424140",
+    "bytes": 3496
+  },
+  {
+    "path": ".agents/skills/ai-audit-log/scripts/external_format.py",
+    "sha256": "9c093e8ff087be54616ae0247c7a95999e0cfd856884e3c34d1d909c43455a4f",
+    "bytes": 13835
+  },
+  {
+    "path": ".agents/skills/ai-audit-log/scripts/legacy_format.py",
+    "sha256": "ca73b4808479aa133075fbcbf30cd61e8bdcc4e0688c56fa0045601bdd5b7f04",
+    "bytes": 15350
+  },
+  {
+    "path": ".agents/skills/ai-audit-log/scripts/sync_audit.py",
+    "sha256": "b939f34325787c1bebde7edac0c4320fc383fa7b14ae848fd39760bf7a7c34d8",
+    "bytes": 6039
+  },
+  {
+    "path": ".agents/skills/ai-audit-log/scripts/test_sync_audit.py",
+    "sha256": "4d745ef09eb6316b95ec7be82d32f76acd2c0ab1b8241b6c6ab2f3eb5f0c8c68",
+    "bytes": 9735
+  },
+  {
+    "path": "AGENTS.md",
+    "sha256": "e355f30a6b36e4b14cd81b17862e5a888e44890e888f7eacf71408a5bca1d348",
+    "bytes": 1005
+  }
+]

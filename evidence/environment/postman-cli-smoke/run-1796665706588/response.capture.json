@@ -1,0 +1,15 @@
+{
+  "source": "Existing Postman CLI verbose stdout; no new API call",
+  "sourceStdout": "evidence/environment/postman-cli-smoke/run-1796665706588/console.stdout.txt",
+  "sourceStdoutSha256": "459f68a0d9f77c92da5b07eb723a04959685a8d60c3c03074d93e112e2a87b14",
+  "cliStartedAt": "2026-12-07T17:48:26.593Z",
+  "cliFinishedAt": "2026-12-07T17:48:34.518Z",
+  "request": "GET http://127.0.0.1:3000/api/products",
+  "statusCode": 200,
+  "statusText": "OK",
+  "responseTimeMs": 33,
+  "contentTypeObserved": "application/json",
+  "responseItems": 7,
+  "bodyDisplay": "JSON decoded from CLI body-panel lines and reformatted; not a byte-for-byte HTTP packet capture",
+  "originalHeadersFullyAvailable": false
+}

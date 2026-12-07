@@ -1,0 +1,24 @@
+{
+  "name": "hw06-api-testing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HW06 test tooling; the supplied EShop SUT remains unchanged",
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "env:prepare": "node tools/api-environment.mjs prepare",
+    "env:install": "npm ci --prefix .local/sut/backend",
+    "env:start": "node tools/api-environment.mjs start",
+    "env:status": "node tools/api-environment.mjs status",
+    "env:verify": "node tools/verify-environment.mjs",
+    "env:fixtures": "node tools/api-environment.mjs fixtures",
+    "env:smoke": "node tools/api-environment.mjs smoke",
+    "env:smoke:postman-cli": "node tools/run-postman-cli-smoke.mjs",
+    "env:stop": "node tools/api-environment.mjs stop",
+    "env:reset": "node tools/api-environment.mjs reset",
+    "env:verify-source": "node tools/api-environment.mjs verify-source"
+  },
+  "devDependencies": {
+    "newman": "6.2.3",
+    "newman-reporter-htmlextra": "1.23.1"
+  }
+}

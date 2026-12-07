@@ -1,0 +1,133 @@
+[
+  {
+    "program": "node.exe",
+    "args": [
+      "tools/api-environment.mjs",
+      "status"
+    ],
+    "stdout": "{\n  \"running\": true,\n  \"ready\": true,\n  \"pid\": 24780,\n  \"baseUrl\": \"http://127.0.0.1:3000\",\n  \"source\": {\n    \"checkedFiles\": 66,\n    \"unchanged\": true,\n    \"revision\": \"85af3ba875c88283615e22cb108f13e2fccaf0e9\",\n    \"acceptedRepresentations\": \"original audited worktree or exact upstream Git blob\"\n  }\n}\n",
+    "exitCode": 0
+  },
+  {
+    "program": "node.exe",
+    "args": [
+      "tools/api-environment.mjs",
+      "fixtures"
+    ],
+    "stdout": "{\n  \"reused\": true,\n  \"instanceId\": \"c51c58d8-6a48-4e8d-abed-1c7e106f535a\",\n  \"public\": {\n    \"users\": {\n      \"admin\": {\n        \"id\": 1,\n        \"role\": \"admin\"\n      },\n      \"userA\": {\n        \"id\": 3,\n        \"role\": \"user\"\n      },\n      \"userB\": {\n        \"id\": 4,\n        \"role\": \"user\"\n      }\n    },\n    \"categoryId\": 1,\n    \"targetProductId\": 6,\n    \"controlProductId\": 7,\n    \"cart\": {\n      \"owner\": \"userA\",\n      \"productId\": 6,\n      \"quantity\": 2,\n      \"nominalTotal\": 200000\n    },\n    \"ordersCreated\": 0\n  }\n}\n",
+    "exitCode": 0
+  },
+  {
+    "program": "node.exe",
+    "args": [
+      "tools/api-environment.mjs",
+      "fixtures"
+    ],
+    "stdout": "{\n  \"reused\": true,\n  \"instanceId\": \"c51c58d8-6a48-4e8d-abed-1c7e106f535a\",\n  \"public\": {\n    \"users\": {\n      \"admin\": {\n        \"id\": 1,\n        \"role\": \"admin\"\n      },\n      \"userA\": {\n        \"id\": 3,\n        \"role\": \"user\"\n      },\n      \"userB\": {\n        \"id\": 4,\n        \"role\": \"user\"\n      }\n    },\n    \"categoryId\": 1,\n    \"targetProductId\": 6,\n    \"controlProductId\": 7,\n    \"cart\": {\n      \"owner\": \"userA\",\n      \"productId\": 6,\n      \"quantity\": 2,\n      \"nominalTotal\": 200000\n    },\n    \"ordersCreated\": 0\n  }\n}\n",
+    "exitCode": 0
+  },
+  {
+    "program": "gh",
+    "args": [
+      "repo",
+      "view",
+      "vhthawng/software-testing-hw06",
+      "--json",
+      "nameWithOwner,visibility,url,defaultBranchRef"
+    ],
+    "stdout": "{\"defaultBranchRef\":{\"name\":\"main\"},\"nameWithOwner\":\"vhthawng/software-testing-hw06\",\"url\":\"https://github.com/vhthawng/software-testing-hw06\",\"visibility\":\"PUBLIC\"}\n",
+    "exitCode": 0
+  },
+  {
+    "program": "git",
+    "args": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "stdout": "729f896f7c8e43a1bb69b17db1c003e00aad330a\n",
+    "exitCode": 0
+  },
+  {
+    "program": "git",
+    "args": [
+      "ls-remote",
+      "origin",
+      "HEAD",
+      "refs/heads/main"
+    ],
+    "stdout": "729f896f7c8e43a1bb69b17db1c003e00aad330a\tHEAD\n729f896f7c8e43a1bb69b17db1c003e00aad330a\trefs/heads/main\n",
+    "exitCode": 0
+  },
+  {
+    "program": "git",
+    "args": [
+      "check-ignore",
+      "--",
+      ".local/fixtures.private.json",
+      ".local/postman-environment.private.json",
+      ".local/sut/backend/database.sqlite",
+      "node_modules/newman/package.json",
+      "audit-evidence/backups/test.md"
+    ],
+    "stdout": ".local/fixtures.private.json\n.local/postman-environment.private.json\n.local/sut/backend/database.sqlite\nnode_modules/newman/package.json\naudit-evidence/backups/test.md\n",
+    "exitCode": 0
+  },
+  {
+    "program": "node.exe",
+    "args": [
+      "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+      "--version"
+    ],
+    "stdout": "11.19.0\n",
+    "exitCode": 0
+  },
+  {
+    "program": "postman",
+    "args": [
+      "--version"
+    ],
+    "stdout": "1.75.0\n",
+    "exitCode": 0
+  },
+  {
+    "program": "node.exe",
+    "args": [
+      "tools/api-environment.mjs",
+      "smoke"
+    ],
+    "stdout": "newman\n\nHW06 infrastructure smoke — not the assignment test suite\n\n→ INFRA-01: backend GET products handshake\n  ┌\n  │ 'INFRA X-Student-Id:', '23120355'\n  └\n  GET http://127.0.0.1:3000/api/products [200 OK, 1.47kB, 64ms]\n  √  Infrastructure endpoint responds\n  √  JSON transport is readable\n\n┌─────────────────────────┬──────────────────┬──────────────────┐\n│                         │         executed │           failed │\n├─────────────────────────┼──────────────────┼──────────────────┤\n│              iterations │                1 │                0 │\n├─────────────────────────┼──────────────────┼──────────────────┤\n│                requests │                1 │                0 │\n├─────────────────────────┼──────────────────┼──────────────────┤\n│            test-scripts │                1 │                0 │\n├─────────────────────────┼──────────────────┼──────────────────┤\n│      prerequest-scripts │                1 │                0 │\n├─────────────────────────┼──────────────────┼──────────────────┤\n│              assertions │                2 │                0 │\n├─────────────────────────┴──────────────────┴──────────────────┤\n│ total run duration: 167ms                                     │\n├───────────────────────────────────────────────────────────────┤\n│ total data received: 1.2kB (approx)                           │\n├───────────────────────────────────────────────────────────────┤\n│ average response time: 64ms [min: 64ms, max: 64ms, s.d.: 0µs] │\n└───────────────────────────────────────────────────────────────┘\n{\n  \"infrastructureRequests\": 1,\n  \"assertions\": 2,\n  \"failures\": 0,\n  \"reports\": \"evidence/environment/\"\n}\n",
+    "exitCode": 0
+  },
+  {
+    "program": "git",
+    "args": [
+      "ls-files",
+      "--cached",
+      "-z"
+    ],
+    "stdout": "2026.HW06.API Testing_En.pdf\u0000README.md\u0000docs/HW06-PLAN.md\u0000docs/phase-00-review.json\u0000docs/phase-00-scope.md\u0000docs/progress.json\u0000docs/requirements-checklist.md\u0000docs/sut-baseline.json\u0000",
+    "exitCode": 0
+  },
+  {
+    "program": "git",
+    "args": [
+      "ls-files",
+      "--others",
+      "--exclude-standard",
+      "-z"
+    ],
+    "stdout": ".agents/skills/ai-audit-log/SKILL.md\u0000.agents/skills/ai-audit-log/references/format.md\u0000.agents/skills/ai-audit-log/scripts/external_format.py\u0000.agents/skills/ai-audit-log/scripts/legacy_format.py\u0000.agents/skills/ai-audit-log/scripts/sync_audit.py\u0000.agents/skills/ai-audit-log/scripts/test_sync_audit.py\u0000.agents/skills/api-test-generator/SKILL.md\u0000.agents/skills/api-test-generator/references/contract.md\u0000.agents/skills/api-test-generator/references/review-and-export.md\u0000.agents/skills/api-test-generator/references/workflow.md\u0000.agents/skills/decision-table-testing/SKILL.md\u0000.agents/skills/decision-table-testing/references/method.md\u0000.agents/skills/domain-testing/SKILL.md\u0000.agents/skills/domain-testing/references/boundary-rules.md\u0000.agents/skills/domain-testing/references/domain-types.md\u0000.agents/skills/domain-testing/references/report-template.md\u0000.agents/skills/domain-testing/references/risk-based-testing.md\u0000.agents/skills/response-schema-testing/SKILL.md\u0000.agents/skills/response-schema-testing/references/schema-rules.md\u0000.agents/skills/security-testing/SKILL.md\u0000.agents/skills/security-testing/references/analysis-guide.md\u0000.agents/skills/state-transition-testing/SKILL.md\u0000.agents/skills/state-transition-testing/references/method.md\u0000.gitattributes\u0000.gitignore\u0000.gitmodules\u0000AGENTS.md\u0000AI-Audit-Report.md\u0000audit-evidence/artifact-manifest.json\u0000audit-evidence/attachments/image-9c071236c3f894d46e0abbe89604e28b3ce872cb0970b3097deedd02df7701f8.png\u0000audit-evidence/checks.md\u0000audit-evidence/conversation-records.json\u0000audit-evidence/conversation.jsonl\u0000audit-evidence/conversation.md\u0000audit-evidence/live-conversation.md\u0000audit-evidence/logger-artifact-manifest.json\u0000audit-evidence/logger-outputs.md\u0000audit-evidence/logger-validation.json\u0000audit-evidence/logger-validation.txt\u0000audit-evidence/phase-00-artifact-manifest.json\u0000audit-evidence/phase-00-commit.json\u0000audit-evidence/phase-00-outputs.md\u0000audit-evidence/phase-00-reading-update.json\u0000audit-evidence/phase-00-reading-update.md\u0000audit-evidence/skill-outputs.md\u0000audit-evidence/student-review.json\u0000audit-evidence/student-review.md\u0000audit-evidence/sync-manifest.json\u0000audit-evidence/verdict-update.json\u0000docs/sut-revision.json\u0000eshop-sut/\u0000evidence/environment/newman-smoke-console.txt\u0000evidence/environment/newman-smoke.html\u0000evidence/environment/newman-smoke.json\u0000evidence/environment/smoke-summary.json\u0000package-lock.json\u0000package.json\u0000resources/S05_Decision Table Testing.pdf\u0000resources/S06.1_State Transition Tesing.pdf\u0000template/[AI-02] - FIT@HCMUS - AI Audit Report_Vn.md\u0000test-diagram.excalidraw\u0000test-diagram.png\u0000tools/api-environment.mjs\u0000tools/environment-smoke.postman_collection.json\u0000tools/postman-environment.template.json\u0000tools/verify-environment.mjs\u0000",
+    "exitCode": 0
+  },
+  {
+    "program": "git",
+    "args": [
+      "-C",
+      "eshop-sut",
+      "ls-files",
+      "-z"
+    ],
+    "stdout": "README.md\u0000api_specification.md\u0000backend/database.js\u0000backend/database.sqlite\u0000backend/package-lock.json\u0000backend/package.json\u0000backend/server.js\u0000backend/test_profile.js\u0000frontend-admin/.gitignore\u0000frontend-admin/README.md\u0000frontend-admin/eslint.config.js\u0000frontend-admin/index.html\u0000frontend-admin/package-lock.json\u0000frontend-admin/package.json\u0000frontend-admin/postcss.config.js\u0000frontend-admin/public/favicon.svg\u0000frontend-admin/public/icons.svg\u0000frontend-admin/src/App.css\u0000frontend-admin/src/App.jsx\u0000frontend-admin/src/assets/hero.png\u0000frontend-admin/src/assets/react.svg\u0000frontend-admin/src/assets/vite.svg\u0000frontend-admin/src/index.css\u0000frontend-admin/src/main.jsx\u0000frontend-admin/tailwind.config.js\u0000frontend-admin/vite.config.js\u0000frontend-mobile/.gitignore\u0000frontend-mobile/App.js\u0000frontend-mobile/app.json\u0000frontend-mobile/assets/adaptive-icon.png\u0000frontend-mobile/assets/favicon.png\u0000frontend-mobile/assets/icon.png\u0000frontend-mobile/assets/splash-icon.png\u0000frontend-mobile/index.js\u0000frontend-mobile/package-lock.json\u0000frontend-mobile/package.json\u0000frontend-web/.gitignore\u0000frontend-web/README.md\u0000frontend-web/eslint.config.js\u0000frontend-web/index.html\u0000frontend-web/package-lock.json\u0000frontend-web/package.json\u0000frontend-web/postcss.config.js\u0000frontend-web/public/favicon.svg\u0000frontend-web/public/icons.svg\u0000frontend-web/src/App.css\u0000frontend-web/src/App.jsx\u0000frontend-web/src/assets/hero.png\u0000frontend-web/src/assets/react.svg\u0000frontend-web/src/assets/vite.svg\u0000frontend-web/src/context/AuthContext.jsx\u0000frontend-web/src/context/CartContext.jsx\u0000frontend-web/src/index.css\u0000frontend-web/src/main.jsx\u0000frontend-web/src/pages/Cart.jsx\u0000frontend-web/src/pages/Checkout.jsx\u0000frontend-web/src/pages/ForgotPassword.jsx\u0000frontend-web/src/pages/Home.jsx\u0000frontend-web/src/pages/Login.jsx\u0000frontend-web/src/pages/ProductDetail.jsx\u0000frontend-web/src/pages/Profile.jsx\u0000frontend-web/src/pages/Register.jsx\u0000frontend-web/tailwind.config.js\u0000frontend-web/vite.config.js\u0000run_servers.sh\u0000setup_guide.md\u0000",
+    "exitCode": 0
+  }
+]

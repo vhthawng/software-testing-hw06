@@ -1,0 +1,14 @@
+{
+  "name": "HW06 local — public template without session tokens",
+  "values": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:3000", "enabled": true },
+    { "key": "studentId", "value": "23120355", "enabled": true },
+    { "key": "adminToken", "value": "", "type": "secret", "enabled": true },
+    { "key": "userAToken", "value": "", "type": "secret", "enabled": true },
+    { "key": "userBToken", "value": "", "type": "secret", "enabled": true },
+    { "key": "targetProductId", "value": "", "enabled": true },
+    { "key": "controlProductId", "value": "", "enabled": true },
+    { "key": "categoryId", "value": "", "enabled": true }
+  ],
+  "_postman_variable_scope": "environment"
+}

@@ -1,6 +1,6 @@
 # Giai đoạn 0 — Phạm vi và đầu vào HW06
 
-Ngày lập: 07/12/2026, Asia/Bangkok. Trạng thái: **REVIEWED_PENDING_PUSH**. Chưa chuyển sang thiết lập môi trường hoặc sinh test case.
+Ngày lập: 07/12/2026, Asia/Bangkok. Trạng thái: **COMMITTED_ON_ORIGIN**. Chưa chuyển sang thiết lập môi trường hoặc sinh test case.
 
 ## 1. Thông tin đã được sinh viên cung cấp
 
@@ -77,7 +77,7 @@ Theo yêu cầu SV, **không chuyển test cases, expected, assumptions/quyết 
 - [x] SV xác nhận đã review checklist, đồng ý kế hoạch và yêu cầu commit Giai đoạn 0; xem [bằng chứng nguyên văn](phase-00-review.json).
 - [x] SV xác nhận đã đọc bài giảng API Testing trước khi bắt đầu thiết kế test chính.
 - [x] SV ủy quyền AI thực hiện commit local tài liệu Giai đoạn 0 trong lượt này; SHA thực tế xem Git history.
-- [ ] Push mốc tài liệu Giai đoạn 0; yêu cầu hiện tại chỉ giao commit local.
+- [x] Đã xác minh commit 729f896 có trên origin/main trong Giai đoạn 1; xem command results của môi trường.
 
 Quy trình commit tài liệu đã được SV duyệt; lần này AI được ủy quyền chạy commit local. Các mốc sau vẫn theo phân công HUMAN, trừ khi SV giao lại:
 

@@ -1,0 +1,74 @@
+No authorization data found. Please use the `postman login` command.
+Refer:https://learning.postman.com/docs/postman-cli/postman-cli-options/#postman-login
+
+Running your collection...
+postman
+
+HW06 infrastructure smoke — not the assignment test suite
+
+Root INFRA-01: backend GET products handshake
+
+  -
+  | 'INFRA X-Student-Id:', '23120355'
+  -
+  GET http://127.0.0.1:3000/api/products  
+  200 OK * 33 ms time * 262 B^ 1.44 KBv size * 8^ 8v headers * 0 cookies
+  - v application/json * text * json * utf8 * 1.18 KB
+  | [{"id":1,"name":"iPhone 15 Pro Max","price":30000000,"
+  | description":"Điện thoại cao cấp của Apple","imageUrl"
+  | :"https://placehold.co/300x300/png?text=iPhone+15","ca
+  | tegory_id":1},{"id":2,"name":"Samsung Galaxy S24 Ultra
+  | ","price":28000000,"description":"Màn hình hiển thị xu
+  | ất sắc, camera siêu zoom","imageUrl":"https://placehol
+  | d.co/300x300/png?text=Samsung+S24","category_id":1},{"
+  | id":3,"name":"MacBook Pro M3","price":45000000,"descri
+  | ption":"Laptop chuyên nghiệp mạnh mẽ","imageUrl":"http
+  | s://placehold.co/300x300/png?text=Macbook+Pro","catego
+  | ry_id":2},{"id":4,"name":"Tai nghe AirPods Pro 2","pri
+  | ce":6000000,"description":"Chống ồn chủ động xuất sắc"
+  | ,"imageUrl":"https://placehold.co/300x300/png?text=Air
+  | Pods+Pro","category_id":3},{"id":5,"name":"Bàn phím cơ
+  |  Keychron Q1","price":4000000,"description":"Gõ cực sư
+  | ớng, thiết kế kim loại","imageUrl":"https://placehold.
+  | co/300x300/png?text=Keychron+Q1","category_id":3},{"id
+  | ":6,"name":"HW06 C15 target","price":100000,"descripti
+  | on":"Isolated HW06 fixture","imageUrl":"","category_id
+  | ":1},{"id":7,"name":"HW06 C15 control","price":100000,
+  | "description":"Isolated HW06 fixture","imageUrl":"","c
+  | ategory_id":1}]
+  -
+  prepare   wait    dns-lookup   tcp-handshake   transfer-start   download   process   total 
+  7 ms      10 ms   (cache)      3 ms            13 ms            4 ms       1 ms      40 ms 
+
+  Pass  Infrastructure endpoint responds
+  Pass  JSON transport is readable
+
+-----------------------------------------------------------------------
+|                         |            executed |              failed |
+--------------------------+---------------------+----------------------
+|              iterations |                   1 |                   0 |
+--------------------------+---------------------+----------------------
+|                requests |                   1 |                   0 |
+--------------------------+---------------------+----------------------
+|            test-scripts |                   1 |                   0 |
+--------------------------+---------------------+----------------------
+|      prerequest-scripts |                   1 |                   0 |
+--------------------------+---------------------+----------------------
+|              assertions |                   2 |                   0 |
+-----------------------------------------------------------------------
+| total run duration: 166 ms                                          |
+-----------------------------------------------------------------------
+| total data received: 1.18 KB (approx)                               |
+-----------------------------------------------------------------------
+| average response time: 33 ms [min: 33 ms, max: 33 ms, s.d.: 0 us]   |
+-----------------------------------------------------------------------
+| average first byte time: 13 ms [min: 13 ms, max: 13 ms, s.d.: 0 us] |
+-----------------------------------------------------------------------
+Postman credentials are required for publishing run details to Postman cloud.
+Please specify it by using the `postman login` command
+
+A new version of Postman CLI is available (v1.97.3). Refer https://go.pstmn.io/cli-release-notes for changelogs.
+To update your Postman CLI, run:
+
+postman update
+

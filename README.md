@@ -4,7 +4,7 @@ Sinh viên: **Võ Hữu Thắng — 23120355**. Lớp/khóa và deadline: sinh v
 
 ## Trạng thái thực hiện
 
-**Giai đoạn 0 — sinh viên đã duyệt checklist/kế hoạch và ủy quyền AI commit tài liệu; chờ push.** Chưa chuyển sang dựng môi trường hoặc sinh/chạy test API HW06.
+**Giai đoạn 1 — đã hoàn tất thiết lập và kiểm chứng môi trường; sinh viên đã chấp thuận bàn giao và ủy quyền AI commit/push baseline.** Commit Giai đoạn 0 `729f896` đã có trên origin/main. Chưa sinh/chạy bộ test nghiệp vụ HW06.
 
 | Pool | Tính năng | API mục tiêu |
 |---|---|---|
@@ -19,6 +19,10 @@ Sinh viên đã xác nhận bộ ba không trùng nhóm. Báo cáo HW02 chỉ đ
 - [Plan đã chốt](docs/HW06-PLAN.md).
 - [Phạm vi và bàn giao Giai đoạn 0](docs/phase-00-scope.md).
 - [Checklist yêu cầu và bằng chứng](docs/requirements-checklist.md).
+- [Môi trường, lệnh chạy và bàn giao Giai đoạn 1](docs/phase-01-environment.md).
+- [Xem response API từ Postman CLI](evidence/environment/postman-cli-smoke/run-1796665706588/response.md).
+- [Postman CLI smoke đã chạy](evidence/environment/postman-cli-check.json); Desktop import là tùy chọn.
+- [HTML smoke hạ tầng](evidence/environment/newman-smoke.html), [console](evidence/environment/newman-smoke-console.txt) và [verification](evidence/environment/phase-01-verification.json).
 - [Tiến độ có cấu trúc](docs/progress.json) và [baseline nguồn SUT](docs/sut-baseline.json).
 - [AI Audit Report](AI-Audit-Report.md) và [nhật ký liên tục](audit-evidence/live-conversation.md).
 - [Đề bài](2026.HW06.API%20Testing_En.pdf).
@@ -39,7 +43,8 @@ Giữ nguyên SUT. CI tăng dần: commit đầu có hai case thật đang pass;
 | Test case HW06 đã thực thi | 0 |
 | Pass / Fail từ thực thi HW06 | 0 / 0 |
 | Bug HW06 đã tái hiện/xác nhận | 0 |
-| Newman / CI runs HW06 | Chưa chạy |
+| Newman của bộ test nghiệp vụ / CI runs HW06 | Chưa chạy |
+| Newman smoke hạ tầng riêng | 1 request, 2 assertions, 0 failures; không tính vào số case bài tập |
 
 Các số 0 chỉ phản ánh chưa thực hiện, không phải hệ thống không có lỗi hoặc bài đã đạt yêu cầu. Các unit tests của audit logger không tính là test API HW06.
 
@@ -53,4 +58,4 @@ Các số 0 chỉ phản ánh chưa thực hiện, không phải hệ thống kh
 | AI-driven API test generator | 10 | Chưa chấm |
 | Tổng | 100 | Chưa chấm |
 
-Link repository theo cấu hình origin: [vhthawng/software-testing-hw06](https://github.com/vhthawng/software-testing-hw06). Trạng thái public và khả năng truy cập sẽ được kiểm tra ở Giai đoạn 1.
+Link repository theo cấu hình origin: [vhthawng/software-testing-hw06](https://github.com/vhthawng/software-testing-hw06). Đã xác minh PUBLIC và truy cập được bằng GitHub CLI trong Giai đoạn 1.

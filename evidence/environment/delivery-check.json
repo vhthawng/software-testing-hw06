@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "source_original_files_byte_identical": 66,
+  "phase_01_snapshots_match": true,
+  "local_links_resolve": true,
+  "public_candidates_checked_for_current_session_tokens": 145,
+  "formal_test_cases": 0,
+  "phase_2_started": false
+}

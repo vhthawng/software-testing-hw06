@@ -1,0 +1,76 @@
+{
+  "format": "external-evidence-v1",
+  "thread_id": "01a245f9-7876-78f0-8c1c-249824d7640a",
+  "timezone_offset_minutes": 420,
+  "paths": {
+    "report": "AI-Audit-Report.md",
+    "transcript": "audit-evidence/conversation.jsonl",
+    "appendix": "audit-evidence/live-conversation.md",
+    "attachments": "audit-evidence/attachments"
+  },
+  "selection": {
+    "start_source_ordinal": 115,
+    "excluded_turn_ids": [
+      "01a25000-c25b-7520-81fa-12edfae400ef",
+      "01a25003-7e13-7751-9e9f-9048c96e411a",
+      "01a25006-2a68-76f3-9c37-1fe5c21cbf90"
+    ],
+    "rationale": "Bắt đầu từ thiết kế diagram; giữ ba lượt đã được người dùng yêu cầu loại khỏi bản audit. Đây là trích chọn, không phải toàn bộ chat."
+  },
+  "turn_artifacts": {
+    "01a24fab-969f-7710-83ea-7b3315b0fcd1": [
+      "A01"
+    ],
+    "01a24fdf-3977-7d60-ae59-5fcdeab55f1a": [
+      "A02"
+    ],
+    "01a24fe1-21d1-7a03-946d-16d8c69de401": [
+      "A03"
+    ],
+    "01a24fe6-5e29-7942-b4a8-a6c5cbdbb533": [
+      "A04"
+    ],
+    "01a24fec-5aad-7b72-898a-f5b98b486f39": [
+      "A05",
+      "A06",
+      "A07",
+      "A08",
+      "A09"
+    ],
+    "01a25018-eba8-7652-babb-08575eb9511d": [
+      "A10"
+    ],
+    "01a2504b-9d74-7c40-bb13-22cb191b0800": [
+      "A11",
+      "A12",
+      "A13"
+    ],
+    "01a25062-2010-7f90-8cee-3e6146c6232f": [
+      "A11",
+      "A12",
+      "A13"
+    ],
+    "01a25066-7ce2-7921-be12-d8e1cf261eb6": [
+      "A14",
+      "A15",
+      "A16"
+    ],
+    "01a2519d-3efd-79f1-af70-129d501ca422": [
+      "A17"
+    ],
+    "01a251a3-5896-7c41-8a5f-5f711cc86cdc": [
+      "A18"
+    ]
+  },
+  "state": {
+    "artifact_count": 18,
+    "reviewed": 11,
+    "pending": 7,
+    "message_count": 90,
+    "image_count": 1,
+    "report_sha256": "a061c70f9b94e4491b916dc07511c00a4e740fb851ab8f4ded5f4e4899ead879",
+    "transcript_sha256": "43919d7631bd02b226caa3d5a5b65add151f75d043c3c6b1a56b50e96316005b",
+    "appendix_sha256": "5a28a9899140c4c58c2adf149d2181f3e5f087627a42fa31c5c7fa65ef6df209",
+    "last_message_utc": "2026-12-07T18:08:46.556Z"
+  }
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "artifact_id": "A14",
+    "path": ".gitignore",
+    "sha256": "e265072c96bfdd92d1165b4a07f02627a4b2f698a07b503e3a4ab72eafb16811",
+    "bytes": 245
+  },
+  {
+    "artifact_id": "A14",
+    "path": ".gitattributes",
+    "sha256": "b66445873308d90bca0fe4abb52dea8881741f5b3621bddcd93c395a9a0429c1",
+    "bytes": 91
+  },
+  {
+    "artifact_id": "A14",
+    "path": ".gitmodules",
+    "sha256": "d3eb9cca50efd65f89f3f0e9ca248915f35243081440d8d64b07d949702212b9",
+    "bytes": 90
+  },
+  {
+    "artifact_id": "A14",
+    "path": "package.json",
+    "sha256": "821e2981374f7fd219ab803877a7f5519df2b20f53136d34d4a15ae7ffc680f6",
+    "bytes": 897
+  },
+  {
+    "artifact_id": "A14",
+    "path": "package-lock.json",
+    "sha256": "502640f5020411d2668c03125d4702c7b713293067250290a1aa740d19efb141",
+    "bytes": 85514
+  },
+  {
+    "artifact_id": "A14",
+    "path": "tools/api-environment.mjs",
+    "sha256": "53384f8d413a7110d917d44e396b1b48993c3a03236531f3dd7971cd78894e9d",
+    "bytes": 13973
+  },
+  {
+    "artifact_id": "A14",
+    "path": "tools/verify-environment.mjs",
+    "sha256": "c7c43c0b7e0a2557f1f55f77f3405a4adf0d0e3686556a3774602e98f8c3838b",
+    "bytes": 5856
+  },
+  {
+    "artifact_id": "A14",
+    "path": "tools/environment-smoke.postman_collection.json",
+    "sha256": "951e1417e7986ea3c7efa244a0e2122f4988bfdae2aef14cf9ffefbb63fe480c",
+    "bytes": 1237
+  },
+  {
+    "artifact_id": "A14",
+    "path": "tools/postman-environment.template.json",
+    "sha256": "62950030b23414b554214ec28c8b48ab52e3b0f029b476473e3f53189de130c8",
+    "bytes": 694
+  },
+  {
+    "artifact_id": "A15",
+    "path": "evidence/environment/phase-01-verification.json",
+    "sha256": "0ad0df09b78f0835bfd1cc032dcd193562770f839eff81acdaebd1e22b131cef",
+    "bytes": 2702
+  },
+  {
+    "artifact_id": "A15",
+    "path": "evidence/environment/phase-01-command-results.json",
+    "sha256": "b39b27bcfe29f162e6ccab3abaa63444cbebff250d4fac3b8072134e433c7fc0",
+    "bytes": 12823
+  },
+  {
+    "artifact_id": "A15",
+    "path": "evidence/environment/smoke-summary.json",
+    "sha256": "10ef2f2fc9f8a603b227d74eefa1aa0e367d3c53c868a275a708c6aa971dfbb9",
+    "bytes": 449
+  },
+  {
+    "artifact_id": "A15",
+    "path": "evidence/environment/postman-desktop-check.json",
+    "sha256": "47c0503dc0205318248350bcc9ba685f40a46a6c5393a7bb6cd84c203c4dcd4c",
+    "bytes": 225
+  },
+  {
+    "artifact_id": "A15",
+    "path": "evidence/environment/newman-smoke-console.txt",
+    "sha256": "080b223a8364f44c1fb677fba3f64a9f619f771a49323e0bd75dcbb001484f8a",
+    "bytes": 3027
+  },
+  {
+    "artifact_id": "A16",
+    "path": "docs/phase-01-environment.md",
+    "sha256": "1d4e8e1b8c357d73a616803a0d9495b612c7d2e83808c79c98bbc26a9f957f5d",
+    "bytes": 10239
+  },
+  {
+    "artifact_id": "A16",
+    "path": "docs/sut-revision.json",
+    "sha256": "6eec5178cb291611f84767b360b3185389b38ccbd2f3520d24f37db0e5ace7ae",
+    "bytes": 20115
+  },
+  {
+    "artifact_id": "A16",
+    "path": "docs/progress.json",
+    "sha256": "810c50c74b1c1119df15804100da88be9b62e6de4aeb650daf35bdb648233229",
+    "bytes": 3550
+  },
+  {
+    "artifact_id": "A16",
+    "path": "docs/requirements-checklist.md",
+    "sha256": "0c0b65017540c80ed58c48ce54f91e44bb9f2668d84cff707b197c6fa83059c3",
+    "bytes": 10636
+  },
+  {
+    "artifact_id": "A16",
+    "path": "README.md",
+    "sha256": "17153a623f397b2e91b8784ccb1188dd31e47a340de21ac903f4b5420183d66d",
+    "bytes": 3504
+  },
+  {
+    "artifact_id": "A16",
+    "path": "docs/phase-00-scope.md",
+    "sha256": "7658ffb0e9dcb5a2b344c2472e5778e46d640e3bf335bcdf6cde83285f334034",
+    "bytes": 8801
+  },
+  {
+    "artifact_id": "A15",
+    "path": "evidence/environment/newman-smoke.json",
+    "sha256": "bd0b55c127311544131640bd0cbdc298678f886d1fd850b79ec1ef7c27962581",
+    "bytes": 30934
+  },
+  {
+    "artifact_id": "A15",
+    "path": "evidence/environment/newman-smoke.html",
+    "sha256": "aaebf8f09488c199bdea6bd1fad8a3c417130e0cd5ac1a81b0b4d789cd1a6987",
+    "bytes": 47335
+  }
+]

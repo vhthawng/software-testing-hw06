@@ -1,0 +1,2 @@
+# Source and evidence manifests use byte-level hashes. Preserve bytes on checkout.
+* -text

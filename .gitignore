@@ -1,0 +1,14 @@
+**/node_modules/
+/.local/
+/tmp/
+**/__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+/audit-evidence/backups/
+/audit-evidence/watch-status.json
+/audit-evidence/watcher.log
+/audit-evidence/.sync.lock
+/audit-evidence/pending-transaction.json
+*.tmp

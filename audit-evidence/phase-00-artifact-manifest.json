@@ -1,0 +1,38 @@
+[
+  {
+    "artifact_id": "A11",
+    "path": "docs/HW06-PLAN.md",
+    "sha256": "124aaa92958e40b9b2cef06a9fecce20b58cf9bde61fd7ffc555f5478b007a55",
+    "bytes": 14215
+  },
+  {
+    "artifact_id": "A12",
+    "path": "docs/requirements-checklist.md",
+    "sha256": "aaec7f8aec039dc5999d0809ab7e6c2bd06b9eb421d6cfd4e9f43a202e76553e",
+    "bytes": 9681
+  },
+  {
+    "artifact_id": "A13",
+    "path": "docs/phase-00-scope.md",
+    "sha256": "de251080e2696967c39622f351455b0eeae7e991586170d8d85e24673085ff47",
+    "bytes": 8353
+  },
+  {
+    "artifact_id": "A13",
+    "path": "docs/progress.json",
+    "sha256": "40ed130be9af8190c20c3fff9509f54fbdfb87ac72579568a6ee66a6e28038de",
+    "bytes": 2230
+  },
+  {
+    "artifact_id": "A13",
+    "path": "docs/sut-baseline.json",
+    "sha256": "4882bb8919a599b6a61f0508d5c3c9610405ec40586d5f77e191e068db532fb3",
+    "bytes": 11713
+  },
+  {
+    "artifact_id": "A13",
+    "path": "README.md",
+    "sha256": "2f8c071c013e4f1bc4c0e4729f3239caff3e5119f15ab38e7363b2e50daad13d",
+    "bytes": 2991
+  }
+]

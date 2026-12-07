@@ -1,0 +1,62 @@
+[
+  {
+    "path": ".agents/skills/decision-table-testing/SKILL.md",
+    "sha256": "56f0389dd879336b981e30598e566a2bbcd8fed92cb821958c0f52ab8e783c4d",
+    "bytes": 4063
+  },
+  {
+    "path": ".agents/skills/decision-table-testing/references/method.md",
+    "sha256": "cabb6ef75b51a6b2c0b97fd9b6f682f5c0cdb35ac7f87a85851ee10d1ec0cf2e",
+    "bytes": 2441
+  },
+  {
+    "path": ".agents/skills/state-transition-testing/SKILL.md",
+    "sha256": "3d3c9615b8edc9225a728b7a0f099a279b1d6e16293b586b209fca3bdafbf2b3",
+    "bytes": 3864
+  },
+  {
+    "path": ".agents/skills/state-transition-testing/references/method.md",
+    "sha256": "cdd6ee964ae516da628e9ae0555fe55da8bba689eef0886220b8ef7f328c9725",
+    "bytes": 2637
+  },
+  {
+    "path": ".agents/skills/security-testing/SKILL.md",
+    "sha256": "3cfb9de5182937f1746a6be45b54efc8566b688b66aaf2d59c5aa0aeee3fba67",
+    "bytes": 3610
+  },
+  {
+    "path": ".agents/skills/security-testing/references/analysis-guide.md",
+    "sha256": "94c76c012f233a2acd84d673243f23cb1df1d547b04e1da3860aa80556a2400a",
+    "bytes": 2799
+  },
+  {
+    "path": ".agents/skills/response-schema-testing/SKILL.md",
+    "sha256": "4454155d1d1180f805f0c9de14e752a66147ee72c70c4e8bb7693cc5329218f7",
+    "bytes": 4000
+  },
+  {
+    "path": ".agents/skills/response-schema-testing/references/schema-rules.md",
+    "sha256": "808c4007d7396ec0854814b4394b5b2f7ab006880efaaaee4a5ead5aea6c266f",
+    "bytes": 2397
+  },
+  {
+    "path": ".agents/skills/api-test-generator/SKILL.md",
+    "sha256": "c85fe971e02b2f67fe2427b5c7b4d114afe1427aff588a578f1735512e9f66a3",
+    "bytes": 4401
+  },
+  {
+    "path": ".agents/skills/api-test-generator/references/contract.md",
+    "sha256": "c2f6d6582fa7bcebf618747003b91f8e159c052ebcc233f6001e1c41b74b4ac2",
+    "bytes": 5744
+  },
+  {
+    "path": ".agents/skills/api-test-generator/references/review-and-export.md",
+    "sha256": "f5dc581c90cae8cd994a6ae1315659936d4e2cf7ca30940aebccd764edc970c7",
+    "bytes": 3491
+  },
+  {
+    "path": ".agents/skills/api-test-generator/references/workflow.md",
+    "sha256": "a0896e95dd882370a9dcd2202a92e4f04a5139aa13c8aef51204a7804fcdac1a",
+    "bytes": 5519
+  }
+]

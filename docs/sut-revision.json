@@ -1,0 +1,404 @@
+{
+  "repository": "https://github.com/ttbhanh/eshop-sut.git",
+  "commit": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "clean_worktree_verified": true,
+  "representation_note": "Phase-0 hashes preserve the original Windows worktree. Exact Git-blob hashes additionally support Linux and core.autocrlf=false checkouts without accepting code changes.",
+  "files": [
+    {
+      "path": "eshop-sut/api_specification.md",
+      "audited_worktree_sha256": "488cbcb790099ba9cbb34c7c80ba04c6aec9e9ebb598f031ffa575737547b139",
+      "git_blob_sha256": "7a0f4f9d8afcd77980e059c514fabb4527a6793951923e2fd21745c9e8bb4ea2",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/backend/database.js",
+      "audited_worktree_sha256": "50012f35c2cf0776dd837482d76adf701f0ee40cdcb9d80143278fccde034717",
+      "git_blob_sha256": "3366420632bb9c982905b22e3969f69515e39e7a37a4f84eba56ead7e94afed8",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/backend/database.sqlite",
+      "audited_worktree_sha256": "c63f00544180ba1fbb1427a9b9dd3f1784842698809972f33ce90482e7420ba6",
+      "git_blob_sha256": "c63f00544180ba1fbb1427a9b9dd3f1784842698809972f33ce90482e7420ba6",
+      "worktree_equals_blob": true
+    },
+    {
+      "path": "eshop-sut/backend/package-lock.json",
+      "audited_worktree_sha256": "15663a68dea9ceb74b8c0ebb6078f7637977c5368b4f175a10112214f003f205",
+      "git_blob_sha256": "ec3f3b2dbf1622f1b1121b9d5916ab0eb74d06ed8c59b16082c52c452eebd814",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/backend/package.json",
+      "audited_worktree_sha256": "b42d2fd7a0d11e136fa893df1c44b37c648e8efb995abe9fe806ff872c5ac417",
+      "git_blob_sha256": "2e536b8fc5009439e9235cf5867ea7a35b8a6e867a94b6738db6938f8d3ebd88",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/backend/server.js",
+      "audited_worktree_sha256": "e2263811a1690a63a7dbb4446c3fd33fb87f50d073d9f8cdfab7083a52f5e8ed",
+      "git_blob_sha256": "47573ce5a6bf9a894748d2bb56cc8d1659ad7acd033fdd6db6b3e4d9473eb487",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/backend/test_profile.js",
+      "audited_worktree_sha256": "c6c40d8c9055ab8388edea20d32a0fb7482b2a037a7d25fe8dfb391de13965c9",
+      "git_blob_sha256": "83be517faf69ba3266587aeccb204e317b58b37d5264d5197fdabedccfef3156",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-admin/.gitignore",
+      "audited_worktree_sha256": "d50ab07e11fa4bf3b1c7c3312e1d7baeab56cca756832ccf40476823ad2a38b7",
+      "git_blob_sha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-admin/eslint.config.js",
+      "audited_worktree_sha256": "9f9b44b8e55768eaf86e417b96919510b12055d87806e0e2f0703c5a0eb64817",
+      "git_blob_sha256": "0197d9a843aaae267303c4d1ab1a43afad1afacc7646cdf6cf94a5af6b815fb8",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-admin/index.html",
+      "audited_worktree_sha256": "5b07a50393b8680ba8bb6a934f97481bc70f21d74562eafef40b97cd41796c6b",
+      "git_blob_sha256": "92bca5a8887583de6c7303832f9a473da07838a2db5ec0b01aad919333a51ff3",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-admin/package-lock.json",
+      "audited_worktree_sha256": "e6849174a2b04edc42e86e2da2250d960c67440db2dca11773c626ebbb33166e",
+      "git_blob_sha256": "e0eaca4bc3a72aa6144af87100b6f298959a0559f78aec5a37daad7f5ef29914",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-admin/package.json",
+      "audited_worktree_sha256": "7480710172139223a6101dc9ae314ab9239d1d85308882b21c577ebf0d6fc722",
+      "git_blob_sha256": "864d33ee377745b6c2841cac3a237c291a1b14ce0001067c62e4b0df7539e2a7",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-admin/postcss.config.js",
+      "audited_worktree_sha256": "374f669f08b18e67d0a7264fa45b71228017e604fe7f6db8a5c1bd5ba27e5c98",
+      "git_blob_sha256": "190c877db466995bf1482f4a16abd06e04a89ede3119341e2a86ff96e1737b27",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-admin/public/favicon.svg",
+      "audited_worktree_sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+      "git_blob_sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+      "worktree_equals_blob": true
+    },
+    {
+      "path": "eshop-sut/frontend-admin/public/icons.svg",
+      "audited_worktree_sha256": "7ca2d67c9c3aebf50cdc8709ee8aacf8cdb8cc7ea6325ea94939caef5da1c53d",
+      "git_blob_sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-admin/README.md",
+      "audited_worktree_sha256": "a2648adf2f4e92d188d79e14c2b26e207bb0654e90beb5d99e7eb594d995fe65",
+      "git_blob_sha256": "a460b4dc7e6392e76aa54d844c9261b8db0adb7f967ba8300526456f1dcf5fb4",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-admin/src/App.css",
+      "audited_worktree_sha256": "c2571ce7245629994b8adc84f6c48e1920f047a4e7e29c89a4aeb51eeb1b5433",
+      "git_blob_sha256": "6e25a776d3e8102da5bacb3cb99f4a5fc662a2e01e6143140671a556d28c3d5c",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-admin/src/App.jsx",
+      "audited_worktree_sha256": "f43a7ed720eb2608563ab5329edc2858f4aab913ecfb57784b30a467803c5b5f",
+      "git_blob_sha256": "f9343c4bf1f76530ffc6ff8884cedfcfe41083132fd31730259fecf2b44fd92e",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-admin/src/assets/hero.png",
+      "audited_worktree_sha256": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c",
+      "git_blob_sha256": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c",
+      "worktree_equals_blob": true
+    },
+    {
+      "path": "eshop-sut/frontend-admin/src/assets/react.svg",
+      "audited_worktree_sha256": "35ef61ed53b323ae94a16a8ec659b3d0af3880698791133f23b084085ab1c2e5",
+      "git_blob_sha256": "35ef61ed53b323ae94a16a8ec659b3d0af3880698791133f23b084085ab1c2e5",
+      "worktree_equals_blob": true
+    },
+    {
+      "path": "eshop-sut/frontend-admin/src/assets/vite.svg",
+      "audited_worktree_sha256": "2f1f6c6f90a0ef7422cbb4cfafcd8ad329c507a18afdc34cc21fa72179b9c54a",
+      "git_blob_sha256": "5be21acd42eb7b896e517f4e0f0f11eb5c5d9e54fbbcebe9453f033008fcca6f",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-admin/src/index.css",
+      "audited_worktree_sha256": "fe45b8b501f6e1017fb3b854a55e110e88a4e72ccc7eabc637f64fad1fea701b",
+      "git_blob_sha256": "37abc5f205cc962b61ec587d54e6f1bb4c19e715a260cb6b26f3bc4de8614226",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-admin/src/main.jsx",
+      "audited_worktree_sha256": "6bf20ed84acf549812a5aca0ace32c7fdbbc1a9e93897e240aaa69cd10964844",
+      "git_blob_sha256": "acb24feb3540b5ee687f5a65bdbb81fe3644aa19da89256bc24b18d8ee010410",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-admin/tailwind.config.js",
+      "audited_worktree_sha256": "af56bf883fdeb1a969e93a860f72b9afd5f3bbca20686c47a2314a82369ff670",
+      "git_blob_sha256": "2248bf828c19499e4a34a9d6696bc862cd53989239b7b4a61a76eef20bfacb79",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-admin/vite.config.js",
+      "audited_worktree_sha256": "737f549c50a6b05933222c95662e8cb6a1d75e2b94011aab5647d87f2ff50a9d",
+      "git_blob_sha256": "9d9ed451928037e1fa0cd50a8d4812114c36c0e424365b47ab384bd9665f08a5",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-mobile/.gitignore",
+      "audited_worktree_sha256": "e251834bb25ee532544443f249277daffe44e9eab5e7c65d34a5bd8cdd1fa683",
+      "git_blob_sha256": "5936b94a73a28b6735de672b54c2c058a33c9ae1edb62d87d6a4418e14447805",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-mobile/App.js",
+      "audited_worktree_sha256": "f32d1e6288602407d82b34ec2e1b39efb652ec82d1c4173dd6a4bf477795de1b",
+      "git_blob_sha256": "0fc50e37746248bc4baebd3452f93f9572ce9ecd450f53df6f0c1ff567443ea6",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-mobile/app.json",
+      "audited_worktree_sha256": "02ea75559cb0b38dc12665de47236c88b7d3614771fa0602a8d8c70edcd3797f",
+      "git_blob_sha256": "9f86cf38dc6ae84fc72fd8f7a237a7e74efe5129588d5a9b9927e7775a61ea1c",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-mobile/assets/adaptive-icon.png",
+      "audited_worktree_sha256": "5f4c0a732b6325bf4071d9124d2ae67e037cb24fcc9c482ef82bea742109a3b8",
+      "git_blob_sha256": "5f4c0a732b6325bf4071d9124d2ae67e037cb24fcc9c482ef82bea742109a3b8",
+      "worktree_equals_blob": true
+    },
+    {
+      "path": "eshop-sut/frontend-mobile/assets/favicon.png",
+      "audited_worktree_sha256": "24272cdaeff82cc5facdaccd982a6f05b60c4504704bbf94c19a6388659880bb",
+      "git_blob_sha256": "24272cdaeff82cc5facdaccd982a6f05b60c4504704bbf94c19a6388659880bb",
+      "worktree_equals_blob": true
+    },
+    {
+      "path": "eshop-sut/frontend-mobile/assets/icon.png",
+      "audited_worktree_sha256": "74c64047eb557b1341bba7a2831eedde9ddb705e6451a9ad9f5552bf558f13de",
+      "git_blob_sha256": "74c64047eb557b1341bba7a2831eedde9ddb705e6451a9ad9f5552bf558f13de",
+      "worktree_equals_blob": true
+    },
+    {
+      "path": "eshop-sut/frontend-mobile/assets/splash-icon.png",
+      "audited_worktree_sha256": "5f4c0a732b6325bf4071d9124d2ae67e037cb24fcc9c482ef82bea742109a3b8",
+      "git_blob_sha256": "5f4c0a732b6325bf4071d9124d2ae67e037cb24fcc9c482ef82bea742109a3b8",
+      "worktree_equals_blob": true
+    },
+    {
+      "path": "eshop-sut/frontend-mobile/index.js",
+      "audited_worktree_sha256": "eeb521c7e92449108273176e095741230773d345d528455c1f70cf7f2e9c7ee1",
+      "git_blob_sha256": "5c157f4d44972d9c84415e1e4bda595b3abcd8cf733f8a9cd20935bec3eccc42",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-mobile/package-lock.json",
+      "audited_worktree_sha256": "00a7e18e1ea354ebb71769f8905e8a88a754b1fd9c673cd753e36cd55c9d7878",
+      "git_blob_sha256": "f269e80c1b614399fc480ff4560cfdfdf89aa56a5b47c4198ce703ee6aab7d6e",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-mobile/package.json",
+      "audited_worktree_sha256": "4dd021b710ae0cffe614eed6947bd041802127b83c33799ef7f20957c2c9ea54",
+      "git_blob_sha256": "a21692637c65ece46b9221f86dc707fd2075de25a7d2679cbae8ec41fd9d3cc7",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/.gitignore",
+      "audited_worktree_sha256": "d50ab07e11fa4bf3b1c7c3312e1d7baeab56cca756832ccf40476823ad2a38b7",
+      "git_blob_sha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/eslint.config.js",
+      "audited_worktree_sha256": "9f9b44b8e55768eaf86e417b96919510b12055d87806e0e2f0703c5a0eb64817",
+      "git_blob_sha256": "0197d9a843aaae267303c4d1ab1a43afad1afacc7646cdf6cf94a5af6b815fb8",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/index.html",
+      "audited_worktree_sha256": "fc737b6e08805db5d332d646bd0dbceda8ee9c08a5a7ee4be316a75a5d27c077",
+      "git_blob_sha256": "98f9bc86411a4458bf63c0f4b4ebf1fa0a0164526c51842d42c58cf1ed6e0e2e",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/package-lock.json",
+      "audited_worktree_sha256": "3a2f77044ea23f8aabcfeda91ce374bf04f8e5cd719171756ec6436df7b42608",
+      "git_blob_sha256": "233eda7584cdac2ef4ea426733dd04896c66018953b2085ea05bf327edd148c8",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/package.json",
+      "audited_worktree_sha256": "d4060489ce1e9aa1fc7427bc411feb648596e7aec30dce1417b9a79ffb3d2cdb",
+      "git_blob_sha256": "59508d2919c7930076d08921f67c9e36abe179c42b4fd78f56054800a6f8921e",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/postcss.config.js",
+      "audited_worktree_sha256": "374f669f08b18e67d0a7264fa45b71228017e604fe7f6db8a5c1bd5ba27e5c98",
+      "git_blob_sha256": "190c877db466995bf1482f4a16abd06e04a89ede3119341e2a86ff96e1737b27",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/public/favicon.svg",
+      "audited_worktree_sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+      "git_blob_sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+      "worktree_equals_blob": true
+    },
+    {
+      "path": "eshop-sut/frontend-web/public/icons.svg",
+      "audited_worktree_sha256": "7ca2d67c9c3aebf50cdc8709ee8aacf8cdb8cc7ea6325ea94939caef5da1c53d",
+      "git_blob_sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/README.md",
+      "audited_worktree_sha256": "a2648adf2f4e92d188d79e14c2b26e207bb0654e90beb5d99e7eb594d995fe65",
+      "git_blob_sha256": "a460b4dc7e6392e76aa54d844c9261b8db0adb7f967ba8300526456f1dcf5fb4",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/src/App.css",
+      "audited_worktree_sha256": "c2571ce7245629994b8adc84f6c48e1920f047a4e7e29c89a4aeb51eeb1b5433",
+      "git_blob_sha256": "6e25a776d3e8102da5bacb3cb99f4a5fc662a2e01e6143140671a556d28c3d5c",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/src/App.jsx",
+      "audited_worktree_sha256": "87183b80b99bd8a7e51777642f9b4ae1ad849ee4669ec7ed123f62eca68c3fed",
+      "git_blob_sha256": "0ff55b382eab5a976a25ef4855d04e6c17c44f202552d34366e0c31508204d50",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/src/assets/hero.png",
+      "audited_worktree_sha256": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c",
+      "git_blob_sha256": "881ffbcaafc212e49addad08846a5b82761355fa20624253af3477ba33262c5c",
+      "worktree_equals_blob": true
+    },
+    {
+      "path": "eshop-sut/frontend-web/src/assets/react.svg",
+      "audited_worktree_sha256": "35ef61ed53b323ae94a16a8ec659b3d0af3880698791133f23b084085ab1c2e5",
+      "git_blob_sha256": "35ef61ed53b323ae94a16a8ec659b3d0af3880698791133f23b084085ab1c2e5",
+      "worktree_equals_blob": true
+    },
+    {
+      "path": "eshop-sut/frontend-web/src/assets/vite.svg",
+      "audited_worktree_sha256": "2f1f6c6f90a0ef7422cbb4cfafcd8ad329c507a18afdc34cc21fa72179b9c54a",
+      "git_blob_sha256": "5be21acd42eb7b896e517f4e0f0f11eb5c5d9e54fbbcebe9453f033008fcca6f",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/src/context/AuthContext.jsx",
+      "audited_worktree_sha256": "562a306cbeaae152a5ebaf2f9feaf75a0da9f78618b798668ce1491ef0b4e968",
+      "git_blob_sha256": "a7daa09d80f865916a08414d2e04f1963a76fe9681b0df3430f38c08c3f8277f",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/src/context/CartContext.jsx",
+      "audited_worktree_sha256": "9183a9c420522f26954aa995105100ae88070a2143ff2ccbe9e6163b4a1c104d",
+      "git_blob_sha256": "90c651f90aa810f9b710b996e8ec01c13e70bb3c2fbe5097854f5e1d8aa055ae",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/src/index.css",
+      "audited_worktree_sha256": "6e36b259af03bf74eb83cc4e8126ed4e601f596c17c88435182f408d8e601344",
+      "git_blob_sha256": "5b5b141d4d1381d802d186b0bebd6deeb511624eee65c849acfe45ad96f086c1",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/src/main.jsx",
+      "audited_worktree_sha256": "6bf20ed84acf549812a5aca0ace32c7fdbbc1a9e93897e240aaa69cd10964844",
+      "git_blob_sha256": "acb24feb3540b5ee687f5a65bdbb81fe3644aa19da89256bc24b18d8ee010410",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/src/pages/Cart.jsx",
+      "audited_worktree_sha256": "503d1f8a0f5b5e5f3eb91dd819795c1e04e6ca7a48cd4f8d5c99c8ffebe2c521",
+      "git_blob_sha256": "a871b0e49a46f5fbf4f56ddee88e8a6ffc35fbf327b4670457adcf41db1e4172",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/src/pages/Checkout.jsx",
+      "audited_worktree_sha256": "c8246642b7935dc3feb93056f8b61990584a7f16f1f1759d7ecbc9172521287a",
+      "git_blob_sha256": "4c99c9d3a14e91da50dc4b9c9dbe1d20499486c7c47d58370139a088910732a2",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/src/pages/ForgotPassword.jsx",
+      "audited_worktree_sha256": "a2005b8860b2cb24da63386ac38641c0278f274c441bdf0ad5a038ba829e49df",
+      "git_blob_sha256": "665484827a8221132dca16df9e39e30eace2189fae9528c67955f3cf0f0e3467",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/src/pages/Home.jsx",
+      "audited_worktree_sha256": "d6bf712e66f605256afc1ccf6642adfd3cac5ef344aa3dac231dafb6c2547a52",
+      "git_blob_sha256": "a4fae3173b72e096929a444b3dde7ec7d629e3d7a70aae98b80d9d2bc12c7414",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/src/pages/Login.jsx",
+      "audited_worktree_sha256": "1809a1ec12da8e26217c84848c0f48d9008979cf985626dac6f68f2238e513dd",
+      "git_blob_sha256": "a8fbfaa540d7ccff1df3953ecebe3738570694d28861992fd6c279542f9861d2",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/src/pages/ProductDetail.jsx",
+      "audited_worktree_sha256": "f9211ecb9a0a033029ad1ebd30b9fa5ce3c30beab7a657d7bba1f0e2b052dbe2",
+      "git_blob_sha256": "e149badf914642f871df296cd599bad215376bd9d054c285997d47a19b071d34",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/src/pages/Profile.jsx",
+      "audited_worktree_sha256": "847f893bf17b311373d6670e027d0083f79bafa50d6552771e4c20fc29bd1469",
+      "git_blob_sha256": "ceeb8b9a2e2346188f24b3c2c58e02cc0dd2c58a41808528fa1b13edfc712ece",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/src/pages/Register.jsx",
+      "audited_worktree_sha256": "813676211c74de395eb613808e2aa09d66a76b3544dd1b6364ed9882117e041c",
+      "git_blob_sha256": "90ba836047035d9ba21c9b7f49631d2f6701d5078d9c1ff61391b6650d5116ab",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/tailwind.config.js",
+      "audited_worktree_sha256": "af56bf883fdeb1a969e93a860f72b9afd5f3bbca20686c47a2314a82369ff670",
+      "git_blob_sha256": "2248bf828c19499e4a34a9d6696bc862cd53989239b7b4a61a76eef20bfacb79",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/frontend-web/vite.config.js",
+      "audited_worktree_sha256": "5cabb639b6b62e19064337abc9f5b4fda0f83e50a47396ca9a3bba388abfdd13",
+      "git_blob_sha256": "4d36db3522a7b2dd10e0936e1004373c7ee65f10f7cd7920cd76410459c15a45",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/README.md",
+      "audited_worktree_sha256": "7859599624a8f94e7b28859f5e3edbee71f275e1a71043e3efcab10d5ee14cdd",
+      "git_blob_sha256": "e44deb191261c190919ffb680db8f19c5f10b9cea5ed2c6c2d0f499806099720",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/run_servers.sh",
+      "audited_worktree_sha256": "d2fdf9305c21adb008b6a8957bf87a443c5b3b8557ca71dcd3763666c39e338f",
+      "git_blob_sha256": "fdae6d378bcefa1ebbfc1361a61063af4b2c119d75ca87e6a1c18666a4a14239",
+      "worktree_equals_blob": false
+    },
+    {
+      "path": "eshop-sut/setup_guide.md",
+      "audited_worktree_sha256": "78e6f4e8a9a46e62c770d818990349f430becefbb5ed0c9cb903779ea98ba072",
+      "git_blob_sha256": "140ee6a8d19c5869aeea06630b9781163701717456e2f4068b36bf3717edc529",
+      "worktree_equals_blob": false
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "phase": "0",
+  "commit": "729f896f7c8e43a1bb69b17db1c003e00aad330a",
+  "subject": "docs: finalize phase 0 scope and execution plan",
+  "files": [
+    "README.md",
+    "docs/HW06-PLAN.md",
+    "docs/phase-00-review.json",
+    "docs/phase-00-scope.md",
+    "docs/progress.json",
+    "docs/requirements-checklist.md",
+    "docs/sut-baseline.json"
+  ],
+  "executor": "AI delegated by student",
+  "pushed": false,
+  "next_phase_started": false
+}

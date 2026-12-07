@@ -1,0 +1,24 @@
+{
+  "info": {
+    "name": "HW06 infrastructure smoke — not the assignment test suite",
+    "description": "Phase 1 only: verify transport, StudentID header and Newman reporters. This is not counted among the >=35 designed cases per selected API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [{
+    "listen": "prerequest",
+    "script": { "type": "text/javascript", "exec": [
+      "const studentId = pm.variables.get('studentId');",
+      "if (!studentId) throw new Error('studentId is required');",
+      "pm.request.headers.upsert({key: 'X-Student-Id', value: String(studentId)});",
+      "console.log('INFRA X-Student-Id:', studentId);"
+    ] }
+  }],
+  "item": [{
+    "name": "INFRA-01: backend GET products handshake",
+    "request": { "method": "GET", "header": [{ "key": "X-Student-Id", "value": "{{studentId}}" }], "url": "{{baseUrl}}/api/products" },
+    "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+      "pm.test('Infrastructure endpoint responds', function () { pm.response.to.have.status(200); });",
+      "pm.test('JSON transport is readable', function () { pm.expect(pm.response.json()).to.be.an('array'); });"
+    ] } }]
+  }]
+}

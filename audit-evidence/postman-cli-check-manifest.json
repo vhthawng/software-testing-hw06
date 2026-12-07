@@ -1,0 +1,52 @@
+[
+  {
+    "path": "tools/run-postman-cli-smoke.mjs",
+    "sha256": "0a86f2184c22c4d9b418051632b549de8dd0c0f238ec16e3b9ed082d7c6de447",
+    "bytes": 2120
+  },
+  {
+    "path": "package.json",
+    "sha256": "c9a2de24fe2a70d16e77797273caaf189ac852d2a40d58d7bcd50030057a1e63",
+    "bytes": 966
+  },
+  {
+    "path": "evidence/environment/postman-cli-check.json",
+    "sha256": "ac12fc4bf441666ac1b951b7c451c26f90006ab1b104658d460ac0ab0a8b2b77",
+    "bytes": 1136
+  },
+  {
+    "path": "evidence/environment/postman-cli-smoke/latest-execution.json",
+    "sha256": "8129ded2ea26754d09524283582927f2b26661f40dd16981e670d5ea0a1ca6ce",
+    "bytes": 874
+  },
+  {
+    "path": "evidence/environment/postman-cli-smoke/run-1796665706588/console.stdout.txt",
+    "sha256": "459f68a0d9f77c92da5b07eb723a04959685a8d60c3c03074d93e112e2a87b14",
+    "bytes": 3910
+  },
+  {
+    "path": "evidence/environment/postman-cli-smoke/run-1796665706588/console.stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "evidence/environment/postman-cli-smoke/run-1796665706588/execution.json",
+    "sha256": "2baf699a17fe847d059c3339f4b9611c2ae4087754e1ab66adde3f78e7338dae",
+    "bytes": 791
+  },
+  {
+    "path": "docs/progress.json",
+    "sha256": "ba0d821f92081386d68d277b2ea5d00d620af0c6405440c43ed9a5fbffb81bd7",
+    "bytes": 3920
+  },
+  {
+    "path": "docs/phase-01-environment.md",
+    "sha256": "4322d7e0478b06904c1d379041c11ef2ec33e5d7cac3807af09f64fa5dd2db9f",
+    "bytes": 11214
+  },
+  {
+    "path": "README.md",
+    "sha256": "207a5cbfcbe525d61fa0c431f52c72da02cf664da9e967211445b967ae39599c",
+    "bytes": 3647
+  }
+]

@@ -1,0 +1,37 @@
+newman
+
+HW06 infrastructure smoke — not the assignment test suite
+
+→ INFRA-01: backend GET products handshake
+  ┌
+  │ 'INFRA X-Student-Id:', '23120355'
+  └
+  GET http://127.0.0.1:3000/api/products [200 OK, 1.47kB, 64ms]
+  √  Infrastructure endpoint responds
+  √  JSON transport is readable
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │                2 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 167ms                                     │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 1.2kB (approx)                           │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 64ms [min: 64ms, max: 64ms, s.d.: 0µs] │
+└───────────────────────────────────────────────────────────────┘
+{
+  "infrastructureRequests": 1,
+  "assertions": 2,
+  "failures": 0,
+  "reports": "evidence/environment/"
+}

@@ -1,6 +1,6 @@
 {
-  "current_phase": "0",
-  "phase_status": "REVIEWED_PENDING_PUSH",
+  "current_phase": "1",
+  "phase_status": "COMPLETED",
   "student": {
     "name": "Võ Hữu Thắng",
     "student_id": "23120355",
@@ -47,9 +47,7 @@
     "ci_strategy": "two verified passing cases -> add one verified bug case -> expand to full suite",
     "ci_scope_disclosure_required": true
   },
-  "human_actions_pending": [
-    "Push phase-00 commit when ready"
-  ],
+  "human_actions_pending": [],
   "plan_source": {
     "source_ordinal": 905,
     "timestamp_utc": "2026-12-07T11:35:56.826Z",
@@ -61,16 +59,18 @@
     "manifest": "docs/sut-baseline.json"
   },
   "execution": {
-    "api_calls_made": false,
-    "dependencies_installed": false,
-    "sut_seeded_or_reset": false,
+    "api_calls_made": true,
+    "dependencies_installed": true,
+    "sut_seeded_or_reset": true,
     "test_cases_generated": 0,
     "test_cases_executed": 0,
-    "ci_runs": 0
+    "ci_runs": 0,
+    "original_sut_seeded_or_reset": false,
+    "runtime_only": true
   },
   "phases": {
-    "0": "REVIEWED_PENDING_PUSH",
-    "1": "NOT_STARTED",
+    "0": "COMMITTED_ON_ORIGIN",
+    "1": "COMPLETED",
     "2": "NOT_STARTED",
     "3": "NOT_STARTED",
     "4": "NOT_STARTED",
@@ -94,5 +94,45 @@
     "scope": "Phase 0 documents only",
     "sha_source": "Git history; hash not embedded into the commit itself",
     "push": false
+  },
+  "phase_00_commit": {
+    "sha": "729f896f7c8e43a1bb69b17db1c003e00aad330a",
+    "present_on_origin": true,
+    "evidence": "evidence/environment/phase-01-command-results.json"
+  },
+  "infrastructure_smoke": {
+    "requests": 1,
+    "assertions": 2,
+    "failures": 0,
+    "formal_test_cases_counted": 0,
+    "evidence": "evidence/environment/smoke-summary.json"
+  },
+  "environment": {
+    "base_url": "http://127.0.0.1:3000",
+    "source_revision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+    "verification": "evidence/environment/phase-01-verification.json",
+    "private_environment": ".local/postman-environment.private.json",
+    "postman_workspace_import": "OPTIONAL_NOT_REQUIRED_REPLACED_BY_CLI",
+    "postman_cli_smoke": "PASSED_BY_AI_DELEGATION",
+    "postman_cli_evidence": "evidence/environment/postman-cli-check.json"
+  },
+  "delegated_actions_completed": [
+    {
+      "task": "Verify phase-1 infrastructure collection/environment",
+      "executor": "AI",
+      "authorized_by_student": true,
+      "method": "Postman CLI",
+      "status": "PASSED",
+      "evidence": "evidence/environment/postman-cli-check.json"
+    }
+  ],
+  "phase_01_commit_authorization": {
+    "executor": "AI",
+    "delegated_by": "HUMAN",
+    "scope": "Commit and push phase-01 baseline",
+    "student_request": "oke, vậy commit và push cho giai đoạn 1 đi",
+    "review_gate": "Student accepted handover and authorized commit/push",
+    "delivery_verification": "Git history and origin/main; verify after push",
+    "phase_2_started": false
   }
 }
