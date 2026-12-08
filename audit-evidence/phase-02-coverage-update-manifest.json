@@ -1,0 +1,12 @@
+[
+  {
+    "path": "docs/generator-pseudocode.md",
+    "sha256": "fdb84cc2017acbeb8638a56d230555a87f52a647ddd34053373af9ee4bdb0f44",
+    "bytes": 7405
+  },
+  {
+    "path": ".agents/skills/api-test-generator/references/workflow.md",
+    "sha256": "3114844e40953675ee73c0261e49307c06626bf192edc303e238a0fc29538378",
+    "bytes": 6789
+  }
+]

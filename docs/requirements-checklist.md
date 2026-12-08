@@ -8,7 +8,7 @@ Nguồn: [2026.HW06.API Testing_En.pdf](../2026.HW06.API%20Testing_En.pdf), đ�
 
 Đây là checklist **toàn bộ bài HW06**, không phải danh sách cần làm hết ở Giai đoạn 0. Đọc để kiểm tra kế hoạch có bỏ sót yêu cầu hoặc phân công sai; mỗi mục được cập nhật ở giai đoạn tương ứng khi có bằng chứng. Không đánh dấu hoàn thành các mục tương lai chỉ vì đã đọc checklist.
 
-SV đã chốt bộ ba API và các quyết định trong [phạm vi Giai đoạn 0](phase-00-scope.md). Môi trường Giai đoạn 1 đã được kiểm chứng; SV đã yêu cầu AI commit/push mốc bàn giao. Giai đoạn 2 chưa bắt đầu. SV đã xác nhận đọc bài giảng API Testing; không cần xác nhận lại mục đó. Việc review checklist khác với human audit từng test case ở Giai đoạn 3.3.
+SV đã chốt bộ ba API và các quyết định trong [phạm vi Giai đoạn 0](phase-00-scope.md). Môi trường Giai đoạn 1 đã được kiểm chứng; SV đã yêu cầu AI commit/push mốc bàn giao. Giai đoạn 2 đã có pseudocode và kiểm tra giả lập, diagram hiện có đã được đối chiếu; AI tự kiểm tra đầu ra kỹ thuật, không đặt mốc review riêng từng file. SV đã xác nhận đọc bài giảng API Testing; không cần xác nhận lại mục đó. Việc review checklist khác với human audit từng test case ở Giai đoạn 3.3.
 
 ## Danh sách yêu cầu
 
@@ -36,9 +36,9 @@ SV đã chốt bộ ba API và các quyết định trong [phạm vi Giai đoạ
 | HW06-20 | Hai commit/run mẫu: all-pass và một case fail — §6 | CI tăng dần — HUMAN commit/push, AI hỗ trợ | Run 1: 2 case pass; run 2: giữ 2 case + 1 bug case fail; SHA/URLs/ảnh ghi rõ phạm vi | Đã chốt phương án; chưa thực hiện |
 | HW06-21 | Sau hai run, tiếp tục full suite và giữ kết quả bug thật — phương án SV chốt | 4 — AI + HUMAN | Full-suite results riêng; không gọi run 2-case là all-pass của full suite cuối | Chưa thực hiện |
 | HW06-22 | Báo cáo CI ngắn: config, hai runs, screenshots/links — §6, §14 | 5 — AI soạn, HUMAN review/chụp | Báo cáo CI, scopes/counts, commit SHAs/run links | Chưa có |
-| HW06-23 | Thiết kế AI-driven test generator; diagram tự thiết kế/vẽ — §7, §11 | 2 — HUMAN diagram, AI hỗ trợ phân tích | File diagram gốc và PNG; phân biệt Mermaid AI trong lịch sử | Có diagram ban đầu; cần SV hoàn thiện |
-| HW06-24 | Pseudocode của generator — §7, §14 | 2 — AI soạn, HUMAN review | Pseudocode .md/.py khớp thiết kế | Có pseudocode trong skill; chưa duyệt bản nộp riêng |
-| HW06-25 | Skill reusable được khuyến khích — §7 | 2 — AI tạo, HUMAN review | Skills, contract, test tích hợp | Có skills đã review nội dung; chưa kiểm chứng generator end-to-end |
+| HW06-23 | Thiết kế AI-driven test generator; diagram tự thiết kế/vẽ — §7, §11 | 2 — HUMAN diagram, AI hỗ trợ phân tích | File diagram gốc và PNG; phân biệt Mermaid AI trong lịch sử | PNG/Excalidraw hiện có đã đủ các bước thiết kế; AI đã đối chiếu và đính chính checklist |
+| HW06-24 | Pseudocode của generator — §7, §14 | 2 — AI soạn, HUMAN review | Pseudocode .md/.py khớp thiết kế | Có docs/generator-pseudocode.md; AI đã kiểm tra; SV review gộp generator theo §2 |
+| HW06-25 | Skill reusable được khuyến khích — §7 | 2 — AI tạo, HUMAN review | Skills, contract, test tích hợp | Skills đã review nội dung; có synthetic design/export và 12 kiểm tra tích hợp, chưa kiểm chứng trên ba API bài tập |
 | HW06-26 | Video YouTube demo sinh test cho một API được khuyến khích — §7 | 5 — HUMAN quay/đăng, AI chuẩn bị | Video thật và URL | SV chọn thực hiện; chưa quay |
 | HW06-27 | AI Audit Report bắt buộc; công cụ/thời gian/prompt/output từng tương tác — §2, §9 | Liên tục — AI sync, HUMAN review | Audit .md/.pdf, log nguyên văn, mapping và verdict | Có audit/logger; sẽ mở rộng theo artifact |
 | HW06-28 | AI Critique 200–300 từ, lỗi/thiếu/nguyên nhân/bài học — §10 | 5 — HUMAN nhận xét, AI biên tập | Bản critique .md/.pdf được SV duyệt | Chưa viết |

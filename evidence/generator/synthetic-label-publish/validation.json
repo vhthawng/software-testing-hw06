@@ -1,0 +1,31 @@
+{
+  "errors": [],
+  "designed": {
+    "numerator": 11,
+    "denominator": 12,
+    "percent": 91.66666666666666
+  },
+  "requirementCoverage": [
+    {
+      "id": "SYN-R1",
+      "status": "FULL"
+    },
+    {
+      "id": "SYN-R2",
+      "status": "FULL"
+    },
+    {
+      "id": "SYN-R3",
+      "status": "FULL"
+    },
+    {
+      "id": "SYN-R4",
+      "status": "PARTIAL"
+    }
+  ],
+  "clarification": [
+    "response-schema:note"
+  ],
+  "executed": 0,
+  "verified": 0
+}

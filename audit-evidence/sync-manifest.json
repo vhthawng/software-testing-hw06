@@ -13,7 +13,8 @@
     "excluded_turn_ids": [
       "01a25000-c25b-7520-81fa-12edfae400ef",
       "01a25003-7e13-7751-9e9f-9048c96e411a",
-      "01a25006-2a68-76f3-9c37-1fe5c21cbf90"
+      "01a25006-2a68-76f3-9c37-1fe5c21cbf90",
+      "01a2564d-6f5b-7d33-91a5-48f1e13be4f2"
     ],
     "rationale": "Bắt đầu từ thiết kế diagram; giữ ba lượt đã được người dùng yêu cầu loại khỏi bản audit. Đây là trích chọn, không phải toàn bộ chat."
   },
@@ -60,17 +61,29 @@
     ],
     "01a251a3-5896-7c41-8a5f-5f711cc86cdc": [
       "A18"
+    ],
+    "01a251b4-f1df-7f50-a0a6-370162058193": [
+      "A19",
+      "A20",
+      "A21"
+    ],
+    "01a251c0-c284-7ee0-880d-5a0a78697319": [
+      "A19"
+    ],
+    "01a25652-20c7-71a2-bfc8-e210f1df79b0": [
+      "A19",
+      "A21"
     ]
   },
   "state": {
-    "artifact_count": 18,
+    "artifact_count": 21,
     "reviewed": 11,
-    "pending": 7,
-    "message_count": 90,
+    "pending": 10,
+    "message_count": 122,
     "image_count": 1,
-    "report_sha256": "a061c70f9b94e4491b916dc07511c00a4e740fb851ab8f4ded5f4e4899ead879",
-    "transcript_sha256": "43919d7631bd02b226caa3d5a5b65add151f75d043c3c6b1a56b50e96316005b",
-    "appendix_sha256": "5a28a9899140c4c58c2adf149d2181f3e5f087627a42fa31c5c7fa65ef6df209",
-    "last_message_utc": "2026-12-07T18:08:46.556Z"
+    "report_sha256": "ef982bf795ea1bc2a7d81edb8184cc4156af734702a7d8189200e0ab84a97df1",
+    "transcript_sha256": "2b62eeabb46b93c8beb3b28318f65134e2ec57448a3dfc9bcd645960dc147c61",
+    "appendix_sha256": "ca8c5f55c526f690ab0d84812b8d2fe6ca91a8286dbf0581cd2c06836f62377a",
+    "last_message_utc": "2026-12-08T15:45:26.052Z"
   }
 }

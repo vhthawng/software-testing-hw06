@@ -1,0 +1,58 @@
+diff --git a/.agents/skills/api-test-generator/references/contract.md b/.agents/skills/api-test-generator/references/contract.md
+index 5e47690..dbcbfaf 100644
+--- a/.agents/skills/api-test-generator/references/contract.md
++++ b/.agents/skills/api-test-generator/references/contract.md
+@@ -1,6 +1,6 @@
+ # Inter-skill data contract
+ 
+-Contract version `1.0`. Dùng JSON hoặc record tương đương trong phân tích; export JSON canonical theo cấu trúc dưới đây. Đây là contract ngữ nghĩa, không mặc định có runtime JSON Schema validator.
++Contract version `1.1`. Dùng JSON hoặc record tương đương trong phân tích; export JSON canonical theo cấu trúc dưới đây. Đây là contract ngữ nghĩa, không mặc định có runtime JSON Schema validator.
+ 
+ IDs là chuỗi duy nhất trong run, namespace theo operation/module; giữ ổn định khi sửa, giữ local IDs qua adapter. Mọi ID reference phải resolve. Không áp dụng dùng null/mảng rỗng, không giả tạo requirement/risk. Chuỗi dưới đây là tên field bắt buộc của record, giá trị theo mô tả.
+ 
+@@ -57,6 +57,7 @@ Basis `SPEC/RISK/SPEC+RISK`; readiness `READY/NEEDS_CLARIFICATION/BLOCKED`. Cand
+ | assertions | Mỗi record: id, step_id, predicate, expected, observation, oracle_ids, coverage_ids |
+ | readiness, gap_ids | READY/NEEDS_CLARIFICATION/BLOCKED và phần còn mở |
+ | ai_review_status, review_finding_ids | PENDING/AI_REVIEW_PASSED/NEEDS_CLARIFICATION/UNRESOLVED_REVIEW_FINDINGS |
++| origin, human_review, revision_history | Nguồn tạo ban đầu AI/HUMAN; review có bằng chứng của người đánh giá; lịch sử sửa chỉ nối thêm |
+ | actual, execution_status, evidence, bug_links | Chưa chạy: null, Not Run, [], [] |
+ 
+ Assertion OBSERVATION có expected=null và mô tả phép quan sát. Assertion có oracle có expected cụ thể/công thức/biến fixture tái lập. Không gộp observation chưa rõ vào verdict Pass của phần khác.
+@@ -66,3 +67,11 @@ Assertion OBSERVATION có expected=null và mô tả phép quan sát. Assertion
+ Map classes/candidates/boundaries của Domain thành obligations, giữ local IDs; risk register thành risks; oracle decisions thành oracles; matrix/test drafts thành candidates. Không yêu cầu Domain sinh bộ test lần hai hoặc sửa skill cũ để được điều phối.
+ 
+ Card/summary kế thừa [domain report template](../../domain-testing/references/report-template.md). Đổi Domain/Boundary thành Coverage References để chứa rule/transition/check/constraint IDs. Giữ oracle từng assertion và actual/status/cleanup. Đẳng thức thống kê chỉ Domain/BVA không áp dụng cho suite nhiều kỹ thuật; tổng suite là số IDs duy nhất.
++
++## Provenance và review history
++
++`origin` là `AI/HUMAN` của tác giả tạo mục tiêu test ban đầu, giữ nguyên khi người khác sửa. Human chỉnh test AI không chuyển origin thành HUMAN. Import 1.0 thiếu provenance phải ghi gap và tìm nguồn trước khi nâng sang 1.1, không tự điền tác giả.
++
++`human_review = {verdict, reason, correction, source_ref}`. Chưa có review: tất cả null; verdict khi có bằng chứng là VALID/INVALID/INCOMPLETE. Không lấy ai_review_status làm human verdict. Giữ review nguyên văn khi AI sửa; review mới có nguồn được lưu thêm trong revision_history trước khi cập nhật review hiện hành.
++
++`revision_history` là mảng append-only; mỗi thay đổi lưu version, author AI/HUMAN, source_ref, reason và changed_fields hoặc before/after reference. Giữ snapshot generation đầu. Mục tiêu test mới dùng ID mới; case retired giữ ID/lý do và truy vết, không xóa dấu vết. Không gộp case làm mất origin hoặc review riêng: dùng duplicate_of/related_ids hoặc lưu lineage đầy đủ.
+diff --git a/.agents/skills/api-test-generator/references/review-and-export.md b/.agents/skills/api-test-generator/references/review-and-export.md
+index 1d6430c..896d525 100644
+--- a/.agents/skills/api-test-generator/references/review-and-export.md
++++ b/.agents/skills/api-test-generator/references/review-and-export.md
+@@ -15,7 +15,7 @@ Không kết luận hành vi SUT khi chưa chạy.
+ | Readiness | READY dù thiếu oracle/data | Status/gaps |
+ | Integrity | Summary/card/JSON khác nhau, actual/evidence giả, secrets trong file | Export |
+ 
+-Finding: `id, category, severity, affected_ids, evidence, recommended_action, status, resolution`. Severity là mức lỗi artifact, không là severity lỗ hổng SUT. Status OPEN/RESOLVED/DEFERRED; deferred có lý do, không coi đã sửa. Lưu version/history.
++Finding: `id, category, severity, affected_ids, evidence, recommended_action, status, resolution`. Severity là mức lỗi artifact, không là severity lỗ hổng SUT. Status OPEN/RESOLVED/DEFERRED; deferred có lý do, không coi đã sửa. Lưu version/history. Kiểm tra origin, human_review và revision_history theo contract; AI revision không ghi đè review của người dùng hoặc chuyển nguồn tác giả.
+ 
+ Validity của input/attempt, AI review status và execution status là ba trục riêng. Negative test tốt có validity INVALID nhưng execution Not Run. Không AI tự điền human audit labels như đã được người đánh giá.
+ 
+diff --git a/.agents/skills/api-test-generator/references/workflow.md b/.agents/skills/api-test-generator/references/workflow.md
+index f6b5ee1..d8e8e73 100644
+--- a/.agents/skills/api-test-generator/references/workflow.md
++++ b/.agents/skills/api-test-generator/references/workflow.md
+@@ -32,7 +32,7 @@ Coverage có điều kiện phải giữ điều kiện kích hoạt. Assertion
+ 
+ Sinh từ candidates và obligations còn thiếu, có data cụ thể hoặc fixture recipe rõ. Link dependency và assertions vào steps. Mục tiêu số lượng không là lý do tạo case trùng/tự đặt rule; thiếu mục tiêu có căn cứ thì báo và giải thích.
+ 
+-Giữ bản generation đầu cho audit. Finding model quay lại skill sở hữu, re-merge và cập nhật cases bị ảnh hưởng; finding data/steps/assertions sửa case. Không chỉ quay về matrix khi lỗi nằm ở model nguồn. IDs giữ ổn định khi mục tiêu test không đổi.
++Giữ bản generation đầu cho audit. Finding model quay lại skill sở hữu, re-merge và cập nhật cases bị ảnh hưởng; finding data/steps/assertions sửa case. Không chỉ quay về matrix khi lỗi nằm ở model nguồn. IDs giữ ổn định khi mục tiêu test không đổi. Giữ origin, human_review và lịch sử sửa theo contract, kể cả khi gộp hoặc retire case.
+ 
+ ```text
+ context = normalize_inputs_and_sources(input)

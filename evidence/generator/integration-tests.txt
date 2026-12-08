@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: five analysis-only branches feed one canonical suite with no API execution
+ok 1 - five analysis-only branches feed one canonical suite with no API execution
+  ---
+  duration_ms: 4.9586
+  type: 'test'
+  ...
+# Subtest: observation-only probe does not increase designed coverage
+ok 2 - observation-only probe does not increase designed coverage
+  ---
+  duration_ms: 3.0789
+  type: 'test'
+  ...
+# Subtest: dangling references reject export
+ok 3 - dangling references reject export
+  ---
+  duration_ms: 0.9753
+  type: 'test'
+  ...
+# Subtest: duplicate IDs reject export
+ok 4 - duplicate IDs reject export
+  ---
+  duration_ms: 1.001
+  type: 'test'
+  ...
+# Subtest: Not Run remains separate from invented results
+ok 5 - Not Run remains separate from invented results
+  ---
+  duration_ms: 0.8894
+  type: 'test'
+  ...
+# Subtest: a blocked case contributes no designed coverage
+ok 6 - a blocked case contributes no designed coverage
+  ---
+  duration_ms: 0.9677
+  type: 'test'
+  ...
+# Subtest: unasserted obligation cannot be covered merely by linking a case
+ok 7 - unasserted obligation cannot be covered merely by linking a case
+  ---
+  duration_ms: 0.9814
+  type: 'test'
+  ...
+# Subtest: missing optional-value fixture remains clarification, not coverage
+ok 8 - missing optional-value fixture remains clarification, not coverage
+  ---
+  duration_ms: 0.268
+  type: 'test'
+  ...
+# Subtest: reduction maps four original rules to three, only three concrete original combinations designed
+ok 9 - reduction maps four original rules to three, only three concrete original combinations designed
+  ---
+  duration_ms: 0.241
+  type: 'test'
+  ...
+# Subtest: origin, recorded review and history survive AI revision (simulated review metadata)
+ok 10 - origin, recorded review and history survive AI revision (simulated review metadata)
+  ---
+  duration_ms: 3.3645
+  type: 'test'
+  ...
+# Subtest: dropping obligations or changing cases without history rejects revision
+ok 11 - dropping obligations or changing cases without history rejects revision
+  ---
+  duration_ms: 1.3834
+  type: 'test'
+  ...
+# Subtest: empty denominator is N/A, not 100 percent
+ok 12 - empty denominator is N/A, not 100 percent
+  ---
+  duration_ms: 0.7373
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 150.0962

@@ -5,7 +5,7 @@
 # AI Audit Report — HW06 API Testing
 
 <!-- BEGIN AUDIT STATUS -->
-**Trạng thái:** 11/18 artifact có verdict; VALID: 11, INVALID: 0, INCOMPLETE: 0, chờ đánh giá: 7. Verdict là review artifact, không xác nhận đã thực thi workflow/API.
+**Trạng thái:** 11/21 artifact có verdict; VALID: 11, INVALID: 0, INCOMPLETE: 0, chờ đánh giá: 10. Verdict là review artifact, không xác nhận đã thực thi workflow/API.
 <!-- END AUDIT STATUS -->
 
 ## 1. Thông tin Sinh viên
@@ -22,7 +22,7 @@
 
 ## 2. Phạm vi và cách đọc bằng chứng
 
-Báo cáo ghi nhận thiết kế/tạo skills và các artifacts thực hiện HW06 theo từng giai đoạn. Hiện đã bổ sung hồ sơ Giai đoạn 0; chưa bao gồm kết quả thiết kế/thực thi test API. Nhật ký là trích chọn theo phạm vi đã cấu hình, không phải toàn bộ lịch sử chat. Diagram ban đầu do sinh viên cung cấp; các đề xuất Mermaid sau đó có nguồn là AI. Không đưa các trao đổi biên soạn báo cáo vào chuỗi tương tác thiết kế skill.
+Báo cáo ghi nhận thiết kế/tạo skills và các artifacts thực hiện HW06 theo từng giai đoạn. Hiện đã có hồ sơ Giai đoạn 0–1 và thiết kế/kiểm chứng generator bằng fixture độc lập ở Giai đoạn 2; chưa có bộ test hoặc kết quả thực thi cho ba API chính. Nhật ký là trích chọn theo phạm vi đã cấu hình, không phải toàn bộ lịch sử chat. Diagram ban đầu do sinh viên cung cấp; các đề xuất Mermaid sau đó có nguồn là AI. Không đưa các trao đổi biên soạn báo cáo vào chuỗi tương tác thiết kế skill.
 
 - [Phụ lục A: prompt và output final nguyên văn](audit-evidence/conversation.md).
 - [Phụ lục B: nội dung nguyên văn 12 file skill/references](audit-evidence/skill-outputs.md).
@@ -34,7 +34,7 @@ Báo cáo ghi nhận thiết kế/tạo skills và các artifacts thực hiện 
 Prompt không được viết lại cho trau chuốt. Thời gian được chuyển từ UTC trong bản ghi sang UTC+07:00. Lý do review A05–A09 được trích từ phát biểu của sinh viên lúc 17:35:14 07/12/2026 (UTC+07:00); ý kiến chấp nhận “oke” được ghi nhận thành VALID. Các căn cứ kỹ thuật bổ sung vẫn được phân biệt với lời review của sinh viên. A01–A04 đã được SV cập nhật VALID trực tiếp và xác nhận trong [bản ghi cập nhật verdict](audit-evidence/verdict-update.json).
 
 <!-- BEGIN AUDIT LIVE LOG -->
-[Nhật ký liên tục nguyên văn](audit-evidence/live-conversation.md): 90 message (27 từ người dùng, 63 từ AI), 23 lượt; 12 lượt chưa ánh xạ artifact. Message count không phải artifact count.
+[Nhật ký liên tục nguyên văn](audit-evidence/live-conversation.md): 122 message (36 từ người dùng, 86 từ AI), 32 lượt; 18 lượt chưa ánh xạ artifact. Message count không phải artifact count.
 <!-- END AUDIT LIVE LOG -->
 
 ## 3. Bảng Audit — Một hàng cho mỗi artifact
@@ -59,6 +59,11 @@ Prompt không được viết lại cho trau chuốt. Thời gian được chuy�
 | Codex; [yêu cầu Giai đoạn 1](audit-evidence/live-conversation.md#m001221) | A16 — [Hướng dẫn môi trường, source pin và tiến độ](audit-evidence/phase-01-outputs.md#a16) | Chờ SV đánh giá | Đối chiếu khả năng tái lập, submodule revision, CRLF/LF có hash cụ thể và công việc HUMAN còn lại. | AI ghi kết quả thực tế; sửa scanner sau khi gặp nested Git directory; Giai đoạn 2 chưa bắt đầu. |
 | Codex; [SV giao chạy CLI](audit-evidence/live-conversation.md#m001535) | A17 — [Postman CLI smoke và cập nhật đầu việc](audit-evidence/postman-cli-check-outputs.md) | Chờ SV đánh giá | Exit 0, 1 request/2 assertions pass, pre-request log có StudentID; giữ lần thử --output yêu cầu login. Phân biệt CLI thực thi với HUMAN review/GUI. | SV giao AI chạy và tick mục kiểm chứng; AI đã ghi hoàn tất qua CLI, giữ HUMAN review/commit Giai đoạn 1 và ảnh cuối bài chưa hoàn tất. |
 | Codex; [SV yêu cầu xem output response](audit-evidence/live-conversation.md#m001614) | A18 — [Body response, viewer và nguồn log](audit-evidence/response-view-outputs.md) | Chờ SV đánh giá | Bỏ tiền tố hiển thị CLI, JSON parse thành công, 7 phần tử; stdout hash và input hashes khớp run đã lưu. Không thêm headers chưa thu được. | AI sửa cách bàn giao trước đó chỉ dẫn metadata; xuất response riêng và bổ sung vào những lần smoke CLI sau. |
+| Codex; [yêu cầu Giai đoạn 2](audit-evidence/live-conversation.md) | A19 — [Pseudocode và bàn giao Giai đoạn 2](audit-evidence/phase-02-outputs.md) | Chờ SV đánh giá | Đối chiếu plan, routing năm nhánh, merge obligations, review có giới hạn; diagram cuối vẫn chờ SV tự sửa. | AI hoàn thành thiết kế/pseudocode; chưa chuyển Giai đoạn 3 hoặc commit. [Đính chính sau phản hồi SV](audit-evidence/phase-02-diagram-correction.md): diagram hiện có đã đủ các bước, bỏ yêu cầu thêm lại; giữ snapshot ban đầu để truy vết lỗi bàn giao. |
+| Codex; cùng yêu cầu Giai đoạn 2 | A20 — [Fixture và kiểm tra tích hợp](audit-evidence/phase-02-outputs.md), [manifest hashes](audit-evidence/phase-02-artifact-manifest.json) | Chờ SV đánh giá | 10 case giả lập Not Run, 13 obligations; 12 test tích hợp pass; 6 skill validators pass sau khi bổ sung dependency local. Không phải API execution hoặc independent agent evaluation. | Giữ PARTIAL do optional-value fixture gap; không tính vào case bài tập. Metadata HUMAN trong unit test chỉ là test stub. |
+| Codex + skill-creator; cùng yêu cầu Giai đoạn 2 | A21 — [Contract 1.1 và diff skill](audit-evidence/phase-02-skill-changes.diff) | Chờ SV đánh giá | Bổ sung origin/human_review/revision_history và bảo toàn khi AI revision. Năm skill chuyên môn không thay đổi. | Chờ SV review thay đổi contract; không sửa verdict cũ của các artifact A05–A09. |
+
+Phản hồi review pseudocode mới: SV nhận xét phù hợp diagram và orchestration hợp lý, yêu cầu làm rõ kiểm tra coverage targets. [Nguyên văn và nguồn](audit-evidence/phase-02-coverage-feedback.json); [bản AI sửa A19/A21](audit-evidence/phase-02-coverage-update.md). Không tự gán verdict cho A20/A21 hoặc coi SV đã xác nhận bản sửa mới.
 
 ### 3.1. Phân biệt quyết định của SV và thay đổi do AI thực hiện
 
@@ -88,12 +93,12 @@ Các verdict được lấy từ bảng artifact do SV cập nhật. [Xác nhậ
 <!-- BEGIN AUDIT SUMMARY -->
 | Chỉ số | Số lượng | Tỉ lệ |
 |---|---|---|
-| Artifact đưa vào audit | 18 | 100% danh sách |
-| Artifact đã được SV gắn verdict | 11 | 61,11% danh sách |
+| Artifact đưa vào audit | 21 | 100% danh sách |
+| Artifact đã được SV gắn verdict | 11 | 52,38% danh sách |
 | VALID | 11 | 100,00% artifact đã review |
 | INVALID | 0 | 0,00% artifact đã review |
 | INCOMPLETE | 0 | 0,00% artifact đã review |
-| Artifact chờ verdict | 7 | 38,89% danh sách |
+| Artifact chờ verdict | 10 | 47,62% danh sách |
 <!-- END AUDIT SUMMARY -->
 
 Verdict phản ánh review artifact, không quy đổi thành kết quả thực thi workflow hoặc API.

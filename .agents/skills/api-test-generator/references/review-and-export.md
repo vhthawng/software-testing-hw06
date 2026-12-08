@@ -15,7 +15,7 @@ Không kết luận hành vi SUT khi chưa chạy.
 | Readiness | READY dù thiếu oracle/data | Status/gaps |
 | Integrity | Summary/card/JSON khác nhau, actual/evidence giả, secrets trong file | Export |
 
-Finding: `id, category, severity, affected_ids, evidence, recommended_action, status, resolution`. Severity là mức lỗi artifact, không là severity lỗ hổng SUT. Status OPEN/RESOLVED/DEFERRED; deferred có lý do, không coi đã sửa. Lưu version/history.
+Finding: `id, category, severity, affected_ids, evidence, recommended_action, status, resolution`. Severity là mức lỗi artifact, không là severity lỗ hổng SUT. Status OPEN/RESOLVED/DEFERRED; deferred có lý do, không coi đã sửa. Lưu version/history. Kiểm tra origin, human_review và revision_history theo contract; AI revision không ghi đè review của người dùng hoặc chuyển nguồn tác giả.
 
 Validity của input/attempt, AI review status và execution status là ba trục riêng. Negative test tốt có validity INVALID nhưng execution Not Run. Không AI tự điền human audit labels như đã được người đánh giá.
 

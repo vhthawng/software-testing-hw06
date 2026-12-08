@@ -1,4 +1,4 @@
-> Bản lưu nguyên văn plan được chốt trong chat. Trạng thái/đầu vào mới nhất xem [Giai đoạn 0](phase-00-scope.md) và [progress.json](progress.json).
+> Kế hoạch hiện hành, đã điều chỉnh cách phân công review. Bản plan lịch sử giữ trong bằng chứng cũ; trạng thái mới nhất xem [progress.json](progress.json).
 
 # Kế hoạch hoàn thành HW06 — API Testing theo từng giai đoạn
 
@@ -9,13 +9,28 @@ Hoàn thành ba API thuộc **Pool A, B, C** theo chu trình: phân tích → AI
 - **Bạn cung cấp ba API sau**, xác nhận bộ ba không trùng hoàn toàn với thành viên nhóm.
 - **Giữ nguyên SUT**; lỗi thật được báo cáo trên GitHub Issues kèm ảnh.
 - Dùng **Postman + Newman**, xuất báo cáo HTML.
-- **Bạn trực tiếp commit/push**; AI chuẩn bị thay đổi, kiểm tra và đề xuất commit message.
+- **Giữ commit riêng từng bước theo §12**; HUMAN có thể ủy quyền AI commit/push từng mốc. Commit không mặc định đồng nghĩa đã review mọi file trong mốc đó.
 - Có diagram do bạn tự thiết kế/vẽ, pseudocode, skills và **video demo một API**.
 - **CI thực hiện tăng dần:** commit đầu chạy hai test pass; commit sau thêm một test tái hiện bug thật; sau đó mở rộng chạy toàn bộ suite.
 
 Mục tiêu lập kế hoạch là **≥35 case AI/API và ≥5 case tự bổ sung/API**, tương ứng khoảng ≥120 case duy nhất. Số lượng không được tăng bằng test trùng, cách đếm assertion thành case hoặc quy tắc tự đặt.
 
-Hiện đã có skills và audit; chưa có bộ test API HW06 được thực thi. Repo mới có một commit; cần commit baseline hiện tại trước khi bắt đầu các giai đoạn tiếp theo.
+Giai đoạn 0–1 đã commit/push; phần AI của Giai đoạn 2 đã hoàn tất, diagram hiện có đã được đối chiếu. Chưa sinh/chạy bộ test nghiệp vụ của ba API HW06.
+
+
+## Phân công review theo đề
+
+| Căn cứ | Việc HUMAN thực hiện | Cách tổ chức |
+|---|---|---|
+| §2 Human review | Đọc, hiểu, chịu trách nhiệm và sửa kết quả AI dùng trong bài nộp | Review gộp các đầu ra có ý nghĩa: phân tích/test design, generator và báo cáo; không tạo checkpoint riêng cho từng file phụ trợ. Không bỏ yêu cầu này của đề. |
+| §6.2 Audit | Gắn VALID/INVALID/INCOMPLETE và lý do cho từng case AI của cả ba API; sửa case sai/thiếu | Đây là mốc review từng mục bắt buộc trước khi chốt bộ case để thực thi. |
+| §6.3 Extend | Tự nghĩ ít nhất 5 case mới/API và giải thích AI bỏ sót | HUMAN tạo ý tưởng; AI chỉ hỗ trợ định dạng và tích hợp. |
+| §7, §11 | Tự quyết định thiết kế và tự vẽ diagram | Diagram hiện có đã đủ các bước; không yêu cầu vẽ lại. |
+| §9–10, §14–15 | Kiểm tra disclosure/audit, viết critique cá nhân, tự chấm và xác nhận nội dung bài nộp | Gộp ở mốc hoàn thiện báo cáo; không ép SV duyệt từng log tự động. |
+
+AI tự kiểm tra contract, fixture, pseudocode consistency, validator, references, code/scripts, dependency, coverage calculations, pipeline, raw results và links. Chỉ báo HUMAN khi có quyết định nghiệp vụ/thiết kế chưa rõ, việc cá nhân/tài khoản AI không làm được, hoặc đến mốc HUMAN nêu trên. Đầu ra kỹ thuật vẫn để mở cho SV đọc theo §2, nhưng không yêu cầu verdict riêng cho từng helper file, không dùng việc chưa review helper làm điều kiện chặn giai đoạn.
+
+Làm việc từng giai đoạn và từng kỹ thuật vẫn được giữ theo §2. Dừng ở cuối giai đoạn để bàn giao và chờ chỉ dẫn bước tiếp theo theo lựa chọn làm việc của SV; không gọi mọi lần bàn giao là một human review bắt buộc của đề. AI không tự điền verdict hoặc tuyên bố HUMAN đã review.
 
 ## 2. Trình tự thực hiện bài tập
 
@@ -50,7 +65,7 @@ Hiện đã có skills và audit; chưa có bộ test API HW06 được thực t
 **Bạn thực hiện**
 
 - Xử lý đăng nhập/kết nối tài khoản khi cần.
-- Xác nhận repository công khai, kiểm tra nội dung sẽ đưa lên repo.
+- Cung cấp quyền truy cập tài khoản nếu AI chưa có; AI tự xác minh repo công khai và nội dung public.
 - **Commit/push baseline**, sau đó commit phần thiết lập môi trường.
 
 Các công việc đã làm được ghi nhận tại baseline thực tế; không dựng lại lịch sử commit trước đó.
@@ -66,11 +81,11 @@ Các công việc đã làm được ghi nhận tại baseline thực tế; khô
 
 **Bạn thực hiện**
 
-- **Tự hoàn thiện diagram cuối**, có các nhánh security/schema và vòng review.
-- Review pseudocode, thiết kế và thay đổi skill.
-- **Commit/push thiết kế generator.**
+- Diagram hiện có đã đáp ứng; không cần bổ sung lại các bước.
+- Review gộp thiết kế generator khi dùng làm đầu ra bài nộp theo §2; không có mốc duyệt riêng contract, pseudocode, fixture hoặc validator.
+- Giữ mốc commit/push thiết kế generator; HUMAN có thể giao AI thực hiện.
 
-Human review nằm giữa các giai đoạn làm bài; không thêm checkpoint làm gián đoạn bên trong workflow generator.
+Không có human checkpoint bên trong workflow generator. AI tự review và sửa phần kỹ thuật, bàn giao gói thiết kế cùng giới hạn để SV có thể xem; không chặn giai đoạn vì thiếu verdict của từng file phụ trợ.
 
 ### Giai đoạn 3 — Chu kỳ cho từng API
 
@@ -78,12 +93,12 @@ Thực hiện lần lượt **API-A → API-B → API-C**. Trong mỗi API, chia
 
 | Chặng | AI thực hiện | Bạn thực hiện | Commit do bạn thực hiện |
 |---|---|---|---|
-| **Phân tích** | Trích input/context/rules/oracles; áp dụng từng kỹ thuật phù hợp; lập coverage obligations | Chủ động yêu cầu từng bước, review bảng phân tích và chốt gaps | `API-X analysis` |
-| **Generate** | Sinh mục tiêu ≥35 case, lưu bản ban đầu và bản AI self-review; deduplicate có truy vết | Kiểm tra phạm vi và tính đa dạng của output | `API-X generation` |
+| **Phân tích** | Trích input/context/rules/oracles; áp dụng từng kỹ thuật phù hợp; lập coverage obligations | Hướng dẫn AI từng bước; quyết định gaps nghiệp vụ cần HUMAN, review phân tích gộp với test design theo §2 | `API-X analysis` |
+| **Generate** | Sinh mục tiêu ≥35 case, lưu bản ban đầu và bản AI self-review; deduplicate có truy vết | Không thêm vòng duyệt riêng; đánh giá output tại chặng Human audit ngay sau đó | `API-X generation` |
 | **Human audit** | Cung cấp bảng review và áp dụng phản hồi | Gắn **VALID/INVALID/INCOMPLETE từng case**, dẫn nguồn, quyết định sửa/loại | `API-X human-audit` |
 | **Human extension** | Định dạng, kiểm tra trùng và tích hợp ý tưởng bạn cung cấp | **Tự nghĩ ≥5 case mới/API**, giải thích vì sao AI bỏ sót | `API-X human-extension` |
-| **Execute** | Tạo collection/data/assertions; chạy Newman; lưu raw output, HTML và actual results | Review scripts, kiểm chứng trên Postman và chụp bằng chứng | `API-X execution` |
-| **Report bugs** | Phân loại failures, tái hiện bug thật, soạn issue và report | Review kết luận, chụp ảnh thực tế, xác nhận nội dung issue | `API-X bugs` |
+| **Execute** | Tạo collection/data/assertions; chạy Newman; lưu raw output, HTML và actual results | Cung cấp thao tác/tài khoản nếu cần; ảnh và output phải từ run thật (§11). AI tự kiểm tra scripts/kết quả | `API-X execution` |
+| **Report bugs** | Phân loại failures, tái hiện bug thật, soạn issue và report | Review gộp bug report trong kết quả bài nộp (§2); hỗ trợ chụp nếu AI không thể thu ảnh thật | `API-X bugs` |
 
 Quy tắc bắt buộc:
 
@@ -116,8 +131,8 @@ Sau hai commit CI mẫu:
 
 **Bạn thực hiện**
 
-- Chạy Collection Runner với data file, kiểm tra console và chụp minh chứng.
-- Review full suite, kết quả và các issue mới.
+- Thao tác GUI/chụp minh chứng thật chỉ khi AI không thu được bằng chứng hợp lệ; đề không bắt buộc mọi thao tác Runner do HUMAN.
+- Review gộp kết quả suite và bug report theo §2; không thêm mốc duyệt scripts hoặc từng run.
 - **Commit/push từng phần mở rộng và lần thực thi hoàn chỉnh.**
 
 Monitors và mock servers là tính năng cân nhắc thêm, không bắt buộc dùng tất cả. Mock responses không thay bằng chứng kiểm thử SUT thật.
@@ -136,9 +151,9 @@ Monitors và mock servers là tính năng cân nhắc thêm, không bắt buộc
 **Bạn thực hiện**
 
 - Quay demo thật, giải thích workflow và đăng YouTube.
-- Review các báo cáo AI tạo.
+- Review gộp các báo cáo và đầu ra AI dùng trong bộ nộp theo §2; không duyệt riêng từng file phụ trợ.
 - Viết nhận xét cá nhân cho **AI Critique 200–300 từ**: AI sai/thiếu gì, nguyên nhân và bài học cộng tác.
-- Review kết luận audit theo mẫu; phân biệt với AI Critique bắt buộc.
+- Kiểm tra audit/disclosure và kết luận theo mẫu sử dụng; phân biệt với AI Critique bắt buộc. Không gán việc xác nhận audit thành đã review tất cả artifacts.
 - Điền thông tin, disclosure và xác nhận phần bản thân thực hiện.
 - **Commit/push báo cáo đã review.**
 
@@ -160,7 +175,7 @@ Hai lần chạy mẫu phải dùng cùng SUT baseline, cấu hình môi trườ
 
 **Bạn — HUMAN**
 
-- Review hai case và pipeline.
+- Hai case dùng lại human audit §6.2; không cần duyệt lại. AI tự kiểm tra pipeline.
 - **Commit/push thứ nhất.**
 - Kiểm tra GitHub Actions chạy xanh; chụp ảnh và lưu commit SHA/run URL.
 
@@ -176,7 +191,7 @@ Hai lần chạy mẫu phải dùng cùng SUT baseline, cấu hình môi trườ
 
 **Bạn — HUMAN**
 
-- Review case và diff.
+- Case dùng lại human audit §6.2; không tạo mốc duyệt diff/pipeline riêng.
 - **Commit/push thứ hai.**
 - Xác nhận run có **hai case pass, một case fail do bug đã xác minh**, pipeline báo thất bại.
 - Chụp ảnh, lưu commit SHA/run URL và liên kết issue.
@@ -198,17 +213,17 @@ Phương án CI này đã được chốt cho kế hoạch; không còn mốc ch
 Bạn trực tiếp thực hiện:
 
 1. Chọn/xác nhận ba API, cung cấp thông tin sinh viên và deadline.
-2. Hướng dẫn AI từng bước, review và quyết định trên artifacts.
+2. Hướng dẫn AI từng bước; review theo §2 và audit từng case theo §6.2, không duyệt riêng mọi helper artifact.
 3. Gắn verdict từng case và tự đề xuất ≥5 case mới/API.
 4. Tự thiết kế/vẽ diagram cuối.
-5. Commit/push sau baseline, môi trường, thiết kế và từng chặng của mỗi API.
+5. Giữ commit riêng sau baseline, môi trường, thiết kế và từng chặng của mỗi API; có thể ủy quyền AI thao tác Git.
 6. Thực hiện riêng hai commit CI mẫu; không gộp thành một commit.
 7. Chụp minh chứng Postman Console, bugs, GitHub Issues và CI runs.
 8. Quay/đăng video demo.
 9. Xác nhận AI Critique, disclosure, tự chấm, ký và nộp Moodle.
 10. Chuẩn bị vấn đáp **5–7 phút** nếu được chọn; AI hỗ trợ luyện câu hỏi dựa trên công việc thật.
 
-AI chuẩn bị commit message và danh sách thay đổi; bạn kiểm tra staging rồi commit. Mỗi mốc phải có artifacts đủ review trước khi chuyển bước.
+AI tự kiểm tra staging, secrets và thay đổi, chuẩn bị commit message; thực hiện Git khi đã được giao đúng mốc. Không coi review staging là yêu cầu HUMAN bắt buộc của đề.
 
 ## 5. Kiểm kê và điều kiện hoàn thành
 
@@ -231,6 +246,6 @@ Bộ nộp phải có:
 
 OpenAPI chuyển đổi là tùy chọn; nếu AI tạo thì phải audit.
 
-Trước đóng gói, AI kiểm tra chạy tái lập, ID/provenance, coverage tới assertions, thống kê khớp raw results, ảnh và links truy cập được, PDF hiển thị đúng. Bạn review bộ ZIP, xác nhận tính độc lập của bài kể cả prompts và **tự nộp Moodle đúng hạn**.
+Trước đóng gói, AI kiểm tra chạy tái lập, ID/provenance, coverage tới assertions, thống kê khớp raw results, ảnh và links truy cập được, PDF hiển thị đúng. Bạn review gộp nội dung cuối theo §2, xác nhận tính độc lập của bài kể cả prompts và **tự nộp Moodle đúng hạn**.
 
-**Bước triển khai tiếp theo chỉ là Giai đoạn 0 và baseline.** Sau đó hoàn thành từng chặng, bàn giao để bạn review/commit, rồi mới chuyển tiếp.
+**Mốc hiện tại:** Giai đoạn 2 hoàn tất phần AI; chờ chỉ dẫn commit/push hoặc bước tiếp theo. Không chờ review riêng contract/fixture. Giai đoạn 3 thực hiện từng chặng, giữ human audit từng case và human extension theo đề; không chạy hết bài một lần.

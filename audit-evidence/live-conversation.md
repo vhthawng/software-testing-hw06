@@ -2269,3 +2269,434 @@ SUT gốc vẫn nguyên vẹn cả 66 file, và origin/main đang ở đúng com
 
 ````
 
+<a id="m001797"></a>
+
+## M001797 — assistant — final_answer
+
+Thời gian: 2026-12-08T01:10:35.961000+07:00; turn: `01a251b0-d187-7db0-863e-2d00f0cecf0f`; artifacts: chưa ánh xạ.
+
+````text
+Đã **commit và push giai đoạn 1** lên `origin/main`.
+
+- Commit: [`0e2cc37`](https://github.com/vhthawng/software-testing-hw06/commit/0e2cc379135656ae72286c65c06f1698ba98393f)
+- Nội dung: môi trường kiểm thử, scripts, skills, bằng chứng Postman CLI/Newman và audit.
+- Đã xác minh SHA trên remote khớp local; SUT nguyên vẹn, token/runtime không được commit.
+
+**Dừng tại giai đoạn 1; giai đoạn 2 chưa bắt đầu.**
+````
+
+<a id="m001805"></a>
+
+## M001805 — user — chat
+
+Thời gian: 2026-12-08T01:12:22.803000+07:00; turn: `01a251b4-f1df-7f50-a0a6-370162058193`; artifacts: A19, A20, A21.
+
+````text
+Thực hiện giai đoạn 2
+
+````
+
+<a id="m001809"></a>
+
+## M001809 — assistant — commentary
+
+Thời gian: 2026-12-08T01:12:25.929000+07:00; turn: `01a251b4-f1df-7f50-a0a6-370162058193`; artifacts: A19, A20, A21.
+
+````text
+Mình sẽ đối chiếu phạm vi giai đoạn 2 trong plan, rồi thực hiện đến mốc cần bạn review.
+
+````
+
+<a id="m001820"></a>
+
+## M001820 — assistant — commentary
+
+Thời gian: 2026-12-08T01:12:41.281000+07:00; turn: `01a251b4-f1df-7f50-a0a6-370162058193`; artifacts: A19, A20, A21.
+
+````text
+Giai đoạn 2 gồm đối chiếu skills, viết pseudocode và kiểm tra tích hợp bằng dữ liệu giả lập độc lập. Mình sẽ áp dụng `api-test-generator`, `skill-creator` và `ai-audit-log`; chưa sinh test cho ba API chính. Diagram cuối vẫn do bạn hoàn thiện theo plan.
+
+````
+
+<a id="m001846"></a>
+
+## M001846 — assistant — commentary
+
+Thời gian: 2026-12-08T01:13:31.134000+07:00; turn: `01a251b4-f1df-7f50-a0a6-370162058193`; artifacts: A19, A20, A21.
+
+````text
+Các quy tắc Decision Table và State Transition trong skills phù hợp với những trang bài giảng vừa đối chiếu. Mình thấy contract chung còn thiếu trường rõ ràng để giữ `origin`, human verdict và lịch sử sửa. Mình sẽ bổ sung phần đó, rồi thử luồng trên API giả lập; kiểm tra cả việc probe không tăng coverage và rút gọn bảng không đồng nghĩa đã test mọi tổ hợp.
+
+````
+
+<a id="m001884"></a>
+
+## M001884 — assistant — commentary
+
+Thời gian: 2026-12-08T01:16:28.599000+07:00; turn: `01a251b4-f1df-7f50-a0a6-370162058193`; artifacts: A19, A20, A21.
+
+````text
+Bản thử đã xuất đủ kết quả của năm nhánh vào một bộ test chung. Cả 12 kiểm tra tích hợp đều pass: bắt được ID lỗi, dữ liệu giả mạo kết quả chạy và việc ghi đè origin/review. Fixture còn một gap về cách tạo field optional, nên kết quả được giữ là `PARTIAL`; cả 10 case giả lập đều `Not Run`. Các kiểm tra này chưa chứng minh hành vi của SUT.
+
+````
+
+<a id="m001936"></a>
+
+## M001936 — assistant — commentary
+
+Thời gian: 2026-12-08T01:19:31.377000+07:00; turn: `01a251b4-f1df-7f50-a0a6-370162058193`; artifacts: A19, A20, A21.
+
+````text
+Phần kiểm tra đã hoàn tất: 12/12 test tích hợp pass, sáu skill qua validator cấu trúc, SUT vẫn nguyên vẹn. Mình đang cập nhật audit và hướng dẫn bàn giao. Để chốt giai đoạn 2, bạn còn cần tự sửa diagram cuối và review pseudocode/contract; mình sẽ để các mục đó ở trạng thái chờ bạn.
+
+````
+
+<a id="m001966"></a>
+
+## M001966 — assistant — final_answer
+
+Thời gian: 2026-12-08T01:20:52.553000+07:00; turn: `01a251b4-f1df-7f50-a0a6-370162058193`; artifacts: A19, A20, A21.
+
+````text
+Đã hoàn thành phần AI của **giai đoạn 2**, đang chờ bạn review:
+
+- Viết [pseudocode generator](D:/university/software-testing/HW06/docs/generator-pseudocode.md).
+- Bổ sung contract 1.1 để giữ `origin`, human review và lịch sử sửa.
+- Thử bằng 10 case giả lập độc lập: **12/12 kiểm tra tích hợp pass**, sáu skill qua validator.
+- Cập nhật audit; chưa sinh test cho ba API chính.
+
+Bạn xem [bàn giao giai đoạn 2](D:/university/software-testing/HW06/docs/phase-02-generator.md), rồi **tự hoàn thiện diagram cuối và review pseudocode/contract**. Trong file có hướng dẫn sửa diagram.
+
+**Chưa commit/push và chưa chuyển giai đoạn 3.**
+````
+
+<a id="m001974"></a>
+
+## M001974 — user — chat
+
+Thời gian: 2026-12-08T01:25:17.314000+07:00; turn: `01a251c0-c284-7ee0-880d-5a0a78697319`; artifacts: A19.
+
+````text
+tôi thấy diagram tôi vẽ đã có sẵn các bước đó rồi mà?? skills được tạo ra dựa trên diagram của tôi mà? hãy giải thích điều này
+
+````
+
+<a id="m001978"></a>
+
+## M001978 — assistant — commentary
+
+Thời gian: 2026-12-08T01:25:20.415000+07:00; turn: `01a251c0-c284-7ee0-880d-5a0a78697319`; artifacts: A19.
+
+````text
+Mình sẽ kiểm tra lại diagram hiện có với các mục bàn giao vừa ghi, để phân biệt bản thiết kế ban đầu và bản bạn đã cập nhật.
+
+````
+
+<a id="m001995"></a>
+
+## M001995 — assistant — commentary
+
+Thời gian: 2026-12-08T01:25:47.217000+07:00; turn: `01a251c0-c284-7ee0-880d-5a0a78697319`; artifacts: A19.
+
+````text
+Bạn nói đúng. Bản PNG và Excalidraw hiện tại đã có Security, Response Schema, AI Review, giới hạn vòng sửa và Export. Mình đã dựa vào diagram cũ trong lịch sử chat khi ghi checklist, thay vì kiểm tra file hiện tại — đó là lỗi của mình. Mình sẽ bỏ yêu cầu bạn thêm lại các bước đã có.
+
+````
+
+<a id="m002010"></a>
+
+## M002010 — assistant — final_answer
+
+Thời gian: 2026-12-08T01:26:36.155000+07:00; turn: `01a251c0-c284-7ee0-880d-5a0a78697319`; artifacts: A19.
+
+````text
+**Bạn nói đúng; yêu cầu bạn bổ sung diagram ở lượt trước là sai.** Mình đã dựa vào hình ban đầu trong chat mà chưa kiểm tra file hiện tại.
+
+Mình vừa xem lại cả PNG và Excalidraw. Diagram đã có đủ:
+
+- Năm nhánh Domain/BVA, Decision Table, State Transition, Security, Response Schema.
+- Unified Coverage Matrix → Test Generation → AI Review.
+- Vòng sửa, giới hạn số lần sửa và Export.
+
+**Skills cụ thể hóa workflow bạn đã thiết kế.** Các chi tiết như `analysis_only`, cách tính coverage, oracle và lưu lịch sử sửa thuộc phần triển khai, không bắt buộc phải đưa hết lên diagram.
+
+Mình đã sửa checklist và audit để bỏ yêu cầu bạn vẽ thêm các bước đã có. Phần còn chờ ở giai đoạn 2 là bạn review pseudocode, contract và kết quả kiểm tra.
+````
+
+<a id="m002017"></a>
+
+## M002017 — user — chat
+
+Thời gian: 2026-12-08T01:27:38.287000+07:00; turn: `01a251c2-ea0f-7c01-b9ad-4dce6e6095fe`; artifacts: chưa ánh xạ.
+
+````text
+các đoạn hội thoại nãy giờ vấn được ghi audit chứ?
+
+````
+
+<a id="m002020"></a>
+
+## M002020 — assistant — commentary
+
+Thời gian: 2026-12-08T01:27:40.586000+07:00; turn: `01a251c2-ea0f-7c01-b9ad-4dce6e6095fe`; artifacts: chưa ánh xạ.
+
+````text
+Mình sẽ kiểm tra log audit và đồng bộ các lượt vừa rồi để xác nhận chính xác.
+
+````
+
+<a id="m002033"></a>
+
+## M002033 — assistant — final_answer
+
+Thời gian: 2026-12-08T01:28:00.757000+07:00; turn: `01a251c2-ea0f-7c01-b9ad-4dce6e6095fe`; artifacts: chưa ánh xạ.
+
+````text
+**Có. Mình vừa kiểm tra và đồng bộ:** các trao đổi gần đây, gồm phần bạn phản biện diagram và phần mình nhận lỗi/đính chính, đều đã được lưu **nguyên văn, kèm timestamp**.
+
+- [Nhật ký hội thoại](D:/university/software-testing/HW06/audit-evidence/live-conversation.md)
+- [Báo cáo audit](D:/university/software-testing/HW06/AI-Audit-Report.md)
+
+Watcher đang hoạt động để tiếp tục thu câu trả lời cuối. Phạm vi loại trừ trước đây và verdict của bạn vẫn được giữ nguyên.
+````
+
+<a id="m002042"></a>
+
+## M002042 — user — chat
+
+Thời gian: 2026-12-08T22:11:46.926000+07:00; turn: `01a25635-f1d6-7251-9eb4-0c86bce45c4d`; artifacts: chưa ánh xạ.
+
+````text
+tập hợp các nội dung tôi cần review để tôi có thể click vào và xem nội dung
+
+````
+
+<a id="m002045"></a>
+
+## M002045 — assistant — commentary
+
+Thời gian: 2026-12-08T22:11:51.699000+07:00; turn: `01a25635-f1d6-7251-9eb4-0c86bce45c4d`; artifacts: chưa ánh xạ.
+
+````text
+Mình sẽ gom các nội dung cần review của giai đoạn 2 thành một trang có link trực tiếp, kèm phần bạn cần kiểm tra ở mỗi mục.
+
+````
+
+<a id="m002060"></a>
+
+## M002060 — assistant — final_answer
+
+Thời gian: 2026-12-08T22:12:30.648000+07:00; turn: `01a25635-f1d6-7251-9eb4-0c86bce45c4d`; artifacts: chưa ánh xạ.
+
+````text
+Bạn review **giai đoạn 2** theo thứ tự dưới đây. Diagram đã đủ bước; không cần vẽ lại.
+
+| Mục | Click để xem | Cần kiểm tra |
+|---|---|---|
+| **1. Pseudocode — A19** | [Luồng generator](D:/university/software-testing/HW06/docs/generator-pseudocode.md) | Có đúng diagram của bạn; cách chọn skills, hợp nhất coverage và vòng AI review có hợp lý? |
+| **2. Contract mới — A21** | [Contract 1.1](D:/university/software-testing/HW06/.agents/skills/api-test-generator/references/contract.md) · [Diff thay đổi](D:/university/software-testing/HW06/audit-evidence/phase-02-skill-changes.diff) | Tập trung phần **Provenance và review history**: giữ nguồn AI/HUMAN, verdict và lịch sử sửa. |
+| **3. Đầu vào thử — A20** | [Đặc tả API giả lập](D:/university/software-testing/HW06/evidence/generator/synthetic-label-publish/spec.md) | Đọc trước để đối chiếu expected của các test. Đây là dữ liệu độc lập với bài chính. |
+| **4. Đầu ra thử — A20** | [10 test cases](D:/university/software-testing/HW06/evidence/generator/synthetic-label-publish/test-cases.md) · [Coverage matrix](D:/university/software-testing/HW06/evidence/generator/synthetic-label-publish/coverage-matrix.md) | Expected đúng nguồn? Setup khả thi? Probe có bị tính nhầm coverage? Gap có được giữ rõ? |
+| **5. Review và kiểm chứng — A20** | [AI review](D:/university/software-testing/HW06/evidence/generator/synthetic-label-publish/review-report.md) · [12 kiểm tra tích hợp](D:/university/software-testing/HW06/evidence/generator/integration-tests.txt) · [Validator skills](D:/university/software-testing/HW06/evidence/generator/skill-validation.json) | Xem lỗi đã sửa, giới hạn kiểm chứng và phần còn thiếu. |
+
+Bạn có thể phản hồi theo **A19, A20, A21**: `VALID / INVALID / INCOMPLETE`, kèm lý do và chỗ muốn sửa. Không cần review lại năm skill chuyên môn đã duyệt vì nội dung của chúng không thay đổi ở giai đoạn này.
+````
+
+<a id="m002067"></a>
+
+## M002067 — user — chat
+
+Thời gian: 2026-12-08T22:32:54.882000+07:00; turn: `01a25649-494e-7ee0-b64f-e4f66290fd2a`; artifacts: chưa ánh xạ.
+
+````text
+contract là cái gì đó? mà sao bạn thay đổi
+
+````
+
+<a id="m002072"></a>
+
+## M002072 — assistant — commentary
+
+Thời gian: 2026-12-08T22:32:59.962000+07:00; turn: `01a25649-494e-7ee0-b64f-e4f66290fd2a`; artifacts: chưa ánh xạ.
+
+````text
+Mình sẽ mở đúng phần contract đã sửa để giải thích nó dùng làm gì và vì sao có thay đổi trong giai đoạn 2.
+
+````
+
+<a id="m002085"></a>
+
+## M002085 — assistant — final_answer
+
+Thời gian: 2026-12-08T22:33:26.593000+07:00; turn: `01a25649-494e-7ee0-b64f-e4f66290fd2a`; artifacts: chưa ánh xạ.
+
+````text
+**Contract ở đây là quy ước chung về cấu trúc dữ liệu giữa các skills và orchestrator.** Ví dụ, mỗi nhánh trả về danh sách nghĩa vụ coverage, nguồn yêu cầu, test candidates và gaps theo cùng cách đặt tên để orchestrator hợp nhất được.
+
+File này đã có từ lúc tạo skills. Trong giai đoạn 2, mình bổ sung ba trường:
+
+| Trường | Mục đích |
+|---|---|
+| `origin` | Ghi test ban đầu do AI hay HUMAN nghĩ ra. |
+| `human_review` | Lưu verdict, lý do và bản sửa bạn cung cấp; chưa review thì để trống. |
+| `revision_history` | Ghi ai sửa gì, vì sao; giữ được lịch sử thay đổi. |
+
+**Lý do sửa:** plan giai đoạn 2 đã yêu cầu giữ nguồn AI/HUMAN, human verdict và lịch sử sửa, nhưng contract cũ chưa định nghĩa rõ các trường đó. Chẳng hạn, test do AI sinh rồi bạn sửa vẫn phải giữ `origin = AI`, tránh tính nhầm thành case HUMAN tự bổ sung.
+
+Mình đặt phiên bản `1.1` để phân biệt cấu trúc mới với bản cũ. Đây là bổ sung cách lưu dữ liệu, workflow trong diagram của bạn vẫn giữ nguyên. Thay đổi hiện **chưa commit/push**, đang chờ bạn review tại [contract.md](D:/university/software-testing/HW06/.agents/skills/api-test-generator/references/contract.md).
+````
+
+<a id="m002092"></a>
+
+## M002092 — user — chat
+
+Thời gian: 2026-12-08T22:35:01.558000+07:00; turn: `01a2564b-3ca8-70b1-bbc0-5678ae29e572`; artifacts: chưa ánh xạ.
+
+````text
+cái file coverage matrix là cái gì vậy, file mẫu à? sao nội dung nó ghi cái gì không vậy?
+
+````
+
+<a id="m002095"></a>
+
+## M002095 — assistant — commentary
+
+Thời gian: 2026-12-08T22:35:04.573000+07:00; turn: `01a2564b-3ca8-70b1-bbc0-5678ae29e572`; artifacts: chưa ánh xạ.
+
+````text
+Mình sẽ mở đúng file coverage matrix đã gửi để giải thích các dòng trong đó và kiểm tra vì sao nó khó đọc.
+
+````
+
+<a id="m002110"></a>
+
+## M002110 — assistant — final_answer
+
+Thời gian: 2026-12-08T22:35:37.312000+07:00; turn: `01a2564b-3ca8-70b1-bbc0-5678ae29e572`; artifacts: chưa ánh xạ.
+
+````text
+**Đó là bảng đối chiếu “điều cần kiểm tra → test case kiểm tra điều đó”.** Nó giúp biết phần nào đã có test và phần nào còn thiếu.
+
+File mình gửi là **kết quả minh họa trên API giả lập dùng thử generator ở giai đoạn 2**. Chưa phải coverage matrix của ba API trong bài HW06. Mình trình bày toàn mã và thuật ngữ tiếng Anh nên khó hiểu; phần bàn giao đó chưa rõ.
+
+API giả lập quy định `title` dài **1–4 ký tự**. Đọc vài dòng trong bảng như sau:
+
+| Dòng trong file | Nghĩa thực tế |
+|---|---|
+| `domain:len0 → TC-L0 → Yes` | Cần kiểm tra title rỗng; đã thiết kế case TC-L0 cho việc này. |
+| `security:ownership → TC-NONOWNER → Yes` | Cần kiểm tra người không sở hữu tài nguyên bị từ chối; đã có case tương ứng. |
+| `response-schema:note → — → No` | Cần kiểm tra kiểu dữ liệu của `note`, nhưng chưa có cách chuẩn bị dữ liệu để response trả field này. |
+| `domain:null-probe → TC-PROBE → No` | Có case thử `null`, nhưng chưa biết hành vi đúng phải là gì nên chưa tính là đã phủ yêu cầu. |
+
+**`Yes` chỉ có nghĩa “đã thiết kế test với phép kiểm tra tương ứng”, không có nghĩa test đã chạy hoặc pass.** Toàn bộ case giả lập vẫn là `Not Run`.
+
+Khi làm ba API chính, bảng này sẽ dùng **yêu cầu thật, mô tả điều cần kiểm tra bằng tiếng Việt và ID test thật** để bạn review được trực tiếp.
+````
+
+<a id="m002155"></a>
+
+## M002155 — user — chat
+
+Thời gian: 2026-12-08T22:40:25.376000+07:00; turn: `01a25650-2d6c-72a2-9a01-996281889d4c`; artifacts: chưa ánh xạ.
+
+````text
+vậy ở phần này tôi sẽ review những gì
+
+````
+
+<a id="m002160"></a>
+
+## M002160 — assistant — commentary
+
+Thời gian: 2026-12-08T22:40:29.344000+07:00; turn: `01a25650-2d6c-72a2-9a01-996281889d4c`; artifacts: chưa ánh xạ.
+
+````text
+Mình sẽ đối chiếu phần bàn giao giai đoạn 2 với plan vừa sửa để chỉ rõ bạn cần review những gì.
+
+````
+
+<a id="m002173"></a>
+
+## M002173 — assistant — final_answer
+
+Thời gian: 2026-12-08T22:40:59.464000+07:00; turn: `01a25650-2d6c-72a2-9a01-996281889d4c`; artifacts: chưa ánh xạ.
+
+````text
+Ở **giai đoạn 2**, bạn chỉ cần **review tổng thể thiết kế generator**: phần mình triển khai có đúng ý tưởng trong diagram của bạn không.
+
+Mở [pseudocode](D:/university/software-testing/HW06/docs/generator-pseudocode.md), kiểm tra ba điểm:
+
+1. **Đúng luồng:** phân tích yêu cầu → chọn kỹ thuật → năm nhánh → hợp nhất coverage → sinh test → AI review → xuất kết quả.
+2. **Đúng cách vận hành:** AI tự sửa với số vòng giới hạn, không dừng hỏi human giữa workflow; thiếu thông tin thì ghi rõ gap.
+3. **Giữ nguồn và lịch sử:** phân biệt case AI/HUMAN, không ghi đè nhận xét của bạn hoặc giả kết quả đã chạy.
+
+Bạn chỉ cần phản hồi **đồng ý thiết kế tổng thể** hoặc chỉ ra điểm muốn sửa. Không cần chấm từng file contract, code kiểm tra hay case giả lập.
+
+Đến **giai đoạn 3**, khi có test cho API thật, bạn mới phải gắn `VALID / INVALID / INCOMPLETE` và lý do **cho từng case** theo đề.
+````
+
+<a id="m002180"></a>
+
+## M002180 — user — chat
+
+Thời gian: 2026-12-08T22:42:33.353000+07:00; turn: `01a25652-20c7-71a2-bfc8-e210f1df79b0`; artifacts: A19, A21.
+
+````text
+tôi thấy phần Pseudocode phù hợp với diagram và có logic orchestration hợp lý. Chỉ cần làm rõ điều kiện kiểm tra coverage targets trong vòng AI review.
+
+
+
+````
+
+<a id="m002183"></a>
+
+## M002183 — assistant — commentary
+
+Thời gian: 2026-12-08T22:42:36.238000+07:00; turn: `01a25652-20c7-71a2-bfc8-e210f1df79b0`; artifacts: A19, A21.
+
+````text
+Mình sẽ làm rõ cách AI review đối chiếu coverage targets với coverage đã thiết kế, và cách xử lý khi chưa đạt mục tiêu. Mình cũng sẽ ghi nhận nhận xét của bạn vào audit.
+
+````
+
+<a id="m002205"></a>
+
+## M002205 — assistant — final_answer
+
+Thời gian: 2026-12-08T22:44:09.853000+07:00; turn: `01a25652-20c7-71a2-bfc8-e210f1df79b0`; artifacts: A19, A21.
+
+````text
+Đã cập nhật [pseudocode](D:/university/software-testing/HW06/docs/generator-pseudocode.md) và hướng dẫn orchestrator:
+
+- **Mỗi vòng AI review** tính lại coverage và so với target của từng loại.
+- **Chưa đạt:** chỉ rõ nghĩa vụ còn thiếu, bổ sung test hoặc sửa assertion/setup rồi review lại.
+- **Thiếu oracle/fixture:** ghi chưa thể đánh giá; không tính là đạt.
+- **Hết vòng sửa vẫn thiếu:** xuất `PARTIAL`, giữ rõ phần chưa đạt; không hạ target để pass.
+
+Ví dụ: target phủ đủ **4 điểm biên**, mới có assertion cho **3 điểm** → phải ghi thiếu điểm thứ tư.
+
+Đã lưu nhận xét của bạn và bản sửa vào audit. Chưa commit/push.
+````
+
+<a id="m002212"></a>
+
+## M002212 — user — chat
+
+Thời gian: 2026-12-08T22:45:22.695000+07:00; turn: `01a25654-b45c-7a02-9bd3-6c4edf9475ad`; artifacts: chưa ánh xạ.
+
+````text
+commit và push đi
+
+````
+
+<a id="m002215"></a>
+
+## M002215 — assistant — commentary
+
+Thời gian: 2026-12-08T22:45:26.052000+07:00; turn: `01a25654-b45c-7a02-9bd3-6c4edf9475ad`; artifacts: chưa ánh xạ.
+
+````text
+Mình sẽ kiểm tra các thay đổi của giai đoạn 2, đồng bộ audit rồi commit và push lên `origin/main`.
+
+````
+

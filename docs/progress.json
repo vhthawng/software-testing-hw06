@@ -1,5 +1,5 @@
 {
-  "current_phase": "1",
+  "current_phase": "2",
   "phase_status": "COMPLETED",
   "student": {
     "name": "Võ Hữu Thắng",
@@ -45,7 +45,8 @@
     "commit_and_push_owner": "HUMAN",
     "video_demo_selected": true,
     "ci_strategy": "two verified passing cases -> add one verified bug case -> expand to full suite",
-    "ci_scope_disclosure_required": true
+    "ci_scope_disclosure_required": true,
+    "review_policy": "Per-case audit required by section 6.2; section 2 review grouped by deliverable; AI verifies technical helpers without individual approval gates"
   },
   "human_actions_pending": [],
   "plan_source": {
@@ -71,7 +72,7 @@
   "phases": {
     "0": "COMMITTED_ON_ORIGIN",
     "1": "COMPLETED",
-    "2": "NOT_STARTED",
+    "2": "COMPLETED",
     "3": "NOT_STARTED",
     "4": "NOT_STARTED",
     "5": "NOT_STARTED",
@@ -134,5 +135,25 @@
     "review_gate": "Student accepted handover and authorized commit/push",
     "delivery_verification": "Git history and origin/main; verify after push",
     "phase_2_started": false
+  },
+  "phase_01_commit": {
+    "sha": "0e2cc379135656ae72286c65c06f1698ba98393f",
+    "present_on_origin": true
+  },
+  "generator": {
+    "contract_version": "1.1",
+    "synthetic_design_cases": 10,
+    "formal_hw06_cases_counted": 0,
+    "api_execution": false,
+    "evidence": "evidence/generator/synthetic-label-publish/manifest.json",
+    "review_guide": "docs/phase-02-generator.md",
+    "diagram_final_human": "PRESENT_VERIFIED_PNG_AND_EXCALIDRAW"
+  },
+  "phase_02_commit_authorization": {
+    "executor": "AI",
+    "delegated_by": "HUMAN",
+    "scope": "Commit and push phase-02 generator design",
+    "verification": "Git history and origin/main checked after push",
+    "phase_3_started": false
   }
 }

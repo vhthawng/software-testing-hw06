@@ -32,7 +32,7 @@ Coverage có điều kiện phải giữ điều kiện kích hoạt. Assertion 
 
 Sinh từ candidates và obligations còn thiếu, có data cụ thể hoặc fixture recipe rõ. Link dependency và assertions vào steps. Mục tiêu số lượng không là lý do tạo case trùng/tự đặt rule; thiếu mục tiêu có căn cứ thì báo và giải thích.
 
-Giữ bản generation đầu cho audit. Finding model quay lại skill sở hữu, re-merge và cập nhật cases bị ảnh hưởng; finding data/steps/assertions sửa case. Không chỉ quay về matrix khi lỗi nằm ở model nguồn. IDs giữ ổn định khi mục tiêu test không đổi.
+Giữ bản generation đầu cho audit. Finding model quay lại skill sở hữu, re-merge và cập nhật cases bị ảnh hưởng; finding data/steps/assertions sửa case. Không chỉ quay về matrix khi lỗi nằm ở model nguồn. IDs giữ ổn định khi mục tiêu test không đổi. Giữ origin, human_review và lịch sử sửa theo contract, kể cả khi gộp hoặc retire case.
 
 ```text
 context = normalize_inputs_and_sources(input)
@@ -42,13 +42,19 @@ obligations = merge_with_source_and_id_maps(analyses)
 suite = generate_from_models_and_candidates(context, analyses, obligations)
 save_initial_snapshot(suite)
 for revision in 0..max_revisions:
+    coverage = designed_coverage_from_qualifying_assertions(obligations, suite)
+    target_results = compare_configured_targets_by_metric(coverage, context.configuration)
     findings = review(context, analyses, obligations, suite)
+    findings += unmet_targets_and_required_obligation_findings(target_results, obligations)
     if no_actionable_findings(findings): break
     if revision == max_revisions or no_supported_progress(findings): break
     analyses = revise_affected_modules(analyses, findings)
     obligations = merge_with_source_and_id_maps(analyses)
-    suite = revise_affected_cases(suite, analyses, findings)
+    suite = add_missing_and_revise_affected_cases(suite, analyses, findings)
+    reconcile_denominators_with_source_and_history_without_lowering_targets()
 export_all(context, routes, analyses, obligations, suite, findings)
 ```
 
 Mặc định max_revisions=2: review đầu, tối đa hai lần sửa/review lại. Gaps không thể giải quyết từ nguồn hiện có không kích hoạt lặp vô ích. Export status COMPLETE_WITH_AI_REVIEW/PARTIAL/BLOCKED dựa scope đã xử lý, không dựa số test hoặc hết lượt sửa. COMPLETE chỉ khi scope được phân tích và không còn gap/finding ảnh hưởng nghĩa vụ trong scope.
+
+Coverage targets kiểm tra ở mỗi vòng review, tách từng metric và mục tiêu số case. Ghi MET/NOT_MET/UNASSESSABLE/NOT_APPLICABLE, target/actual, nghĩa vụ thiếu và skill sở hữu. Không có target thì vẫn giữ nghĩa vụ bắt buộc, không tự áp ngưỡng phần trăm. Probe không tăng requirement coverage; unknown oracle/fixture không là MET. Mẫu số rỗng chỉ N/A nếu thực sự không áp dụng; thiếu model để xác định mẫu số là UNASSESSABLE. Không xóa nghĩa vụ hoặc hạ target để pass. Re-merge thay scope cần nguồn/history. Hết vòng hoặc không thể tiến triển thì giữ shortfalls/gaps và xuất PARTIAL (hoặc BLOCKED khi không có scope có căn cứ), không coi đạt số case là hoàn thành coverage.

@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "HW06 test tooling; the supplied EShop SUT remains unchanged",
-  "engines": { "node": ">=24 <25" },
+  "engines": {
+    "node": ">=24 <25"
+  },
   "scripts": {
     "env:prepare": "node tools/api-environment.mjs prepare",
     "env:install": "npm ci --prefix .local/sut/backend",
@@ -15,7 +17,9 @@
     "env:smoke:postman-cli": "node tools/run-postman-cli-smoke.mjs",
     "env:stop": "node tools/api-environment.mjs stop",
     "env:reset": "node tools/api-environment.mjs reset",
-    "env:verify-source": "node tools/api-environment.mjs verify-source"
+    "env:verify-source": "node tools/api-environment.mjs verify-source",
+    "generator:check": "node tools/validate-generator-design.mjs evidence/generator/synthetic-label-publish/bundle.json",
+    "generator:test": "node --test tools/test-generator-design.mjs"
   },
   "devDependencies": {
     "newman": "6.2.3",
