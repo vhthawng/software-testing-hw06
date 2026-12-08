@@ -1,0 +1,49 @@
+{
+  "source_ref": "audit-evidence/live-conversation.md#m002360",
+  "human_cases": 6,
+  "cases": [
+    {
+      "id": "A-043",
+      "source_ref": "audit-evidence/live-conversation.md#m002360",
+      "scenario_verbatim": "Cập nhật profile bằng token B.",
+      "expected_verbatim": "Profile B được cập nhật, profile A không đổi.",
+      "why_ai_missed_verbatim": "Tập trung vào negative authorization, bỏ qua positive ownership."
+    },
+    {
+      "id": "A-044",
+      "source_ref": "audit-evidence/live-conversation.md#m002360",
+      "scenario_verbatim": "Đồng thời thiếu JWT và phone sai định dạng.",
+      "expected_verbatim": "Profile A/B không thay đổi.",
+      "why_ai_missed_verbatim": "Bỏ qua tổ hợp nhiều điều kiện không hợp lệ."
+    },
+    {
+      "id": "A-045",
+      "source_ref": "audit-evidence/live-conversation.md#m002360",
+      "scenario_verbatim": "Cập nhật không hợp lệ, sau đó cập nhật hợp lệ.",
+      "expected_verbatim": "Request sau cập nhật thành công.",
+      "why_ai_missed_verbatim": "Chưa xét khả năng phục hồi sau rejection."
+    },
+    {
+      "id": "A-046",
+      "source_ref": "audit-evidence/live-conversation.md#m002360",
+      "scenario_verbatim": "Gửi cùng request PUT hợp lệ hai lần.",
+      "expected_verbatim": "Giá trị profile sau hai lần cập nhật giống nhau.",
+      "why_ai_missed_verbatim": "Chưa xét tính idempotency của dữ liệu profile."
+    },
+    {
+      "id": "A-047",
+      "source_ref": "audit-evidence/live-conversation.md#m002360",
+      "scenario_verbatim": "Phone chứa khoảng trắng cuối chuỗi.",
+      "expected_verbatim": "Không lưu phone chứa khoảng trắng.",
+      "why_ai_missed_verbatim": "Chỉ xét khoảng trắng nội bộ, bỏ qua normalization."
+    },
+    {
+      "id": "A-048",
+      "source_ref": "audit-evidence/live-conversation.md#m002360",
+      "scenario_verbatim": "Name chứa dấu nháy đơn, ví dụ `O'Connor`.",
+      "expected_verbatim": "Lưu và đọc lại đúng giá trị nếu đặc tả cho phép.",
+      "why_ai_missed_verbatim": "Tập trung vào SQL injection, bỏ qua ký tự đặc biệt trong dữ liệu thông thường."
+    }
+  ],
+  "duplicate_check": "Không có cùng setup/actor/sequence/assertion goal trong snapshot AI. A-048 ordinary apostrophe round-trip khác SQL-literal non-owner-effect probes A-036/037."
+}

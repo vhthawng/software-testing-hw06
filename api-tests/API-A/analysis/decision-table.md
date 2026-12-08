@@ -18,3 +18,7 @@ Không rút gọn vì chưa chứng minh tương đương mọi response/side ef
 ## HUMAN extension
 
 A-044 bổ sung D6 (JWT không hợp lệ + phone sai), nâng số original combinations được chọn từ 4/8 lên 5/8. D4/D7/D8 tiếp tục deferred. Bảng/snapshot trước extension vẫn giữ riêng.
+
+## Review lần hai
+
+Review lần hai: A-048 mới bổ sung D4; current selected original rules D1–D6 = 6/8, D7/D8 còn deferred.

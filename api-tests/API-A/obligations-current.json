@@ -669,46 +669,54 @@
     "id": "human:A-047",
     "local_id": "A-047",
     "operation_id": "API-A",
-    "module": "domain",
-    "kind": "class",
-    "predicate": "Phone chứa khoảng trắng cuối chuỗi. Không lưu phone chứa khoảng trắng.",
+    "module": "security",
+    "kind": "security_check",
+    "predicate": "Client gửi đồng thời role=admin và user_id=B cùng dữ liệu nominal. Không thay đổi role của A hoặc profile B.",
     "source_ids": [
       "SRS",
       "API",
       "HUMAN-REVIEW-A"
     ],
     "requirement_ids": [
-      "A-PHONE"
+      "A-ROLE",
+      "A-OWN"
     ],
-    "risk_ids": [],
+    "risk_ids": [
+      "RISK-SEC"
+    ],
     "oracle_ids": [
-      "OR-A-PHONE"
+      "OR-A-ROLE",
+      "OR-A-OWN"
     ],
     "feasibility": "FEASIBLE",
     "disposition": "IN_SCOPE",
-    "rationale": "HUMAN đề xuất: Chỉ xét khoảng trắng nội bộ, bỏ qua normalization."
+    "rationale": "HUMAN thay scenario với căn cứ FR-04/SEC-06; không tự đặt validation policy."
   },
   {
     "id": "human:A-048",
     "local_id": "A-048",
     "operation_id": "API-A",
-    "module": "domain",
-    "kind": "class",
-    "predicate": "Name chứa dấu nháy đơn, ví dụ O’Connor. Lưu và đọc lại đúng giá trị nếu đặc tả cho phép.",
+    "module": "decision-table",
+    "kind": "decision_rule",
+    "predicate": "Phone sai định dạng đồng thời gửi role=admin. Không lưu phone sai và không thay đổi role.",
     "source_ids": [
       "SRS",
       "API",
       "HUMAN-REVIEW-A"
     ],
-    "requirement_ids": [],
+    "requirement_ids": [
+      "A-ROLE",
+      "A-PHONE"
+    ],
     "risk_ids": [
-      "RISK-INPUT"
+      "RISK-SEC"
     ],
     "oracle_ids": [
-      "OR-OBS"
+      "OR-A-PHONE",
+      "OR-A-ROLE"
     ],
-    "feasibility": "UNKNOWN",
+    "feasibility": "FEASIBLE",
     "disposition": "IN_SCOPE",
-    "rationale": "HUMAN đề xuất: Tập trung vào SQL injection, bỏ qua ký tự đặc biệt trong dữ liệu thông thường."
+    "rationale": "HUMAN thay scenario với căn cứ FR-04/SEC-06; không tự đặt validation policy."
   }
 ]

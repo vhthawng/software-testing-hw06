@@ -165,15 +165,15 @@
       "analysis": "DONE",
       "generation": "DONE",
       "ai_cases": 42,
-      "ready": 31,
-      "needs_clarification": 17,
+      "ready": 32,
+      "needs_clarification": 16,
       "blocked": 0,
       "human_audit": "DONE_WITH_17_INCOMPLETE",
       "human_extension": "DONE_6_HUMAN_CASES",
       "execution": "NOT_STARTED",
       "bugs": "NOT_STARTED",
       "handover": "docs/phase-03-api-a-handover.md",
-      "commits": "SEPARATE_ANALYSIS_GENERATION_AUDIT_EXTENSION_AUTHORIZED",
+      "commits": "REVIEW_2_CHANGES_NOT_COMMITTED",
       "human_audit_counts": {
         "VALID": 25,
         "INVALID": 0,
@@ -182,7 +182,12 @@
       "human_cases": 6,
       "total_cases": 48,
       "expired_fixture": "OFFLINE_VERIFIED_NOT_EXECUTED",
-      "execution_eligible_without_reaudit": 30
+      "execution_eligible_without_reaudit": 31,
+      "review_revision": 2,
+      "human_replacements": [
+        "A-047",
+        "A-048"
+      ]
     },
     "API-B": {
       "status": "NOT_STARTED"

@@ -11,3 +11,7 @@ Số case đạt mục tiêu nhưng chưa có 35 case sẵn sàng assertion nghi
 ## Sau human audit và extension
 
 SV gán 25 VALID/0 INVALID/17 INCOMPLETE và tự đề xuất 6 case A-043–048. AI giữ nguyên verdict/lý do, sửa A-014 prefix ASCII 0, chuẩn bị fixture A-029 offline. A-029 không tự nâng VALID. Case HUMAN được tích hợp đúng nguồn, không tính vào 42 AI. A-047 cho phép reject hoặc normalize hợp lệ nếu không lưu trailing-space; A-048 giữ conditional expected. Các gap validation/response schema vẫn mở. Chưa chạy HTTP.
+
+## Review lần hai
+
+Review lần hai đã áp dụng partial invariants, auth-denial response assertions và hai HUMAN scenario mới. Exact status/schema và Unicode policy vẫn gaps; bản cũ/superseded được archive.

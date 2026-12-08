@@ -47,11 +47,27 @@
 | [A-041](test-cases.md#a-041) | INCOMPLETE | Thiếu success/error response schema và expected HTTP status. | Bổ sung contract và schema assertions. | Giữ gap, không tự bịa quy tắc |
 | [A-042](test-cases.md#a-042) | INCOMPLETE | Thiếu success/error response schema và expected HTTP status. | Bổ sung contract và schema assertions. | Giữ gap, không tự bịa quy tắc |
 
-## Case HUMAN tự bổ sung
+## Case HUMAN hiện tại
 
-- [A-043](test-cases.md#a-043): Cập nhật profile bằng token B. — Tập trung vào negative authorization, bỏ qua positive ownership.
-- [A-044](test-cases.md#a-044): Đồng thời thiếu JWT và phone sai định dạng. — Bỏ qua tổ hợp nhiều điều kiện không hợp lệ.
-- [A-045](test-cases.md#a-045): Cập nhật không hợp lệ, sau đó cập nhật hợp lệ. — Chưa xét khả năng phục hồi sau rejection.
-- [A-046](test-cases.md#a-046): Gửi cùng request PUT hợp lệ hai lần. — Chưa xét tính idempotency của dữ liệu profile.
-- [A-047](test-cases.md#a-047): Phone chứa khoảng trắng cuối chuỗi. — Chỉ xét khoảng trắng nội bộ, bỏ qua normalization.
-- [A-048](test-cases.md#a-048): Name chứa dấu nháy đơn, ví dụ O’Connor. — Tập trung vào SQL injection, bỏ qua ký tự đặc biệt trong dữ liệu thông thường.
+- [A-043](test-cases.md#a-043): Cập nhật profile bằng token B. — Thiếu positive ownership.
+- [A-044](test-cases.md#a-044): Đồng thời thiếu JWT và phone sai định dạng. — Defer tổ hợp nhiều điều kiện sai.
+- [A-045](test-cases.md#a-045): Cập nhật không hợp lệ, sau đó cập nhật hợp lệ. — Thiếu recovery sequence.
+- [A-046](test-cases.md#a-046): Gửi cùng request PUT hợp lệ hai lần. — Chưa xét repeated update.
+- [A-047](test-cases.md#a-047): Client gửi đồng thời role=admin và user_id=B cùng dữ liệu nominal. — Chỉ xét từng security condition riêng lẻ.
+- [A-048](test-cases.md#a-048): Phone sai định dạng đồng thời gửi role=admin. — Chưa xét kết hợp domain validation và security.
+
+## Cập nhật review lần hai
+
+- A-011: Giữ INCOMPLETE về type/coercion; bổ sung invariant giá trị phone nếu được lưu không vi phạm FR-04.
+- A-014: Bản hiện tại đã sửa prefix ASCII 0; bản đầu dùng Unicode zero. Giữ INCOMPLETE Unicode digits. Bổ sung kiểm tra prefix phone được lưu, không gọi payload hiện tại là prefix sai.
+- A-036: VALID chỉ trong phạm vi side effect; không chứng minh query parameterization SEC-05.
+- A-037: VALID chỉ trong phạm vi side effect; không chứng minh query parameterization SEC-05.
+- A-038: Giữ INCOMPLETE. Email không đổi là diễn giải derived từ FR-04 và API §2.2, chưa phải explicit API rule.
+- A-024: Cần kiểm tra authentication denial trên response request, ngoài invariant profile không đổi.
+- A-025: Cần kiểm tra authentication denial trên response request, ngoài invariant profile không đổi.
+- A-026: Cần kiểm tra authentication denial trên response request, ngoài invariant profile không đổi.
+- A-027: Cần kiểm tra authentication denial trên response request, ngoài invariant profile không đổi.
+- A-028: Cần kiểm tra authentication denial trên response request, ngoài invariant profile không đổi.
+- A-029: Cần kiểm tra authentication denial trên response request, ngoài invariant profile không đổi.
+
+A-043–046 giữ; A-047/A-048 đã thay scenario mới theo SV. Verdict 42 AI vẫn 25 VALID/17 INCOMPLETE. [Nguồn nguyên văn](student-feedback-2.json). Không yêu cầu audit lại toàn bộ.

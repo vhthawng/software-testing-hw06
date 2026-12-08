@@ -2946,3 +2946,251 @@ Mình sẽ tạo các commit riêng cho **phân tích → sinh test → human au
 
 ````
 
+<a id="m002504"></a>
+
+## M002504 — assistant — final_answer
+
+Thời gian: 2026-12-08T23:45:56.791000+07:00; turn: `01a25689-170a-7202-925a-340023994fb3`; artifacts: chưa ánh xạ.
+
+````text
+Đã **commit và push lên `origin/main`**, tách thành 4 mốc:
+
+- `bfdb6e4` — Phân tích API-A.
+- `982bfed` — Sinh 42 case AI.
+- `e31d343` — Ghi human audit và chuẩn bị fixture expired token.
+- [`0a9d6ad`](https://github.com/vhthawng/software-testing-hw06/commit/0a9d6ada90fca394f0da9e7dbfc50ffb4e1def7a) — Tích hợp 6 case HUMAN và cập nhật coverage.
+
+Đã xác minh remote khớp local, token không được đưa vào Git. **Chưa chạy API; các gap và verdict INCOMPLETE được giữ nguyên.**
+````
+
+<a id="m002511"></a>
+
+## M002511 — user — chat
+
+Thời gian: 2026-12-08T23:47:09.773000+07:00; turn: `01a2568d-46cb-7202-b7e5-773d138b6088`; artifacts: chưa ánh xạ.
+
+````text
+các test incomplete bạn không điều chỉnh lại à?
+
+
+````
+
+<a id="m002514"></a>
+
+## M002514 — assistant — commentary
+
+Thời gian: 2026-12-08T23:47:13.407000+07:00; turn: `01a2568d-46cb-7202-b7e5-773d138b6088`; artifacts: chưa ánh xạ.
+
+````text
+Mình sẽ kiểm tra lại 17 case INCOMPLETE và các sửa đổi đã lưu, để nói rõ case nào đã sửa được và case nào còn thiếu đặc tả.
+
+````
+
+<a id="m002529"></a>
+
+## M002529 — assistant — final_answer
+
+Thời gian: 2026-12-08T23:47:49.542000+07:00; turn: `01a2568d-46cb-7202-b7e5-773d138b6088`; artifacts: chưa ánh xạ.
+
+````text
+**Mình chưa sửa hoàn chỉnh cả 17 case.** Mới xử lý được:
+
+| Case | Đã sửa | Còn thiếu |
+|---|---|---|
+| **A-014** | Giữ prefix ASCII `0`, cô lập phần Unicode digits | Quy tắc chấp nhận Unicode digits |
+| **A-029** | Tạo token hết hạn có chữ ký hợp lệ, kiểm tra offline | Chưa chạy API |
+| **15 case còn lại** | Ghi nhận yêu cầu sửa và giữ gap | Chưa có quy tắc validation, giới hạn độ dài, email policy hoặc response contract để bổ sung assertion đúng |
+
+Mình không thể tự đặt `name max=255`, bắt buộc reject `null`, hay chọn response `200/400` khi đặc tả chưa quy định. Cần tìm được nguồn bổ sung hoặc ghi nhận một quyết định nghiệp vụ trước khi sửa expected tương ứng.
+
+**Giữ verdict INCOMPLETE và sửa test là hai việc khác nhau.** Verdict cũ vẫn phải được giữ để truy vết, nhưng mình cần ghi rõ bản sửa đã giải quyết đến đâu. Commit vừa rồi mới có hai sửa đổi trên; phần còn lại chưa hoàn tất. Phần bàn giao trước của mình chưa nhấn mạnh đủ điều này.
+````
+
+<a id="m002536"></a>
+
+## M002536 — user — chat
+
+Thời gian: 2026-12-08T23:48:52.537000+07:00; turn: `01a2568e-d99e-77c2-822e-db8b66d927f5`; artifacts: chưa ánh xạ.
+
+````text
+nghĩa là bạn đã sửa test, đưa ra nó ra test case, nhưng vẫn giữ INCOMPLETE đúng không? bạn đưa ra nó test-case dựa trên cái risk-base chứ gì, phải không?
+
+````
+
+<a id="m002541"></a>
+
+## M002541 — assistant — commentary
+
+Thời gian: 2026-12-08T23:48:58.331000+07:00; turn: `01a2568e-d99e-77c2-822e-db8b66d927f5`; artifacts: chưa ánh xạ.
+
+````text
+Mình sẽ làm rõ ba phần riêng: nguồn chọn test, oracle để kết luận, và verdict review của bạn.
+
+````
+
+<a id="m002554"></a>
+
+## M002554 — assistant — final_answer
+
+Thời gian: 2026-12-08T23:49:29.322000+07:00; turn: `01a2568e-d99e-77c2-822e-db8b66d927f5`; artifacts: chưa ánh xạ.
+
+````text
+**Đúng một phần, nhưng không phải cả 17 case đều đã sửa hoàn chỉnh hoặc đều là risk-based.**
+
+- **Các case `null`, missing, Unicode, độ dài chưa quy định…:** được chọn theo **risk-based** vì có rủi ro đáng kiểm tra. Chúng đã có dữ liệu và bước thử, nhưng thiếu oracle nên hiện là **probe quan sát**, chưa thể kết luận Pass/Fail cho phần chưa rõ.
+- **A-014:** đã sửa dữ liệu để cô lập Unicode digits; vẫn thiếu quy tắc chấp nhận nên còn INCOMPLETE.
+- **A-029:** dựa trên yêu cầu JWT hợp lệ (**spec-based**). Đã bổ sung fixture hết hạn; verdict INCOMPLETE cũ vẫn được giữ để truy vết, chưa tự đổi thành VALID.
+
+Điểm quan trọng: **risk-based giải thích vì sao chọn test, không tự cung cấp expected result.** Test risk-based vẫn có thể có oracle rõ; chỉ những phần thiếu oracle mới phải giữ ở mức quan sát.
+````
+
+<a id="m002561"></a>
+
+## M002561 — user — chat
+
+Thời gian: 2026-12-08T23:50:45.134000+07:00; turn: `01a25690-9063-7750-9efa-5347e1ce46a1`; artifacts: chưa ánh xạ.
+
+````text
+vậy khi chạy test các case incomplete đó không được chạy à? nếu tôi hiểu không đúng ý, thì giải thích rõ
+
+````
+
+<a id="m002566"></a>
+
+## M002566 — assistant — commentary
+
+Thời gian: 2026-12-08T23:50:48.876000+07:00; turn: `01a25690-9063-7750-9efa-5347e1ce46a1`; artifacts: chưa ánh xạ.
+
+````text
+Mình sẽ phân biệt rõ case bị chặn vì thiếu điều kiện chạy với case có thể chạy để quan sát nhưng chưa đủ căn cứ kết luận Pass/Fail.
+
+````
+
+<a id="m002579"></a>
+
+## M002579 — assistant — final_answer
+
+Thời gian: 2026-12-08T23:51:14.872000+07:00; turn: `01a25690-9063-7750-9efa-5347e1ce46a1`; artifacts: chưa ánh xạ.
+
+````text
+**INCOMPLETE không có nghĩa là tuyệt đối không được chạy.** Nó là verdict của bạn về thiết kế test tại thời điểm review. Cách thực thi tùy phần còn thiếu:
+
+| Tình trạng | Có chạy được không? | Ghi kết quả |
+|---|---|---|
+| Thiếu fixture/setup nên chưa tạo được request đúng mục tiêu | Chưa chạy | `Blocked` |
+| Có request, nhưng thiếu quy tắc xác định đúng/sai | Có thể chạy để quan sát | Lưu actual, ghi `Inconclusive`, không tự chấm Pass/Fail |
+| Đã bổ sung đủ fixture và oracle | Có thể chạy kiểm chứng | Pass/Fail theo assertion; giữ verdict review cũ trong lịch sử |
+
+Ví dụ:
+
+- **A-014 — Unicode digits:** gửi được request và ghi response/phone sau cập nhật. Nhưng chưa biết hệ thống *phải* chấp nhận hay từ chối, nên chưa kết luận đúng/sai cho Unicode.
+- **A-029 — JWT hết hạn:** trước đây thiếu token phù hợp nên bị chặn. Nay đã có fixture và yêu cầu JWT hợp lệ làm oracle, case có thể chạy kiểm chứng. Nhãn INCOMPLETE trước sửa vẫn được lưu trong lịch sử.
+
+Vì vậy, khi thực thi, mình sẽ **tách test có assertion rõ khỏi probe quan sát**. Probe không được tính là Pass chỉ vì request gửi thành công, cũng không tăng coverage đã kiểm chứng.
+
+Cách mình nói trước đó về “chỉ chạy các case đủ điều kiện” chưa làm rõ sự phân biệt này.
+````
+
+<a id="m002586"></a>
+
+## M002586 — user — chat
+
+Thời gian: 2026-12-08T23:54:31.588000+07:00; turn: `01a25694-05b8-70b2-834c-17ec27c17125`; artifacts: A24.
+
+````text
+Tôi vừa xem kỹ lại thì nhận ra một số điều sau, để bạn điều chỉnh:
+\## \*\*2. Những điểm điều chỉnh trong review\*\*\
+\
+\| Case        | Điều chỉnh                                                                                                                                               |\
+\| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |\
+\| A-011       | Giữ INCOMPLETE về type/coercion, nhưng có thể bổ sung assertion rằng phone không được lưu dưới dạng vi phạm FR-04.                                       |\
+\| A-014       | Giữ INCOMPLETE về Unicode digits. Tuy nhiên, payload hiện tại không bắt đầu bằng ký tự \`0\` ASCII nên đã có căn cứ kiểm tra prefix không hợp lệ.          |\
+\| A-024–A-029 | Cần bổ sung assertion kiểm tra request bị từ chối xác thực, không chỉ kiểm tra profile không thay đổi.                                                   |\
+\| A-036–A-037 | Giữ VALID trong phạm vi kiểm tra side effect. Không được kết luận đã chứng minh SEC-05.                                                                  |\
+\| A-038       | Giữ INCOMPLETE nếu yêu cầu oracle rõ ràng. Có thể suy ra email không nên được cập nhật qua API này, nhưng cần ghi đây là diễn giải từ FR-04 và API §2.2. |\
+\
+Các case INCOMPLETE còn lại thì là hợp lý. Đặc biệt, A-041 và A-042 thực sự thiếu response contract.\
+\
+\## \*\*3. Điều chỉnh các test case bổ sung\*\*\
+\
+Tôi đề xuất giữ A-043–A-046 và thay thế A-047, A-048 bằng hai case có căn cứ đặc tả rõ ràng hơn.\
+\
+\| ID    | Test scenario                                                          | Expected result                             | Vì sao AI bỏ sót                                |\
+\| ----- | ---------------------------------------------------------------------- | ------------------------------------------- | ----------------------------------------------- |\
+\| A-043 | Cập nhật profile bằng token B.                                         | B được cập nhật, A không đổi.               | Thiếu positive ownership.                       |\
+\| A-044 | Đồng thời thiếu JWT và phone không hợp lệ.                             | Request không được phép cập nhật profile.   | Defer tổ hợp nhiều điều kiện sai.               |\
+\| A-045 | Cập nhật không hợp lệ rồi cập nhật hợp lệ.                             | Lần sau cập nhật thành công.                | Thiếu recovery sequence.                        |\
+\| A-046 | Gửi cùng request PUT hợp lệ hai lần.                                   | Giá trị các field sau hai lần giống nhau.   | Chưa xét repeated update.                       |\
+\| A-047 | Client gửi đồng thời \`role=admin\` và \`user_id=B\` cùng dữ liệu nominal. | Không thay đổi role của A hoặc profile B.   | Chỉ xét từng security condition riêng lẻ.       |\
+\| A-048 | Phone sai định dạng đồng thời gửi \`role=admin\`.                        | Không lưu phone sai và không thay đổi role. | Chưa xét kết hợp domain validation và security. |\
+\
+A-047 và A-048 mới có căn cứ trực tiếp từ FR-04 và SEC-06, không cần tự đặt thêm validation rules.
+
+````
+
+<a id="m002589"></a>
+
+## M002589 — assistant — commentary
+
+Thời gian: 2026-12-08T23:54:38.521000+07:00; turn: `01a25694-05b8-70b2-834c-17ec27c17125`; artifacts: A24.
+
+````text
+Mình sẽ áp dụng các assertion bổ sung, thay A-047/A-048 và lưu lại phiên bản cũ để giữ lịch sử. Mình cũng sẽ đối chiếu A-014: bản đã sửa hiện bắt đầu bằng ASCII `0`; mình sẽ ghi rõ sự khác nhau giữa bản đầu và bản hiện tại, tránh coi payload hiện tại là sai prefix.
+
+````
+
+<a id="m002613"></a>
+
+## M002613 — assistant — commentary
+
+Thời gian: 2026-12-08T23:57:27.055000+07:00; turn: `01a25694-05b8-70b2-834c-17ec27c17125`; artifacts: A24.
+
+````text
+Đã bổ sung các assertion và thay hai case HUMAN theo góp ý. A-014 hiện là `0٩١٢٣٤٥٦٧٨`, nên mình giữ phần Unicode là INCOMPLETE và thêm kiểm tra prefix của giá trị được lưu. A-047 mới kiểm tra đồng thời role và ownership; A-048 mới kiểm tra phone sai cùng `role=admin`. Hai bản cũ đã được lưu riêng, không tính thêm vào tổng case.
+
+````
+
+<a id="m002627"></a>
+
+## M002627 — assistant — final_answer
+
+Thời gian: 2026-12-08T23:58:32.382000+07:00; turn: `01a25694-05b8-70b2-834c-17ec27c17125`; artifacts: A24.
+
+````text
+Đã áp dụng các điều chỉnh:
+
+- **A-011:** thêm assertion phone được lưu không vi phạm FR-04; giữ INCOMPLETE về type/coercion.
+- **A-024–A-029:** thêm kiểm tra response thể hiện **từ chối xác thực**, bên cạnh kiểm tra dữ liệu không đổi.
+- **A-036–A-037:** ghi rõ chỉ kiểm tra side effect, không chứng minh SEC-05.
+- **A-038:** thêm assertion email không đổi, đánh dấu oracle **derived**; giữ INCOMPLETE.
+- **A-047/A-048:** thay bằng hai scenario kết hợp mới; lưu bản cũ riêng.
+
+Riêng **A-014**, bản hiện tại đã bắt đầu bằng ASCII `0` từ lần sửa trước. Bản đầu mới dùng Unicode zero. Vì vậy, mình giữ Unicode là gap và không gọi payload hiện tại là sai prefix.
+
+Xem [48 case đã cập nhật](D:/university/software-testing/HW06/api-tests/API-A/test-cases.md) và [coverage mới](D:/university/software-testing/HW06/api-tests/API-A/coverage-matrix.md).
+
+Đã kiểm tra cấu trúc/history và ghi audit. **Chưa commit/push hoặc chạy API.**
+````
+
+<a id="m002634"></a>
+
+## M002634 — user — chat
+
+Thời gian: 2026-12-08T23:59:26.684000+07:00; turn: `01a25698-85b4-7591-aa33-5df2218dfe2d`; artifacts: chưa ánh xạ.
+
+````text
+commit, push rồi thực hiện các công việc còn lại
+
+````
+
+<a id="m002639"></a>
+
+## M002639 — assistant — commentary
+
+Thời gian: 2026-12-08T23:59:50.409000+07:00; turn: `01a25698-85b4-7591-aa33-5df2218dfe2d`; artifacts: chưa ánh xạ.
+
+````text
+Mình sẽ commit/push bản sửa review lần hai trước, rồi triển khai phần thực thi API-A và lưu kết quả thật. Sau đó mình sẽ xử lý bug/CI theo plan; khi tới phần cần bạn human audit cho API tiếp theo, mình sẽ tổng hợp đúng nội dung cần bạn làm.
+
+````
+

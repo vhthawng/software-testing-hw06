@@ -1,8 +1,8 @@
 {
   "errors": [],
   "designed": {
-    "numerator": 28,
-    "denominator": 28,
+    "numerator": 29,
+    "denominator": 29,
     "percent": 100
   },
   "requirementCoverage": [
@@ -34,8 +34,7 @@
   "clarification": [
     "schema:success",
     "schema:rejection",
-    "security:parameterization-proof",
-    "human:A-048"
+    "security:parameterization-proof"
   ],
   "executed": 0,
   "verified": 0

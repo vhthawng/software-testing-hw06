@@ -1,0 +1,44 @@
+{
+  "checks": "PASS: auth-response assertions, replacements, prefix, history, labels, headers, Not Run",
+  "canonical": {
+    "errors": [],
+    "designed": {
+      "numerator": 29,
+      "denominator": 29,
+      "percent": 100
+    },
+    "requirementCoverage": [
+      {
+        "id": "A-BASIC",
+        "status": "FULL"
+      },
+      {
+        "id": "A-PHONE",
+        "status": "FULL"
+      },
+      {
+        "id": "A-OWN",
+        "status": "FULL"
+      },
+      {
+        "id": "A-ROLE",
+        "status": "FULL"
+      },
+      {
+        "id": "A-AUTH",
+        "status": "FULL"
+      },
+      {
+        "id": "A-SQL",
+        "status": "UNCOVERED"
+      }
+    ],
+    "clarification": [
+      "schema:success",
+      "schema:rejection",
+      "security:parameterization-proof"
+    ],
+    "executed": 0,
+    "verified": 0
+  }
+}

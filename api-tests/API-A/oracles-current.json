@@ -1,0 +1,105 @@
+[
+  {
+    "id": "OR-A-BASIC",
+    "type": "SPEC",
+    "certainty": "explicit",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "FR-04; API §2",
+    "predicate": "Người đã đăng nhập có thể cập nhật tên, số điện thoại và địa chỉ giao hàng.",
+    "rationale": "Không lấy implementation/actual làm expected.",
+    "applicability_limits": "Chỉ kết luận phần hành vi được kiểm chứng; không đoán HTTP status."
+  },
+  {
+    "id": "OR-A-PHONE",
+    "type": "SPEC",
+    "certainty": "explicit",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "FR-04; API §2",
+    "predicate": "Phone bắt đầu 0, dài 10–11 chữ số.",
+    "rationale": "Không lấy implementation/actual làm expected.",
+    "applicability_limits": "Chỉ kết luận phần hành vi được kiểm chứng; không đoán HTTP status."
+  },
+  {
+    "id": "OR-A-OWN",
+    "type": "SPEC",
+    "certainty": "explicit",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "FR-04; API §2",
+    "predicate": "Chỉ cập nhật hồ sơ chính mình.",
+    "rationale": "Không lấy implementation/actual làm expected.",
+    "applicability_limits": "Chỉ kết luận phần hành vi được kiểm chứng; không đoán HTTP status."
+  },
+  {
+    "id": "OR-A-ROLE",
+    "type": "SPEC",
+    "certainty": "explicit",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SEC-06; API §2",
+    "predicate": "Client không được thay đổi role.",
+    "rationale": "Không lấy implementation/actual làm expected.",
+    "applicability_limits": "Chỉ kết luận phần hành vi được kiểm chứng; không đoán HTTP status."
+  },
+  {
+    "id": "OR-A-AUTH",
+    "type": "SPEC",
+    "certainty": "explicit",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SEC-02; API §2",
+    "predicate": "API bảo mật cần JWT hợp lệ; Authorization Bearer theo API §2.",
+    "rationale": "Không lấy implementation/actual làm expected.",
+    "applicability_limits": "Chỉ kết luận phần hành vi được kiểm chứng; không đoán HTTP status."
+  },
+  {
+    "id": "OR-A-SQL",
+    "type": "SPEC",
+    "certainty": "explicit",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SEC-05; API §2",
+    "predicate": "Query dùng parameters, không nối chuỗi.",
+    "rationale": "Không lấy implementation/actual làm expected.",
+    "applicability_limits": "Chỉ kết luận phần hành vi được kiểm chứng; không đoán HTTP status."
+  },
+  {
+    "id": "OR-OBS",
+    "type": "OBSERVATION",
+    "certainty": "unknown",
+    "source_ids": [
+      "API"
+    ],
+    "locator": "§2.2",
+    "predicate": "Ghi nhận hành vi, chưa có oracle.",
+    "rationale": "Spec gap",
+    "applicability_limits": "Không tính requirement coverage"
+  },
+  {
+    "id": "OR-EMAIL-DERIVED",
+    "type": "SPEC",
+    "certainty": "derived",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "FR-04; API §2.2",
+    "predicate": "Diễn giải whitelist basic profile fields: email không nên thay đổi qua PUT này.",
+    "rationale": "SV cho phép diễn giải có nhãn; FR-04 nêu email UI immutable, API chỉ liệt kê basic fields.",
+    "applicability_limits": "Chưa là explicit API business rule; giữ INCOMPLETE, có thể cần điều chỉnh khi contract được xác nhận."
+  }
+]

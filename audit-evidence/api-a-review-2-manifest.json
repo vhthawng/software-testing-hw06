@@ -1,0 +1,25 @@
+{
+  "source_ref": "audit-evidence/live-conversation.md#m002586",
+  "files": [
+    {
+      "path": "api-tests/API-A/student-feedback-2.json",
+      "sha256": "8299f42ad226f34c1637e1ea9a9d53818a7b837c2a6ae75753f4bfa0f53715ed"
+    },
+    {
+      "path": "api-tests/API-A/test-cases.json",
+      "sha256": "e80a109dd998e1a261c1860266cf015f31e09c904b5a7f399dd99952d5d91ab6"
+    },
+    {
+      "path": "api-tests/API-A/human-extension.json",
+      "sha256": "8e2e247d3d6fbcd69c5843e92f59dc2c9fb2244247bd96d467d1950b007619d3"
+    },
+    {
+      "path": "api-tests/API-A/coverage-matrix.md",
+      "sha256": "d401a7b641f07c12bd3bffc652c44b4840a4dbbae5a0eb5872bffb1d12322c4d"
+    },
+    {
+      "path": "api-tests/API-A/review-2-validation.json",
+      "sha256": "2aa0a1bcb50ae8cb49d6b8b403d7c015efcaeeeb14371680d85042845694d467"
+    }
+  ]
+}

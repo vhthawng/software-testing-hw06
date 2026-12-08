@@ -8,8 +8,8 @@
 - A-014 đổi phone thành `0٩١٢٣٤٥٦٧٨`: đầu ASCII `0`, phần sau Unicode digits. Policy Unicode vẫn chưa được xác nhận.
 - A-029 có fixture expired đúng chữ ký trong `.local/expired-token.private.json`. [Metadata bằng chứng](../evidence/api-a/expired-token-fixture.json) chỉ xác minh offline, không gọi API hoặc sửa SUT. Token/key không được công khai. Chưa chứng minh server reject token.
 - Không tự nâng 17 INCOMPLETE thành VALID. Type/null/missing/empty, max length, partial update, email API và response schema vẫn là gaps; không tự biến đề xuất làm rõ thành business rule đã xác nhận.
-- A-043 positive ownership B; A-044 thiếu JWT + phone sai; A-045 invalid→valid; A-046 cùng PUT lặp lại; A-047 trailing-space; A-048 ordinary apostrophe. Giữ nguồn HUMAN và lý do bỏ sót.
-- A-047 cho phép reject giữ cũ hoặc normalize hợp lệ, miễn không lưu phone còn trailing-space; không tự chọn HTTP status. A-048 giữ expected có điều kiện và readiness NEEDS_CLARIFICATION.
+- A-043 positive ownership B; A-044 thiếu JWT + phone sai; A-045 invalid→valid; A-046 cùng PUT lặp lại; A-047 role=admin + user_id=B; A-048 phone sai + role=admin. Hai scenario cũ được supersede và giữ archive. Giữ nguồn HUMAN và lý do bỏ sót.
+- A-047 mới không đổi role A hoặc profile B; A-048 mới không lưu phone sai và không đổi role. Không tự đặt HTTP status/precedence. Cả hai được thiết kế theo FR-04/SEC-06.
 
 ## Nội dung để xem
 
@@ -26,6 +26,10 @@ Không cần audit lại toàn bộ 42 case hoặc duyệt từng helper script.
 
 ## Giới hạn trước execution
 
-AI readiness hiện 31 READY, 17 NEEDS_CLARIFICATION. Trong 31 READY có A-029 vẫn giữ human INCOMPLETE sau sửa fixture. Tập chưa cần đánh giá lại gồm 25 AI đã VALID và 5 case HUMAN có oracle rõ; A-048 giữ riêng là conditional probe. Đây không phải số case đã pass.
+AI readiness hiện 32 READY, 16 NEEDS_CLARIFICATION. Trong 32 READY có A-029 vẫn giữ human INCOMPLETE sau sửa fixture. Tập chưa cần đánh giá lại gồm 25 AI đã VALID và 6 case HUMAN có oracle rõ. Đây không phải số case đã pass.
 
 Chưa chạy HTTP, tạo collection/Newman results, CI hoặc bug Issues. Khi execution phải khai báo scope/exclusions và giữ gap/incomplete trong coverage, không âm thầm loại case hoặc nhận full suite đạt. Giữ commit riêng analysis → generation → human audit → extension → execution; thao tác Git khi được giao.
+
+## Review lần hai
+
+A-011 thêm invariant FR-04 độc lập với type/coercion; A-014 vẫn ASCII prefix 0 và Unicode gap. A-024–029 kiểm tra auth denial trên response và side effects. A-036/037 chỉ side effect. A-038 thêm email-unchanged oracle DERIVED, vẫn INCOMPLETE. A-041/042 vẫn thiếu contract. Decision combinations hiện chọn 6/8, không full coverage. Không cần audit lại 25 case đã chấp nhận; verdict cũ không tự đổi.

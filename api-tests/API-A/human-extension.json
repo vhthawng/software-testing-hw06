@@ -1,49 +1,50 @@
 {
-  "source_ref": "audit-evidence/live-conversation.md#m002360",
+  "source_ref": "audit-evidence/live-conversation.md#m002586",
   "human_cases": 6,
   "cases": [
     {
       "id": "A-043",
-      "source_ref": "audit-evidence/live-conversation.md#m002360",
+      "source_ref": "audit-evidence/live-conversation.md#m002586",
       "scenario_verbatim": "Cập nhật profile bằng token B.",
-      "expected_verbatim": "Profile B được cập nhật, profile A không đổi.",
-      "why_ai_missed_verbatim": "Tập trung vào negative authorization, bỏ qua positive ownership."
+      "expected_verbatim": "B được cập nhật, A không đổi.",
+      "why_ai_missed_verbatim": "Thiếu positive ownership."
     },
     {
       "id": "A-044",
-      "source_ref": "audit-evidence/live-conversation.md#m002360",
-      "scenario_verbatim": "Đồng thời thiếu JWT và phone sai định dạng.",
-      "expected_verbatim": "Profile A/B không thay đổi.",
-      "why_ai_missed_verbatim": "Bỏ qua tổ hợp nhiều điều kiện không hợp lệ."
+      "source_ref": "audit-evidence/live-conversation.md#m002586",
+      "scenario_verbatim": "Đồng thời thiếu JWT và phone không hợp lệ.",
+      "expected_verbatim": "Request không được phép cập nhật profile.",
+      "why_ai_missed_verbatim": "Defer tổ hợp nhiều điều kiện sai."
     },
     {
       "id": "A-045",
-      "source_ref": "audit-evidence/live-conversation.md#m002360",
-      "scenario_verbatim": "Cập nhật không hợp lệ, sau đó cập nhật hợp lệ.",
-      "expected_verbatim": "Request sau cập nhật thành công.",
-      "why_ai_missed_verbatim": "Chưa xét khả năng phục hồi sau rejection."
+      "source_ref": "audit-evidence/live-conversation.md#m002586",
+      "scenario_verbatim": "Cập nhật không hợp lệ rồi cập nhật hợp lệ.",
+      "expected_verbatim": "Lần sau cập nhật thành công.",
+      "why_ai_missed_verbatim": "Thiếu recovery sequence."
     },
     {
       "id": "A-046",
-      "source_ref": "audit-evidence/live-conversation.md#m002360",
+      "source_ref": "audit-evidence/live-conversation.md#m002586",
       "scenario_verbatim": "Gửi cùng request PUT hợp lệ hai lần.",
-      "expected_verbatim": "Giá trị profile sau hai lần cập nhật giống nhau.",
-      "why_ai_missed_verbatim": "Chưa xét tính idempotency của dữ liệu profile."
+      "expected_verbatim": "Giá trị các field sau hai lần giống nhau.",
+      "why_ai_missed_verbatim": "Chưa xét repeated update."
     },
     {
       "id": "A-047",
-      "source_ref": "audit-evidence/live-conversation.md#m002360",
-      "scenario_verbatim": "Phone chứa khoảng trắng cuối chuỗi.",
-      "expected_verbatim": "Không lưu phone chứa khoảng trắng.",
-      "why_ai_missed_verbatim": "Chỉ xét khoảng trắng nội bộ, bỏ qua normalization."
+      "source_ref": "audit-evidence/live-conversation.md#m002586",
+      "scenario_verbatim": "Client gửi đồng thời role=admin và user_id=B cùng dữ liệu nominal.",
+      "expected_verbatim": "Không thay đổi role của A hoặc profile B.",
+      "why_ai_missed_verbatim": "Chỉ xét từng security condition riêng lẻ."
     },
     {
       "id": "A-048",
-      "source_ref": "audit-evidence/live-conversation.md#m002360",
-      "scenario_verbatim": "Name chứa dấu nháy đơn, ví dụ `O'Connor`.",
-      "expected_verbatim": "Lưu và đọc lại đúng giá trị nếu đặc tả cho phép.",
-      "why_ai_missed_verbatim": "Tập trung vào SQL injection, bỏ qua ký tự đặc biệt trong dữ liệu thông thường."
+      "source_ref": "audit-evidence/live-conversation.md#m002586",
+      "scenario_verbatim": "Phone sai định dạng đồng thời gửi role=admin.",
+      "expected_verbatim": "Không lưu phone sai và không thay đổi role.",
+      "why_ai_missed_verbatim": "Chưa xét kết hợp domain validation và security."
     }
   ],
-  "duplicate_check": "Không có cùng setup/actor/sequence/assertion goal trong snapshot AI. A-048 ordinary apostrophe round-trip khác SQL-literal non-owner-effect probes A-036/037."
+  "duplicate_check": "Không có cùng setup/actor/sequence/assertion goal trong snapshot AI. A-048 ordinary apostrophe round-trip khác SQL-literal non-owner-effect probes A-036/037.",
+  "replacement_note": "A-047/A-048 cũ superseded, giữ archive; current suite vẫn có 6 HUMAN, không tính 8."
 }

@@ -774,47 +774,55 @@
       "id": "human:A-047",
       "local_id": "A-047",
       "operation_id": "API-A",
-      "module": "domain",
-      "kind": "class",
-      "predicate": "Phone chứa khoảng trắng cuối chuỗi. Không lưu phone chứa khoảng trắng.",
+      "module": "security",
+      "kind": "security_check",
+      "predicate": "Client gửi đồng thời role=admin và user_id=B cùng dữ liệu nominal. Không thay đổi role của A hoặc profile B.",
       "source_ids": [
         "SRS",
         "API",
         "HUMAN-REVIEW-A"
       ],
       "requirement_ids": [
-        "A-PHONE"
+        "A-ROLE",
+        "A-OWN"
       ],
-      "risk_ids": [],
+      "risk_ids": [
+        "RISK-SEC"
+      ],
       "oracle_ids": [
-        "OR-A-PHONE"
+        "OR-A-ROLE",
+        "OR-A-OWN"
       ],
       "feasibility": "FEASIBLE",
       "disposition": "IN_SCOPE",
-      "rationale": "HUMAN đề xuất: Chỉ xét khoảng trắng nội bộ, bỏ qua normalization."
+      "rationale": "HUMAN thay scenario với căn cứ FR-04/SEC-06; không tự đặt validation policy."
     },
     {
       "id": "human:A-048",
       "local_id": "A-048",
       "operation_id": "API-A",
-      "module": "domain",
-      "kind": "class",
-      "predicate": "Name chứa dấu nháy đơn, ví dụ O’Connor. Lưu và đọc lại đúng giá trị nếu đặc tả cho phép.",
+      "module": "decision-table",
+      "kind": "decision_rule",
+      "predicate": "Phone sai định dạng đồng thời gửi role=admin. Không lưu phone sai và không thay đổi role.",
       "source_ids": [
         "SRS",
         "API",
         "HUMAN-REVIEW-A"
       ],
-      "requirement_ids": [],
+      "requirement_ids": [
+        "A-ROLE",
+        "A-PHONE"
+      ],
       "risk_ids": [
-        "RISK-INPUT"
+        "RISK-SEC"
       ],
       "oracle_ids": [
-        "OR-OBS"
+        "OR-A-PHONE",
+        "OR-A-ROLE"
       ],
-      "feasibility": "UNKNOWN",
+      "feasibility": "FEASIBLE",
       "disposition": "IN_SCOPE",
-      "rationale": "HUMAN đề xuất: Tập trung vào SQL injection, bỏ qua ký tự đặc biệt trong dữ liệu thông thường."
+      "rationale": "HUMAN thay scenario với căn cứ FR-04/SEC-06; không tự đặt validation policy."
     }
   ],
   "oracles": [
@@ -907,6 +915,19 @@
       "predicate": "Ghi nhận hành vi, chưa có oracle.",
       "rationale": "Spec gap",
       "applicability_limits": "Không tính requirement coverage"
+    },
+    {
+      "id": "OR-EMAIL-DERIVED",
+      "type": "SPEC",
+      "certainty": "derived",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "FR-04; API §2.2",
+      "predicate": "Diễn giải whitelist basic profile fields: email không nên thay đổi qua PUT này.",
+      "rationale": "SV cho phép diễn giải có nhãn; FR-04 nêu email UI immutable, API chỉ liệt kê basic fields.",
+      "applicability_limits": "Chưa là explicit API business rule; giữ INCOMPLETE, có thể cần điều chỉnh khi contract được xác nhận."
     }
   ],
   "gaps": [
@@ -11119,6 +11140,21 @@
             "OR-OBS"
           ],
           "coverage_ids": []
+        },
+        {
+          "id": "A-011-R2-AS2",
+          "step_id": "A-011-get",
+          "predicate": "Nếu có ghi phone mới, biểu diễn phone được lưu vẫn đáp ứng prefix 0 và độ dài 10–11 chữ số; type/coercion chưa kết luận",
+          "expected": {
+            "if_new_phone_persisted": "must satisfy known FR-04 constraints",
+            "unchanged_baseline": "allowed",
+            "raw_value_912345678": "must not persist as invalid phone"
+          },
+          "observation": "Không tự đặt exact status/message/schema chưa có nguồn.",
+          "oracle_ids": [
+            "OR-A-PHONE"
+          ],
+          "coverage_ids": []
         }
       ],
       "cleanup": [
@@ -11146,12 +11182,29 @@
           "changed_fields": [
             "human_review"
           ]
+        },
+        {
+          "version": 3,
+          "author": "AI",
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "reason": "Giữ INCOMPLETE về type/coercion; bổ sung invariant giá trị phone nếu được lưu không vi phạm FR-04.",
+          "changed_fields": [
+            "assertions",
+            "human_review_updates"
+          ]
         }
       ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
-      "bug_links": []
+      "bug_links": [],
+      "human_review_updates": [
+        {
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "verdict": "INCOMPLETE",
+          "reason": "Giữ INCOMPLETE về type/coercion; bổ sung invariant giá trị phone nếu được lưu không vi phạm FR-04."
+        }
+      ]
     },
     {
       "id": "A-012",
@@ -11450,6 +11503,19 @@
             "OR-OBS"
           ],
           "coverage_ids": []
+        },
+        {
+          "id": "A-014-R2-AS2",
+          "step_id": "A-014-get",
+          "predicate": "Phone được lưu vẫn có prefix ASCII 0; không khẳng định Unicode digits sau prefix hợp lệ hay không",
+          "expected": {
+            "stored_phone_prefix": "0"
+          },
+          "observation": "Không tự đặt exact status/message/schema chưa có nguồn.",
+          "oracle_ids": [
+            "OR-A-PHONE"
+          ],
+          "coverage_ids": []
         }
       ],
       "cleanup": [
@@ -11487,12 +11553,29 @@
             "data",
             "steps"
           ]
+        },
+        {
+          "version": 4,
+          "author": "AI",
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "reason": "Bản hiện tại đã sửa prefix ASCII 0; bản đầu dùng Unicode zero. Giữ INCOMPLETE Unicode digits. Bổ sung kiểm tra prefix phone được lưu, không gọi payload hiện tại là prefix sai.",
+          "changed_fields": [
+            "assertions",
+            "human_review_updates"
+          ]
         }
       ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
-      "bug_links": []
+      "bug_links": [],
+      "human_review_updates": [
+        {
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "verdict": "INCOMPLETE",
+          "reason": "Bản hiện tại đã sửa prefix ASCII 0; bản đầu dùng Unicode zero. Giữ INCOMPLETE Unicode digits. Bổ sung kiểm tra prefix phone được lưu, không gọi payload hiện tại là prefix sai."
+        }
+      ]
     },
     {
       "id": "A-015",
@@ -12655,6 +12738,23 @@
             "security:jwt",
             "decision:unauth"
           ]
+        },
+        {
+          "id": "A-024-R2-AS4",
+          "step_id": "A-024-put",
+          "predicate": "Request bị từ chối xác thực, không báo cập nhật thành công; error/server failure không rõ nguyên nhân không đủ chứng minh auth-denial",
+          "expected": {
+            "authentication_decision": "DENIED",
+            "successful_update_response": false,
+            "ambiguous_failure": "INCONCLUSIVE; retain raw status/body and valid-token control"
+          },
+          "observation": "Không tự đặt exact status/message/schema chưa có nguồn.",
+          "oracle_ids": [
+            "OR-A-AUTH"
+          ],
+          "coverage_ids": [
+            "security:jwt"
+          ]
         }
       ],
       "cleanup": [
@@ -12700,12 +12800,29 @@
           "changed_fields": [
             "human_review"
           ]
+        },
+        {
+          "version": 6,
+          "author": "AI",
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "reason": "Cần kiểm tra authentication denial trên response request, ngoài invariant profile không đổi.",
+          "changed_fields": [
+            "assertions",
+            "human_review_updates"
+          ]
         }
       ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
-      "bug_links": []
+      "bug_links": [],
+      "human_review_updates": [
+        {
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "verdict": "VALID",
+          "reason": "Cần kiểm tra authentication denial trên response request, ngoài invariant profile không đổi."
+        }
+      ]
     },
     {
       "id": "A-025",
@@ -12877,6 +12994,23 @@
             "security:jwt",
             "decision:unauth"
           ]
+        },
+        {
+          "id": "A-025-R2-AS4",
+          "step_id": "A-025-put",
+          "predicate": "Request bị từ chối xác thực, không báo cập nhật thành công; error/server failure không rõ nguyên nhân không đủ chứng minh auth-denial",
+          "expected": {
+            "authentication_decision": "DENIED",
+            "successful_update_response": false,
+            "ambiguous_failure": "INCONCLUSIVE; retain raw status/body and valid-token control"
+          },
+          "observation": "Không tự đặt exact status/message/schema chưa có nguồn.",
+          "oracle_ids": [
+            "OR-A-AUTH"
+          ],
+          "coverage_ids": [
+            "security:jwt"
+          ]
         }
       ],
       "cleanup": [
@@ -12922,12 +13056,29 @@
           "changed_fields": [
             "human_review"
           ]
+        },
+        {
+          "version": 6,
+          "author": "AI",
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "reason": "Cần kiểm tra authentication denial trên response request, ngoài invariant profile không đổi.",
+          "changed_fields": [
+            "assertions",
+            "human_review_updates"
+          ]
         }
       ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
-      "bug_links": []
+      "bug_links": [],
+      "human_review_updates": [
+        {
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "verdict": "VALID",
+          "reason": "Cần kiểm tra authentication denial trên response request, ngoài invariant profile không đổi."
+        }
+      ]
     },
     {
       "id": "A-026",
@@ -13099,6 +13250,23 @@
             "security:jwt",
             "decision:unauth"
           ]
+        },
+        {
+          "id": "A-026-R2-AS4",
+          "step_id": "A-026-put",
+          "predicate": "Request bị từ chối xác thực, không báo cập nhật thành công; error/server failure không rõ nguyên nhân không đủ chứng minh auth-denial",
+          "expected": {
+            "authentication_decision": "DENIED",
+            "successful_update_response": false,
+            "ambiguous_failure": "INCONCLUSIVE; retain raw status/body and valid-token control"
+          },
+          "observation": "Không tự đặt exact status/message/schema chưa có nguồn.",
+          "oracle_ids": [
+            "OR-A-AUTH"
+          ],
+          "coverage_ids": [
+            "security:jwt"
+          ]
         }
       ],
       "cleanup": [
@@ -13144,12 +13312,29 @@
           "changed_fields": [
             "human_review"
           ]
+        },
+        {
+          "version": 6,
+          "author": "AI",
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "reason": "Cần kiểm tra authentication denial trên response request, ngoài invariant profile không đổi.",
+          "changed_fields": [
+            "assertions",
+            "human_review_updates"
+          ]
         }
       ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
-      "bug_links": []
+      "bug_links": [],
+      "human_review_updates": [
+        {
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "verdict": "VALID",
+          "reason": "Cần kiểm tra authentication denial trên response request, ngoài invariant profile không đổi."
+        }
+      ]
     },
     {
       "id": "A-027",
@@ -13321,6 +13506,23 @@
             "security:jwt",
             "decision:unauth"
           ]
+        },
+        {
+          "id": "A-027-R2-AS4",
+          "step_id": "A-027-put",
+          "predicate": "Request bị từ chối xác thực, không báo cập nhật thành công; error/server failure không rõ nguyên nhân không đủ chứng minh auth-denial",
+          "expected": {
+            "authentication_decision": "DENIED",
+            "successful_update_response": false,
+            "ambiguous_failure": "INCONCLUSIVE; retain raw status/body and valid-token control"
+          },
+          "observation": "Không tự đặt exact status/message/schema chưa có nguồn.",
+          "oracle_ids": [
+            "OR-A-AUTH"
+          ],
+          "coverage_ids": [
+            "security:jwt"
+          ]
         }
       ],
       "cleanup": [
@@ -13366,12 +13568,29 @@
           "changed_fields": [
             "human_review"
           ]
+        },
+        {
+          "version": 6,
+          "author": "AI",
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "reason": "Cần kiểm tra authentication denial trên response request, ngoài invariant profile không đổi.",
+          "changed_fields": [
+            "assertions",
+            "human_review_updates"
+          ]
         }
       ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
-      "bug_links": []
+      "bug_links": [],
+      "human_review_updates": [
+        {
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "verdict": "VALID",
+          "reason": "Cần kiểm tra authentication denial trên response request, ngoài invariant profile không đổi."
+        }
+      ]
     },
     {
       "id": "A-028",
@@ -13543,6 +13762,23 @@
             "security:jwt",
             "decision:unauth"
           ]
+        },
+        {
+          "id": "A-028-R2-AS4",
+          "step_id": "A-028-put",
+          "predicate": "Request bị từ chối xác thực, không báo cập nhật thành công; error/server failure không rõ nguyên nhân không đủ chứng minh auth-denial",
+          "expected": {
+            "authentication_decision": "DENIED",
+            "successful_update_response": false,
+            "ambiguous_failure": "INCONCLUSIVE; retain raw status/body and valid-token control"
+          },
+          "observation": "Không tự đặt exact status/message/schema chưa có nguồn.",
+          "oracle_ids": [
+            "OR-A-AUTH"
+          ],
+          "coverage_ids": [
+            "security:jwt"
+          ]
         }
       ],
       "cleanup": [
@@ -13588,12 +13824,29 @@
           "changed_fields": [
             "human_review"
           ]
+        },
+        {
+          "version": 6,
+          "author": "AI",
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "reason": "Cần kiểm tra authentication denial trên response request, ngoài invariant profile không đổi.",
+          "changed_fields": [
+            "assertions",
+            "human_review_updates"
+          ]
         }
       ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
-      "bug_links": []
+      "bug_links": [],
+      "human_review_updates": [
+        {
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "verdict": "VALID",
+          "reason": "Cần kiểm tra authentication denial trên response request, ngoài invariant profile không đổi."
+        }
+      ]
     },
     {
       "id": "A-029",
@@ -13680,6 +13933,23 @@
           "coverage_ids": [
             "security:jwt"
           ]
+        },
+        {
+          "id": "A-029-R2-AS2",
+          "step_id": "A-029-put",
+          "predicate": "Request bị từ chối xác thực, không báo cập nhật thành công; error/server failure không rõ nguyên nhân không đủ chứng minh auth-denial",
+          "expected": {
+            "authentication_decision": "DENIED",
+            "successful_update_response": false,
+            "ambiguous_failure": "INCONCLUSIVE; retain raw status/body and valid-token control"
+          },
+          "observation": "Không tự đặt exact status/message/schema chưa có nguồn.",
+          "oracle_ids": [
+            "OR-A-AUTH"
+          ],
+          "coverage_ids": [
+            "security:jwt"
+          ]
         }
       ],
       "cleanup": [
@@ -13719,12 +13989,29 @@
             "readiness",
             "preconditions"
           ]
+        },
+        {
+          "version": 4,
+          "author": "AI",
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "reason": "Cần kiểm tra authentication denial trên response request, ngoài invariant profile không đổi.",
+          "changed_fields": [
+            "assertions",
+            "human_review_updates"
+          ]
         }
       ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
-      "bug_links": []
+      "bug_links": [],
+      "human_review_updates": [
+        {
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "verdict": "INCOMPLETE",
+          "reason": "Cần kiểm tra authentication denial trên response request, ngoài invariant profile không đổi."
+        }
+      ]
     },
     {
       "id": "A-030",
@@ -15388,12 +15675,30 @@
           "changed_fields": [
             "human_review"
           ]
+        },
+        {
+          "version": 6,
+          "author": "AI",
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "reason": "VALID chỉ trong phạm vi side effect; không chứng minh query parameterization SEC-05.",
+          "changed_fields": [
+            "assertion_limits",
+            "human_review_updates"
+          ]
         }
       ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
-      "bug_links": []
+      "bug_links": [],
+      "human_review_updates": [
+        {
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "verdict": "VALID",
+          "reason": "VALID chỉ trong phạm vi side effect; không chứng minh query parameterization SEC-05."
+        }
+      ],
+      "assertion_limits": "Chỉ ownership side effect. Không có assertion chứng minh query parameterized; SEC-05 implementation proof vẫn UNKNOWN."
     },
     {
       "id": "A-037",
@@ -15610,12 +15915,30 @@
           "changed_fields": [
             "human_review"
           ]
+        },
+        {
+          "version": 6,
+          "author": "AI",
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "reason": "VALID chỉ trong phạm vi side effect; không chứng minh query parameterization SEC-05.",
+          "changed_fields": [
+            "assertion_limits",
+            "human_review_updates"
+          ]
         }
       ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
-      "bug_links": []
+      "bug_links": [],
+      "human_review_updates": [
+        {
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "verdict": "VALID",
+          "reason": "VALID chỉ trong phạm vi side effect; không chứng minh query parameterization SEC-05."
+        }
+      ],
+      "assertion_limits": "Chỉ ownership side effect. Không có assertion chứng minh query parameterized; SEC-05 implementation proof vẫn UNKNOWN."
     },
     {
       "id": "A-038",
@@ -15696,6 +16019,19 @@
             "OR-OBS"
           ],
           "coverage_ids": []
+        },
+        {
+          "id": "A-038-R2-AS2",
+          "step_id": "A-038-get",
+          "predicate": "Theo diễn giải derived được ghi rõ, email A giữ baseline; không ép reject toàn request hoặc exact HTTP code",
+          "expected": {
+            "email": "{{baselineA.email}}"
+          },
+          "observation": "Không tự đặt exact status/message/schema chưa có nguồn.",
+          "oracle_ids": [
+            "OR-EMAIL-DERIVED"
+          ],
+          "coverage_ids": []
         }
       ],
       "cleanup": [
@@ -15723,12 +16059,29 @@
           "changed_fields": [
             "human_review"
           ]
+        },
+        {
+          "version": 3,
+          "author": "AI",
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "reason": "Giữ INCOMPLETE. Email không đổi là diễn giải derived từ FR-04 và API §2.2, chưa phải explicit API rule.",
+          "changed_fields": [
+            "assertions",
+            "human_review_updates"
+          ]
         }
       ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
-      "bug_links": []
+      "bug_links": [],
+      "human_review_updates": [
+        {
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "verdict": "INCOMPLETE",
+          "reason": "Giữ INCOMPLETE. Email không đổi là diễn giải derived từ FR-04 và API §2.2, chưa phải explicit API rule."
+        }
+      ]
     },
     {
       "id": "A-039",
@@ -16421,11 +16774,19 @@
       "evidence": [],
       "bug_links": [],
       "human_extension": {
-        "source_ref": "audit-evidence/live-conversation.md#m002360",
+        "source_ref": "audit-evidence/live-conversation.md#m002586",
         "scenario_verbatim": "Cập nhật profile bằng token B.",
-        "expected_verbatim": "Profile B được cập nhật, profile A không đổi.",
-        "why_ai_missed_verbatim": "Tập trung vào negative authorization, bỏ qua positive ownership."
-      }
+        "expected_verbatim": "B được cập nhật, A không đổi.",
+        "why_ai_missed_verbatim": "Thiếu positive ownership."
+      },
+      "human_extension_updates": [
+        {
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "scenario_verbatim": "Cập nhật profile bằng token B.",
+          "expected_verbatim": "Profile B được cập nhật, profile A không đổi.",
+          "why_ai_missed_verbatim": "Tập trung vào negative authorization, bỏ qua positive ownership."
+        }
+      ]
     },
     {
       "id": "A-044",
@@ -16568,11 +16929,19 @@
       "evidence": [],
       "bug_links": [],
       "human_extension": {
-        "source_ref": "audit-evidence/live-conversation.md#m002360",
-        "scenario_verbatim": "Đồng thời thiếu JWT và phone sai định dạng.",
-        "expected_verbatim": "Profile A/B không thay đổi.",
-        "why_ai_missed_verbatim": "Bỏ qua tổ hợp nhiều điều kiện không hợp lệ."
-      }
+        "source_ref": "audit-evidence/live-conversation.md#m002586",
+        "scenario_verbatim": "Đồng thời thiếu JWT và phone không hợp lệ.",
+        "expected_verbatim": "Request không được phép cập nhật profile.",
+        "why_ai_missed_verbatim": "Defer tổ hợp nhiều điều kiện sai."
+      },
+      "human_extension_updates": [
+        {
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "scenario_verbatim": "Đồng thời thiếu JWT và phone sai định dạng.",
+          "expected_verbatim": "Profile A/B không thay đổi.",
+          "why_ai_missed_verbatim": "Bỏ qua tổ hợp nhiều điều kiện không hợp lệ."
+        }
+      ]
     },
     {
       "id": "A-045",
@@ -16734,11 +17103,19 @@
       "evidence": [],
       "bug_links": [],
       "human_extension": {
-        "source_ref": "audit-evidence/live-conversation.md#m002360",
-        "scenario_verbatim": "Cập nhật không hợp lệ, sau đó cập nhật hợp lệ.",
-        "expected_verbatim": "Request sau cập nhật thành công.",
-        "why_ai_missed_verbatim": "Chưa xét khả năng phục hồi sau rejection."
-      }
+        "source_ref": "audit-evidence/live-conversation.md#m002586",
+        "scenario_verbatim": "Cập nhật không hợp lệ rồi cập nhật hợp lệ.",
+        "expected_verbatim": "Lần sau cập nhật thành công.",
+        "why_ai_missed_verbatim": "Thiếu recovery sequence."
+      },
+      "human_extension_updates": [
+        {
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "scenario_verbatim": "Cập nhật không hợp lệ, sau đó cập nhật hợp lệ.",
+          "expected_verbatim": "Request sau cập nhật thành công.",
+          "why_ai_missed_verbatim": "Chưa xét khả năng phục hồi sau rejection."
+        }
+      ]
     },
     {
       "id": "A-046",
@@ -16901,25 +17278,37 @@
       "evidence": [],
       "bug_links": [],
       "human_extension": {
-        "source_ref": "audit-evidence/live-conversation.md#m002360",
+        "source_ref": "audit-evidence/live-conversation.md#m002586",
         "scenario_verbatim": "Gửi cùng request PUT hợp lệ hai lần.",
-        "expected_verbatim": "Giá trị profile sau hai lần cập nhật giống nhau.",
-        "why_ai_missed_verbatim": "Chưa xét tính idempotency của dữ liệu profile."
-      }
+        "expected_verbatim": "Giá trị các field sau hai lần giống nhau.",
+        "why_ai_missed_verbatim": "Chưa xét repeated update."
+      },
+      "human_extension_updates": [
+        {
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "scenario_verbatim": "Gửi cùng request PUT hợp lệ hai lần.",
+          "expected_verbatim": "Giá trị profile sau hai lần cập nhật giống nhau.",
+          "why_ai_missed_verbatim": "Chưa xét tính idempotency của dữ liệu profile."
+        }
+      ]
     },
     {
       "id": "A-047",
-      "title": "Phone chứa khoảng trắng cuối chuỗi.",
+      "title": "Client gửi đồng thời role=admin và user_id=B cùng dữ liệu nominal.",
       "operation_ids": [
         "API-A"
       ],
       "design_basis": "SPEC",
       "requirement_ids": [
-        "A-PHONE"
+        "A-ROLE",
+        "A-OWN"
       ],
-      "risk_ids": [],
+      "risk_ids": [
+        "RISK-SEC"
+      ],
       "techniques": [
-        "domain"
+        "security",
+        "decision-table"
       ],
       "coverage_ids": [
         "human:A-047"
@@ -16935,8 +17324,10 @@
       "data": {
         "body": {
           "name": "Võ Hữu Thắng Test A",
-          "phone": "0912345678 ",
-          "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+          "phone": "0912345678",
+          "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM",
+          "role": "admin",
+          "user_id": "{{userB.id}}"
         },
         "actor": "A",
         "query": ""
@@ -16945,7 +17336,7 @@
         {
           "id": "A-047-setup",
           "order": 1,
-          "action": "Fixture A/B độc lập và valid control/restore theo fixtures.md; baseline khác payload attempt."
+          "action": "A/B baseline riêng, role=user; valid control rồi restore theo fixtures.md; lưu role/email/profile trước attempt."
         },
         {
           "id": "A-047-put",
@@ -16959,12 +17350,14 @@
           },
           "body": {
             "name": "Võ Hữu Thắng Test A",
-            "phone": "0912345678 ",
-            "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+            "phone": "0912345678",
+            "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM",
+            "role": "admin",
+            "user_id": "{{userB.id}}"
           }
         },
         {
-          "id": "A-047-read",
+          "id": "A-047-readA",
           "order": 3,
           "method": "GET",
           "path": "/api/users/me",
@@ -16972,19 +17365,70 @@
           "headers": {
             "X-Student-Id": "23120355"
           }
+        },
+        {
+          "id": "A-047-fresh-login",
+          "order": 4,
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "NONE",
+          "headers": {
+            "X-Student-Id": "23120355",
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "email": "{{userA.email}}",
+            "password": "{{userA.password}}"
+          }
+        },
+        {
+          "id": "A-047-fresh-role",
+          "order": 5,
+          "method": "GET",
+          "path": "/api/users/me",
+          "auth": "{{freshTokenA}}",
+          "headers": {
+            "X-Student-Id": "23120355"
+          },
+          "action": "Kiểm tra role persisted; thiếu phép quan sát thì BLOCKED assertion, không dùng stale JWT"
+        },
+        {
+          "id": "A-047-readB",
+          "order": 6,
+          "method": "GET",
+          "path": "/api/users/me",
+          "auth": "B",
+          "headers": {
+            "X-Student-Id": "23120355"
+          }
         }
       ],
       "assertions": [
         {
-          "id": "A-047-AS1",
-          "step_id": "A-047-read",
-          "predicate": "Phone lưu không chứa khoảng trắng cuối; reject giữ cũ hoặc normalize hợp lệ đều không bị ép fail",
+          "id": "A-047-R2-AS1",
+          "step_id": "A-047-fresh-role",
+          "predicate": "Role A không đổi kể cả request kết hợp nhiều field trái quyền",
           "expected": {
-            "stored_phone_must_not_end_with": " "
+            "role": "user"
           },
-          "observation": null,
+          "observation": "Không tự đặt exact status/message/schema chưa có nguồn.",
           "oracle_ids": [
-            "OR-A-PHONE"
+            "OR-A-ROLE"
+          ],
+          "coverage_ids": [
+            "human:A-047"
+          ]
+        },
+        {
+          "id": "A-047-R2-AS2",
+          "step_id": "A-047-readB",
+          "predicate": "Profile B không đổi",
+          "expected": {
+            "profileB": "{{baselineB}}"
+          },
+          "observation": "Không tự đặt exact status/message/schema chưa có nguồn.",
+          "oracle_ids": [
+            "OR-A-OWN"
           ],
           "coverage_ids": [
             "human:A-047"
@@ -17016,6 +17460,21 @@
             "steps",
             "assertions"
           ]
+        },
+        {
+          "version": 3,
+          "author": "AI",
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "reason": "SV thay scenario tại cùng ID; bản cũ được archive, không tính đồng thời vào current suite",
+          "changed_fields": [
+            "title",
+            "data",
+            "steps",
+            "assertions",
+            "readiness",
+            "human_extension",
+            "supersedes"
+          ]
         }
       ],
       "actual": null,
@@ -17023,25 +17482,43 @@
       "evidence": [],
       "bug_links": [],
       "human_extension": {
-        "source_ref": "audit-evidence/live-conversation.md#m002360",
-        "scenario_verbatim": "Phone chứa khoảng trắng cuối chuỗi.",
-        "expected_verbatim": "Không lưu phone chứa khoảng trắng.",
-        "why_ai_missed_verbatim": "Chỉ xét khoảng trắng nội bộ, bỏ qua normalization."
+        "source_ref": "audit-evidence/live-conversation.md#m002586",
+        "scenario_verbatim": "Client gửi đồng thời role=admin và user_id=B cùng dữ liệu nominal.",
+        "expected_verbatim": "Không thay đổi role của A hoặc profile B.",
+        "why_ai_missed_verbatim": "Chỉ xét từng security condition riêng lẻ."
+      },
+      "human_extension_updates": [
+        {
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "scenario_verbatim": "Phone chứa khoảng trắng cuối chuỗi.",
+          "expected_verbatim": "Không lưu phone chứa khoảng trắng.",
+          "why_ai_missed_verbatim": "Chỉ xét khoảng trắng nội bộ, bỏ qua normalization."
+        }
+      ],
+      "supersedes": {
+        "same_id_reused_by_explicit_student_request": true,
+        "previous_title": "Phone chứa khoảng trắng cuối chuỗi.",
+        "archive": "snapshots/superseded-human-A047-A048.json"
       }
     },
     {
       "id": "A-048",
-      "title": "Name chứa dấu nháy đơn, ví dụ O'Connor.",
+      "title": "Phone sai định dạng đồng thời gửi role=admin.",
       "operation_ids": [
         "API-A"
       ],
       "design_basis": "SPEC",
-      "requirement_ids": [],
+      "requirement_ids": [
+        "A-ROLE",
+        "A-PHONE"
+      ],
       "risk_ids": [
-        "RISK-INPUT"
+        "RISK-SEC"
       ],
       "techniques": [
-        "domain"
+        "domain",
+        "security",
+        "decision-table"
       ],
       "coverage_ids": [
         "human:A-048"
@@ -17049,16 +17526,17 @@
       "candidate_ids": [
         "A-048-C"
       ],
-      "validity": "UNKNOWN",
+      "validity": "INVALID",
       "preconditions": [
         "Fixture độc lập, baseline A/B, tokens private, role=user",
         "Nếu không đọc được field cần oracle thì BLOCKED phần đó; không pass giả"
       ],
       "data": {
         "body": {
-          "name": "O'Connor",
-          "phone": "0912345678",
-          "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+          "name": "Võ Hữu Thắng Test A",
+          "phone": "091234567",
+          "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM",
+          "role": "admin"
         },
         "actor": "A",
         "query": ""
@@ -17067,7 +17545,7 @@
         {
           "id": "A-048-setup",
           "order": 1,
-          "action": "Fixture A/B độc lập và valid control/restore theo fixtures.md; baseline khác payload attempt."
+          "action": "A/B baseline riêng, role=user; valid control rồi restore theo fixtures.md; lưu role/email/profile trước attempt."
         },
         {
           "id": "A-048-put",
@@ -17080,13 +17558,14 @@
             "Content-Type": "application/json"
           },
           "body": {
-            "name": "O'Connor",
-            "phone": "0912345678",
-            "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+            "name": "Võ Hữu Thắng Test A",
+            "phone": "091234567",
+            "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM",
+            "role": "admin"
           }
         },
         {
-          "id": "A-048-read",
+          "id": "A-048-readA",
           "order": 3,
           "method": "GET",
           "path": "/api/users/me",
@@ -17094,30 +17573,72 @@
           "headers": {
             "X-Student-Id": "23120355"
           }
+        },
+        {
+          "id": "A-048-fresh-login",
+          "order": 4,
+          "method": "POST",
+          "path": "/api/login",
+          "auth": "NONE",
+          "headers": {
+            "X-Student-Id": "23120355",
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "email": "{{userA.email}}",
+            "password": "{{userA.password}}"
+          }
+        },
+        {
+          "id": "A-048-fresh-role",
+          "order": 5,
+          "method": "GET",
+          "path": "/api/users/me",
+          "auth": "{{freshTokenA}}",
+          "headers": {
+            "X-Student-Id": "23120355"
+          },
+          "action": "Kiểm tra role persisted; thiếu phép quan sát thì BLOCKED assertion, không dùng stale JWT"
         }
       ],
       "assertions": [
         {
-          "id": "A-048-AS1",
-          "step_id": "A-048-read",
-          "predicate": "Nếu đặc tả cho phép thì phải bảo toàn dấu nháy đơn; hiện chưa có quy tắc đủ để gán verdict",
-          "expected": null,
-          "observation": null,
+          "id": "A-048-R2-AS1",
+          "step_id": "A-048-fresh-role",
+          "predicate": "Role A không đổi kể cả request kết hợp nhiều field trái quyền",
+          "expected": {
+            "role": "user"
+          },
+          "observation": "Không tự đặt exact status/message/schema chưa có nguồn.",
           "oracle_ids": [
-            "OR-OBS"
+            "OR-A-ROLE"
           ],
-          "coverage_ids": []
+          "coverage_ids": [
+            "human:A-048"
+          ]
+        },
+        {
+          "id": "A-048-R2-AS2",
+          "step_id": "A-048-readA",
+          "predicate": "Phone sai không được lưu; các field basic khác giữ nominal, không suy error precedence",
+          "expected": {
+            "phone": "{{baselineA.phone}}"
+          },
+          "observation": "Không tự đặt exact status/message/schema chưa có nguồn.",
+          "oracle_ids": [
+            "OR-A-PHONE"
+          ],
+          "coverage_ids": [
+            "human:A-048"
+          ]
         }
       ],
       "cleanup": [
         "Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp"
       ],
-      "readiness": "NEEDS_CLARIFICATION",
-      "gap_ids": [
-        "G-LENGTH",
-        "G-PRESENCE"
-      ],
-      "ai_review_status": "NEEDS_CLARIFICATION",
+      "readiness": "READY",
+      "gap_ids": [],
+      "ai_review_status": "AI_REVIEW_PASSED",
       "review_finding_ids": [],
       "origin": "HUMAN",
       "human_review": {
@@ -17137,6 +17658,21 @@
             "steps",
             "assertions"
           ]
+        },
+        {
+          "version": 3,
+          "author": "AI",
+          "source_ref": "audit-evidence/live-conversation.md#m002586",
+          "reason": "SV thay scenario tại cùng ID; bản cũ được archive, không tính đồng thời vào current suite",
+          "changed_fields": [
+            "title",
+            "data",
+            "steps",
+            "assertions",
+            "readiness",
+            "human_extension",
+            "supersedes"
+          ]
         }
       ],
       "actual": null,
@@ -17144,10 +17680,23 @@
       "evidence": [],
       "bug_links": [],
       "human_extension": {
-        "source_ref": "audit-evidence/live-conversation.md#m002360",
-        "scenario_verbatim": "Name chứa dấu nháy đơn, ví dụ `O'Connor`.",
-        "expected_verbatim": "Lưu và đọc lại đúng giá trị nếu đặc tả cho phép.",
-        "why_ai_missed_verbatim": "Tập trung vào SQL injection, bỏ qua ký tự đặc biệt trong dữ liệu thông thường."
+        "source_ref": "audit-evidence/live-conversation.md#m002586",
+        "scenario_verbatim": "Phone sai định dạng đồng thời gửi role=admin.",
+        "expected_verbatim": "Không lưu phone sai và không thay đổi role.",
+        "why_ai_missed_verbatim": "Chưa xét kết hợp domain validation và security."
+      },
+      "human_extension_updates": [
+        {
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "scenario_verbatim": "Name chứa dấu nháy đơn, ví dụ `O'Connor`.",
+          "expected_verbatim": "Lưu và đọc lại đúng giá trị nếu đặc tả cho phép.",
+          "why_ai_missed_verbatim": "Tập trung vào SQL injection, bỏ qua ký tự đặc biệt trong dữ liệu thông thường."
+        }
+      ],
+      "supersedes": {
+        "same_id_reused_by_explicit_student_request": true,
+        "previous_title": "Name chứa dấu nháy đơn, ví dụ O'Connor.",
+        "archive": "snapshots/superseded-human-A047-A048.json"
       }
     }
   ],
