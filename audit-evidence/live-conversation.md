@@ -2700,3 +2700,249 @@ Mình sẽ kiểm tra các thay đổi của giai đoạn 2, đồng bộ audit 
 
 ````
 
+<a id="m002248"></a>
+
+## M002248 — assistant — final_answer
+
+Thời gian: 2026-12-08T22:47:00.997000+07:00; turn: `01a25654-b45c-7a02-9bd3-6c4edf9475ad`; artifacts: chưa ánh xạ.
+
+````text
+Đã **commit và push giai đoạn 2** lên `origin/main`.
+
+- Commit: [`1c5c084`](https://github.com/vhthawng/software-testing-hw06/commit/1c5c084c7aa35dc0126d450fc4ba4d7a71d6db13)
+- Kiểm tra: **12/12 tests pass**, SUT nguyên vẹn, không đưa token vào Git.
+- Đã xác minh SHA remote khớp local; giữ nguyên các lượt bị loại khỏi audit.
+
+**Giai đoạn 3 chưa bắt đầu.**
+````
+
+<a id="m002256"></a>
+
+## M002256 — user — chat
+
+Thời gian: 2026-12-08T22:54:49.991000+07:00; turn: `01a2565d-5ac0-74a2-9978-76f2587fdc03`; artifacts: A22, A23.
+
+````text
+Thực hiện giai đoạn 3 đi. Sau khi làm xong, báo cáo những gì đã làm và tổng hợp nội dung tôi cần review
+
+````
+
+<a id="m002262"></a>
+
+## M002262 — assistant — commentary
+
+Thời gian: 2026-12-08T22:55:06.707000+07:00; turn: `01a2565d-5ac0-74a2-9978-76f2587fdc03`; artifacts: A22, A23.
+
+````text
+Mình sẽ bắt đầu giai đoạn 3 với **API-A — `PUT /api/users/me`**, rồi dừng ở mốc cần bạn human audit trước khi thực thi. Mình sẽ giữ riêng phần phân tích, bản test AI sinh và kết quả AI tự kiểm tra; chưa làm tiếp cả ba API trong một lượt.
+
+````
+
+<a id="m002272"></a>
+
+## M002272 — assistant — commentary
+
+Thời gian: 2026-12-08T22:55:19.638000+07:00; turn: `01a2565d-5ac0-74a2-9978-76f2587fdc03`; artifacts: A22, A23.
+
+````text
+Mình đang áp dụng `api-test-generator` và năm skill phân tích đã có. Test sẽ được thiết kế từ SRS/API contract hiện tại; báo cáo HW02 không được dùng làm nguồn test hay expected result.
+
+````
+
+<a id="m002293"></a>
+
+## M002293 — assistant — commentary
+
+Thời gian: 2026-12-08T22:56:35.635000+07:00; turn: `01a2565d-5ac0-74a2-9978-76f2587fdc03`; artifacts: A22, A23.
+
+````text
+Đặc tả API-A có quy tắc rõ về số điện thoại, JWT, ownership và việc không cho đổi `role`. Tuy nhiên, chưa có status/schema response của `PUT /api/users/me`, cũng chưa nói rõ cách xử lý field thiếu, `null` hoặc rỗng. Mình sẽ tách các test có oracle rõ khỏi probe chỉ quan sát, không tự đặt expected để đủ số lượng. FR-10 sẽ được xử lý ở API-B, không gán state machine đơn hàng vào hồ sơ cá nhân.
+
+````
+
+<a id="m002312"></a>
+
+## M002312 — assistant — commentary
+
+Thời gian: 2026-12-08T23:02:10.878000+07:00; turn: `01a2565d-5ac0-74a2-9978-76f2587fdc03`; artifacts: A22, A23.
+
+````text
+Đã sinh **42 case cho API-A**: 25 case có oracle thiết kế rõ, 16 probe cần làm rõ đặc tả và 1 case token hết hạn đang thiếu fixture. Tất cả vẫn `Not Run`, chưa có bug hay kết quả pass/fail. Mình đang kiểm tra truy vết và làm bảng review có mô tả tiếng Việt, link thẳng tới từng case để bạn không phải đọc JSON.
+
+````
+
+<a id="m002329"></a>
+
+## M002329 — assistant — commentary
+
+Thời gian: 2026-12-08T23:04:46.068000+07:00; turn: `01a2565d-5ac0-74a2-9978-76f2587fdc03`; artifacts: A22, A23.
+
+````text
+Phần AI review đã sửa hai điểm có thể làm test kết luận sai: phải khôi phục baseline sau allowed control trước khi thử request trái quyền, và không được dùng claim `role` trong JWT cũ để chứng minh role trong dữ liệu chưa đổi. Bảng review 42 case đã có link chi tiết; bước tiếp theo của bạn là gắn verdict từng case theo §6.2.
+
+````
+
+<a id="m002353"></a>
+
+## M002353 — assistant — final_answer
+
+Thời gian: 2026-12-08T23:06:52.594000+07:00; turn: `01a2565d-5ac0-74a2-9978-76f2587fdc03`; artifacts: A22, A23.
+
+````text
+Đã thực hiện **phần phân tích và sinh test cho API-A — `PUT /api/users/me`** trong giai đoạn 3. Mình dừng tại mốc human audit bắt buộc.
+
+Đã hoàn thành:
+
+- Phân tích Domain/BVA, Decision Table, State Transition, Security và Response Schema từ đặc tả hiện tại.
+- Sinh **42 case AI**: 25 có oracle thiết kế rõ, 16 probe cần làm rõ đặc tả, 1 bị chặn do thiếu fixture token hết hạn.
+- Lưu bản sinh ban đầu, bản AI tự review, lịch sử sửa và coverage.
+- Kiểm tra truy vết, headers và dữ liệu nhạy cảm; SUT vẫn nguyên vẹn.
+
+**Chưa chạy test, chưa có pass/fail hoặc bug được xác nhận.**
+
+Bạn review tại đây:
+
+| Nội dung | Link |
+|---|---|
+| **Bảng cần điền verdict từng case** | [Human audit — 42 case](D:/university/software-testing/HW06/api-tests/API-A/human-review.md) |
+| Dữ liệu, bước và expected của từng case | [Test cases chi tiết](D:/university/software-testing/HW06/api-tests/API-A/test-cases.md) |
+| Điều cần kiểm tra và case tương ứng | [Coverage matrix](D:/university/software-testing/HW06/api-tests/API-A/coverage-matrix.md) |
+| Báo cáo đầy đủ và hướng dẫn review | [Bàn giao API-A](D:/university/software-testing/HW06/docs/phase-03-api-a-handover.md) |
+
+Bạn cần ghi **VALID / INVALID / INCOMPLETE + lý do và chỗ sửa** cho từng case theo §6.2. Sau audit mới đến bước bạn tự bổ sung ≥5 case.
+
+**Chưa commit/push; API-B và API-C chưa bắt đầu.**
+````
+
+<a id="m002360"></a>
+
+## M002360 — user — chat
+
+Thời gian: 2026-12-08T23:27:16.814000+07:00; turn: `01a2567b-1155-7f43-bb47-7db0824b71fa`; artifacts: A23, A24.
+
+````text
+\*\*VALID (25/42):\*\* A-001–A-010, A-024–A-028, A-030–A-037, A-039–A-040.\
+\
+Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.\
+\
+\*\*INVALID (0/42):\*\* Không phát hiện test case có expected result sai rõ ràng.\
+\
+\*\*INCOMPLETE (17/42):\*\*\
+\
+\| Test case   | Lý do                                                                      | Đề xuất chỉnh sửa                                                                                                         |\
+\| ----------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |\
+\| A-011–A-014 | Thiếu quy định về kiểu dữ liệu, null, missing và Unicode digits của phone. | Xác định validation rules và bổ sung assertions. Riêng A-014 nên giữ prefix ASCII \`0\` để cô lập điều kiện Unicode digits. |\
+\| A-015–A-018 | Thiếu quy định về empty, null, missing và kiểu dữ liệu của name.           | Làm rõ input constraints và expected results.                                                                             |\
+\| A-019       | Chưa xác định giới hạn độ dài của name.                                    | Xác định max length và áp dụng BVA.                                                                                       |\
+\| A-020–A-023 | Thiếu quy định về empty, null, missing của shipping_address và body rỗng.  | Làm rõ required/optional fields và hành vi partial update.                                                                |\
+\| A-029       | Thiếu fixture JWT hết hạn có chữ ký hợp lệ.                                | Chuẩn bị expired token.                                                                                                   |\
+\| A-038       | Chưa xác định API có cho phép cập nhật email không.                        | Xác nhận business rule và bổ sung assertion.                                                                              |\
+\| A-041–A-042 | Thiếu success/error response schema và expected HTTP status.               | Bổ sung contract và schema assertions.                                                                                    |\
+\
+Phần lớn các case INCOMPLETE xuất phát từ thiếu thông tin đặc tả hoặc fixture, không hoàn toàn do lỗi của AI.\
+\
+\-- coverage matrix\
+\
+Coverage matrix tương đối hợp lý, có khả năng truy vết giữa requirements và test cases. Tuy nhiên, vẫn còn một số hạn chế:\
+\
+\- \*\*Domain Testing:\*\* Chưa bao phủ đầy đủ các phân vùng của name và shipping_address.\
+\- \*\*Decision Table:\*\* Mới xét 4/8 tổ hợp điều kiện.\
+\- \*\*State Transition:\*\* Thiếu chuỗi invalid → valid và cập nhật lặp lại cùng dữ liệu.\
+\- \*\*Security:\*\* A-029 vẫn BLOCKED; A-036 và A-037 chưa đủ để chứng minh SEC-05.\
+\- \*\*Response Schema:\*\* Chưa có test case đủ oracle.\
+\
+\--- additional test cases\
+\
+\| ID    | Test scenario                                  | Expected result                                  | Vì sao AI bỏ sót                                                               |\
+\| ----- | ---------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------ |\
+\| A-043 | Cập nhật profile bằng token B.                 | Profile B được cập nhật, profile A không đổi.    | Tập trung vào negative authorization, bỏ qua positive ownership.               |\
+\| A-044 | Đồng thời thiếu JWT và phone sai định dạng.    | Profile A/B không thay đổi.                      | Bỏ qua tổ hợp nhiều điều kiện không hợp lệ.                                    |\
+\| A-045 | Cập nhật không hợp lệ, sau đó cập nhật hợp lệ. | Request sau cập nhật thành công.                 | Chưa xét khả năng phục hồi sau rejection.                                      |\
+\| A-046 | Gửi cùng request PUT hợp lệ hai lần.           | Giá trị profile sau hai lần cập nhật giống nhau. | Chưa xét tính idempotency của dữ liệu profile.                                 |\
+\| A-047 | Phone chứa khoảng trắng cuối chuỗi.            | Không lưu phone chứa khoảng trắng.               | Chỉ xét khoảng trắng nội bộ, bỏ qua normalization.                             |\
+\| A-048 | Name chứa dấu nháy đơn, ví dụ \`O'Connor\`.      | Lưu và đọc lại đúng giá trị nếu đặc tả cho phép. | Tập trung vào SQL injection, bỏ qua ký tự đặc biệt trong dữ liệu thông thường. |\
+\
+
+````
+
+<a id="m002363"></a>
+
+## M002363 — assistant — commentary
+
+Thời gian: 2026-12-08T23:27:23.508000+07:00; turn: `01a2567b-1155-7f43-bb47-7db0824b71fa`; artifacts: A23, A24.
+
+````text
+Mình sẽ ghi verdict và lý do của bạn cho từng case, sửa A-014 để giữ prefix ASCII `0`, rồi tích hợp A-043–A-048 với nguồn HUMAN. Các quy tắc còn thiếu đặc tả sẽ được giữ là gap, không tự đổi thành expected đã được xác nhận.
+
+````
+
+<a id="m002382"></a>
+
+## M002382 — assistant — commentary
+
+Thời gian: 2026-12-08T23:28:37.568000+07:00; turn: `01a2567b-1155-7f43-bb47-7db0824b71fa`; artifacts: A23, A24.
+
+````text
+Mình đã đối chiếu danh sách: đúng **25 VALID, 0 INVALID, 17 INCOMPLETE**. A-047 sẽ được hiểu là không lưu giá trị còn khoảng trắng cuối; test không tự ép server phải reject nếu server chuẩn hóa hợp lệ. A-048 vẫn giữ expected có điều kiện vì đặc tả chưa nói rõ về dấu nháy đơn. Với A-029, mình sẽ chuẩn bị token hết hạn trong thư mục private và kiểm tra chữ ký offline, chưa gọi API.
+
+````
+
+<a id="m002408"></a>
+
+## M002408 — assistant — commentary
+
+Thời gian: 2026-12-08T23:31:52.685000+07:00; turn: `01a2567b-1155-7f43-bb47-7db0824b71fa`; artifacts: A23, A24.
+
+````text
+Đã tích hợp đủ **6 case HUMAN** với lý do AI bỏ sót, và lưu riêng bản trước/sau human audit. A-014 đã đổi prefix sang ASCII `0`; fixture A-029 đã xác minh chữ ký và trạng thái hết hạn offline. Mình vẫn giữ verdict **INCOMPLETE** của bạn cho các case đã sửa, không tự nâng lên VALID. Các gap validation và response schema vẫn còn mở; chưa chạy HTTP.
+
+````
+
+<a id="m002438"></a>
+
+## M002438 — assistant — final_answer
+
+Thời gian: 2026-12-08T23:34:26.122000+07:00; turn: `01a2567b-1155-7f43-bb47-7db0824b71fa`; artifacts: A23, A24.
+
+````text
+Đã áp dụng review của bạn:
+
+- Ghi đủ **25 VALID, 0 INVALID, 17 INCOMPLETE**, giữ nguyên lý do.
+- Sửa **A-014** để bắt đầu bằng ASCII `0`.
+- Chuẩn bị fixture **A-029**: chữ ký hợp lệ, token đã hết hạn, kiểm tra **offline**. Giữ verdict INCOMPLETE, không tự nâng VALID.
+- Tích hợp **A-043–A-048** với `origin = HUMAN` và lý do AI bỏ sót.
+- Cập nhật coverage, giữ rõ các gap về validation, SEC-05 và response schema.
+
+Tổng hiện tại: **48 case = 42 AI + 6 HUMAN**, tất cả chưa thực thi.
+
+Bạn có thể xem:
+
+- [Human audit đã ghi nhận](D:/university/software-testing/HW06/api-tests/API-A/human-review.md)
+- [48 case hiện tại](D:/university/software-testing/HW06/api-tests/API-A/test-cases.md)
+- [Báo cáo thay đổi và giới hạn](D:/university/software-testing/HW06/docs/phase-03-api-a-handover.md)
+
+**Chưa commit/push hoặc chạy API.** Không cần review lại toàn bộ 25 case đã VALID.
+````
+
+<a id="m002446"></a>
+
+## M002446 — user — chat
+
+Thời gian: 2026-12-08T23:42:38.634000+07:00; turn: `01a25689-170a-7202-925a-340023994fb3`; artifacts: chưa ánh xạ.
+
+````text
+push và commit
+
+````
+
+<a id="m002452"></a>
+
+## M002452 — assistant — commentary
+
+Thời gian: 2026-12-08T23:43:00.421000+07:00; turn: `01a25689-170a-7202-925a-340023994fb3`; artifacts: chưa ánh xạ.
+
+````text
+Mình sẽ tạo các commit riêng cho **phân tích → sinh test → human audit → human extension** theo plan, rồi push lên `origin/main`. Các bản trước/sau đã lưu sẽ được dùng để giữ đúng nội dung từng mốc.
+
+````
+

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": [
+    "42 unique case IDs",
+    "all origin AI, human verdict unset",
+    "Not Run and no actual/evidence",
+    "all concrete support/main requests have student header",
+    "canonical reference checker passed",
+    "initial snapshot kept, model obligation addition recorded"
+  ],
+  "formal_executed": 0
+}

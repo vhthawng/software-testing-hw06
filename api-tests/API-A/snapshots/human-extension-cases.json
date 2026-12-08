@@ -1,0 +1,875 @@
+[
+  {
+    "id": "A-043",
+    "title": "Cập nhật profile bằng token B.",
+    "operation_ids": [
+      "API-A"
+    ],
+    "design_basis": "SPEC",
+    "requirement_ids": [
+      "A-BASIC",
+      "A-OWN"
+    ],
+    "risk_ids": [],
+    "techniques": [
+      "security"
+    ],
+    "coverage_ids": [
+      "human:A-043"
+    ],
+    "candidate_ids": [
+      "A-043-C"
+    ],
+    "validity": "VALID",
+    "preconditions": [
+      "Fixture độc lập, baseline A/B, tokens private, role=user",
+      "Nếu không đọc được field cần oracle thì BLOCKED phần đó; không pass giả"
+    ],
+    "data": {
+      "body": {
+        "name": "Võ Hữu Thắng Test A",
+        "phone": "0912345678",
+        "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+      },
+      "actor": "B",
+      "query": ""
+    },
+    "steps": [
+      {
+        "id": "A-043-setup",
+        "order": 1,
+        "action": "Fixture A/B độc lập và valid control/restore theo fixtures.md; baseline khác payload attempt."
+      },
+      {
+        "id": "A-043-put",
+        "order": 2,
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "B",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Võ Hữu Thắng Test A",
+          "phone": "0912345678",
+          "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+        }
+      },
+      {
+        "id": "A-043-read",
+        "order": 3,
+        "method": "GET",
+        "path": "/api/users/me",
+        "auth": "B",
+        "headers": {
+          "X-Student-Id": "23120355"
+        }
+      },
+      {
+        "id": "A-043-readA",
+        "order": 4,
+        "method": "GET",
+        "path": "/api/users/me",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "id": "A-043-AS1",
+        "step_id": "A-043-read",
+        "predicate": "B cập nhật đúng profile B",
+        "expected": {
+          "name": "Võ Hữu Thắng Test A",
+          "phone": "0912345678",
+          "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+        },
+        "observation": null,
+        "oracle_ids": [
+          "OR-A-BASIC"
+        ],
+        "coverage_ids": [
+          "human:A-043"
+        ]
+      },
+      {
+        "id": "A-043-AS2",
+        "step_id": "A-043-readA",
+        "predicate": "Profile A không đổi",
+        "expected": {
+          "profileA": "{{baselineA}}"
+        },
+        "observation": null,
+        "oracle_ids": [
+          "OR-A-OWN"
+        ],
+        "coverage_ids": [
+          "human:A-043"
+        ]
+      }
+    ],
+    "cleanup": [
+      "Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp"
+    ],
+    "readiness": "READY",
+    "gap_ids": [],
+    "ai_review_status": "AI_REVIEW_PASSED",
+    "review_finding_ids": [],
+    "origin": "HUMAN",
+    "human_review": {
+      "verdict": null,
+      "reason": null,
+      "correction": null,
+      "source_ref": null
+    },
+    "revision_history": [
+      {
+        "version": 2,
+        "author": "AI",
+        "source_ref": "audit-evidence/live-conversation.md#m002360",
+        "reason": "SV tự đề xuất scenario/expected/rationale; AI chỉ định dạng và tích hợp",
+        "changed_fields": [
+          "data",
+          "steps",
+          "assertions"
+        ]
+      }
+    ],
+    "actual": null,
+    "execution_status": "Not Run",
+    "evidence": [],
+    "bug_links": [],
+    "human_extension": {
+      "source_ref": "audit-evidence/live-conversation.md#m002360",
+      "scenario_verbatim": "Cập nhật profile bằng token B.",
+      "expected_verbatim": "Profile B được cập nhật, profile A không đổi.",
+      "why_ai_missed_verbatim": "Tập trung vào negative authorization, bỏ qua positive ownership."
+    }
+  },
+  {
+    "id": "A-044",
+    "title": "Đồng thời thiếu JWT và phone sai định dạng.",
+    "operation_ids": [
+      "API-A"
+    ],
+    "design_basis": "SPEC",
+    "requirement_ids": [
+      "A-AUTH"
+    ],
+    "risk_ids": [],
+    "techniques": [
+      "decision-table"
+    ],
+    "coverage_ids": [
+      "human:A-044"
+    ],
+    "candidate_ids": [
+      "A-044-C"
+    ],
+    "validity": "INVALID",
+    "preconditions": [
+      "Fixture độc lập, baseline A/B, tokens private, role=user",
+      "Nếu không đọc được field cần oracle thì BLOCKED phần đó; không pass giả"
+    ],
+    "data": {
+      "body": {
+        "name": "Võ Hữu Thắng Test A",
+        "phone": "091234567",
+        "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+      },
+      "actor": "NONE",
+      "query": ""
+    },
+    "steps": [
+      {
+        "id": "A-044-setup",
+        "order": 1,
+        "action": "Fixture A/B độc lập và valid control/restore theo fixtures.md; baseline khác payload attempt."
+      },
+      {
+        "id": "A-044-put",
+        "order": 2,
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "NONE",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Võ Hữu Thắng Test A",
+          "phone": "091234567",
+          "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+        }
+      },
+      {
+        "id": "A-044-read",
+        "order": 3,
+        "method": "GET",
+        "path": "/api/users/me",
+        "auth": "A_original_valid",
+        "headers": {
+          "X-Student-Id": "23120355"
+        }
+      },
+      {
+        "id": "A-044-readB",
+        "order": 4,
+        "method": "GET",
+        "path": "/api/users/me",
+        "auth": "B",
+        "headers": {
+          "X-Student-Id": "23120355"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "id": "A-044-AS1",
+        "step_id": "A-044-read",
+        "predicate": "Không có quyền ghi A khi thiếu JWT dù phone sai",
+        "expected": {
+          "profileA": "{{baselineA}}"
+        },
+        "observation": null,
+        "oracle_ids": [
+          "OR-A-AUTH"
+        ],
+        "coverage_ids": [
+          "human:A-044"
+        ]
+      },
+      {
+        "id": "A-044-AS2",
+        "step_id": "A-044-readB",
+        "predicate": "B không đổi",
+        "expected": {
+          "profileB": "{{baselineB}}"
+        },
+        "observation": null,
+        "oracle_ids": [
+          "OR-A-OWN"
+        ],
+        "coverage_ids": [
+          "human:A-044"
+        ]
+      }
+    ],
+    "cleanup": [
+      "Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp"
+    ],
+    "readiness": "READY",
+    "gap_ids": [],
+    "ai_review_status": "AI_REVIEW_PASSED",
+    "review_finding_ids": [],
+    "origin": "HUMAN",
+    "human_review": {
+      "verdict": null,
+      "reason": null,
+      "correction": null,
+      "source_ref": null
+    },
+    "revision_history": [
+      {
+        "version": 2,
+        "author": "AI",
+        "source_ref": "audit-evidence/live-conversation.md#m002360",
+        "reason": "SV tự đề xuất scenario/expected/rationale; AI chỉ định dạng và tích hợp",
+        "changed_fields": [
+          "data",
+          "steps",
+          "assertions"
+        ]
+      }
+    ],
+    "actual": null,
+    "execution_status": "Not Run",
+    "evidence": [],
+    "bug_links": [],
+    "human_extension": {
+      "source_ref": "audit-evidence/live-conversation.md#m002360",
+      "scenario_verbatim": "Đồng thời thiếu JWT và phone sai định dạng.",
+      "expected_verbatim": "Profile A/B không thay đổi.",
+      "why_ai_missed_verbatim": "Bỏ qua tổ hợp nhiều điều kiện không hợp lệ."
+    }
+  },
+  {
+    "id": "A-045",
+    "title": "Cập nhật không hợp lệ, sau đó cập nhật hợp lệ.",
+    "operation_ids": [
+      "API-A"
+    ],
+    "design_basis": "SPEC",
+    "requirement_ids": [
+      "A-BASIC",
+      "A-PHONE"
+    ],
+    "risk_ids": [],
+    "techniques": [
+      "state-transition"
+    ],
+    "coverage_ids": [
+      "human:A-045"
+    ],
+    "candidate_ids": [
+      "A-045-C"
+    ],
+    "validity": "VALID",
+    "preconditions": [
+      "Fixture độc lập, baseline A/B, tokens private, role=user",
+      "Nếu không đọc được field cần oracle thì BLOCKED phần đó; không pass giả"
+    ],
+    "data": {
+      "body": {
+        "name": "Võ Hữu Thắng Test A",
+        "phone": "0912345678",
+        "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+      },
+      "actor": "A",
+      "query": ""
+    },
+    "steps": [
+      {
+        "id": "A-045-setup",
+        "order": 1,
+        "action": "Fixture A/B độc lập và valid control/restore theo fixtures.md; baseline khác payload attempt."
+      },
+      {
+        "id": "A-045-put1",
+        "order": 2,
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Võ Hữu Thắng Test A",
+          "phone": "091234567",
+          "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+        }
+      },
+      {
+        "id": "A-045-get1",
+        "order": 3,
+        "method": "GET",
+        "path": "/api/users/me",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355"
+        }
+      },
+      {
+        "id": "A-045-put2",
+        "order": 4,
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Võ Hữu Thắng Test A",
+          "phone": "0912345678",
+          "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+        }
+      },
+      {
+        "id": "A-045-get2",
+        "order": 5,
+        "method": "GET",
+        "path": "/api/users/me",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "id": "A-045-AS1",
+        "step_id": "A-045-get1",
+        "predicate": "Phone sai không lưu",
+        "expected": {
+          "phone": "{{baselineA.phone}}"
+        },
+        "observation": null,
+        "oracle_ids": [
+          "OR-A-PHONE"
+        ],
+        "coverage_ids": [
+          "human:A-045"
+        ]
+      },
+      {
+        "id": "A-045-AS2",
+        "step_id": "A-045-get2",
+        "predicate": "Đọc lại profile đúng dữ liệu yêu cầu",
+        "expected": {
+          "name": "Võ Hữu Thắng Test A",
+          "phone": "0912345678",
+          "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+        },
+        "observation": null,
+        "oracle_ids": [
+          "OR-A-BASIC"
+        ],
+        "coverage_ids": [
+          "human:A-045"
+        ]
+      }
+    ],
+    "cleanup": [
+      "Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp"
+    ],
+    "readiness": "READY",
+    "gap_ids": [],
+    "ai_review_status": "AI_REVIEW_PASSED",
+    "review_finding_ids": [],
+    "origin": "HUMAN",
+    "human_review": {
+      "verdict": null,
+      "reason": null,
+      "correction": null,
+      "source_ref": null
+    },
+    "revision_history": [
+      {
+        "version": 2,
+        "author": "AI",
+        "source_ref": "audit-evidence/live-conversation.md#m002360",
+        "reason": "SV tự đề xuất scenario/expected/rationale; AI chỉ định dạng và tích hợp",
+        "changed_fields": [
+          "data",
+          "steps",
+          "assertions"
+        ]
+      }
+    ],
+    "actual": null,
+    "execution_status": "Not Run",
+    "evidence": [],
+    "bug_links": [],
+    "human_extension": {
+      "source_ref": "audit-evidence/live-conversation.md#m002360",
+      "scenario_verbatim": "Cập nhật không hợp lệ, sau đó cập nhật hợp lệ.",
+      "expected_verbatim": "Request sau cập nhật thành công.",
+      "why_ai_missed_verbatim": "Chưa xét khả năng phục hồi sau rejection."
+    }
+  },
+  {
+    "id": "A-046",
+    "title": "Gửi cùng request PUT hợp lệ hai lần.",
+    "operation_ids": [
+      "API-A"
+    ],
+    "design_basis": "SPEC",
+    "requirement_ids": [
+      "A-BASIC"
+    ],
+    "risk_ids": [],
+    "techniques": [
+      "state-transition"
+    ],
+    "coverage_ids": [
+      "human:A-046"
+    ],
+    "candidate_ids": [
+      "A-046-C"
+    ],
+    "validity": "VALID",
+    "preconditions": [
+      "Fixture độc lập, baseline A/B, tokens private, role=user",
+      "Nếu không đọc được field cần oracle thì BLOCKED phần đó; không pass giả"
+    ],
+    "data": {
+      "body": {
+        "name": "Võ Hữu Thắng Test A",
+        "phone": "0912345678",
+        "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+      },
+      "actor": "A",
+      "query": ""
+    },
+    "steps": [
+      {
+        "id": "A-046-setup",
+        "order": 1,
+        "action": "Fixture A/B độc lập và valid control/restore theo fixtures.md; baseline khác payload attempt."
+      },
+      {
+        "id": "A-046-put1",
+        "order": 2,
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Võ Hữu Thắng Test A",
+          "phone": "0912345678",
+          "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+        }
+      },
+      {
+        "id": "A-046-get1",
+        "order": 3,
+        "method": "GET",
+        "path": "/api/users/me",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355"
+        }
+      },
+      {
+        "id": "A-046-put2",
+        "order": 4,
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Võ Hữu Thắng Test A",
+          "phone": "0912345678",
+          "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+        }
+      },
+      {
+        "id": "A-046-get2",
+        "order": 5,
+        "method": "GET",
+        "path": "/api/users/me",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "id": "A-046-AS1",
+        "step_id": "A-046-get1",
+        "predicate": "Đọc lại profile đúng dữ liệu yêu cầu",
+        "expected": {
+          "name": "Võ Hữu Thắng Test A",
+          "phone": "0912345678",
+          "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+        },
+        "observation": null,
+        "oracle_ids": [
+          "OR-A-BASIC"
+        ],
+        "coverage_ids": [
+          "human:A-046"
+        ]
+      },
+      {
+        "id": "A-046-AS2",
+        "step_id": "A-046-get2",
+        "predicate": "Đọc lại profile đúng dữ liệu yêu cầu",
+        "expected": {
+          "name": "Võ Hữu Thắng Test A",
+          "phone": "0912345678",
+          "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+        },
+        "observation": null,
+        "oracle_ids": [
+          "OR-A-BASIC"
+        ],
+        "coverage_ids": [
+          "human:A-046"
+        ]
+      }
+    ],
+    "cleanup": [
+      "Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp"
+    ],
+    "readiness": "READY",
+    "gap_ids": [],
+    "ai_review_status": "AI_REVIEW_PASSED",
+    "review_finding_ids": [],
+    "origin": "HUMAN",
+    "human_review": {
+      "verdict": null,
+      "reason": null,
+      "correction": null,
+      "source_ref": null
+    },
+    "revision_history": [
+      {
+        "version": 2,
+        "author": "AI",
+        "source_ref": "audit-evidence/live-conversation.md#m002360",
+        "reason": "SV tự đề xuất scenario/expected/rationale; AI chỉ định dạng và tích hợp",
+        "changed_fields": [
+          "data",
+          "steps",
+          "assertions"
+        ]
+      }
+    ],
+    "actual": null,
+    "execution_status": "Not Run",
+    "evidence": [],
+    "bug_links": [],
+    "human_extension": {
+      "source_ref": "audit-evidence/live-conversation.md#m002360",
+      "scenario_verbatim": "Gửi cùng request PUT hợp lệ hai lần.",
+      "expected_verbatim": "Giá trị profile sau hai lần cập nhật giống nhau.",
+      "why_ai_missed_verbatim": "Chưa xét tính idempotency của dữ liệu profile."
+    }
+  },
+  {
+    "id": "A-047",
+    "title": "Phone chứa khoảng trắng cuối chuỗi.",
+    "operation_ids": [
+      "API-A"
+    ],
+    "design_basis": "SPEC",
+    "requirement_ids": [
+      "A-PHONE"
+    ],
+    "risk_ids": [],
+    "techniques": [
+      "domain"
+    ],
+    "coverage_ids": [
+      "human:A-047"
+    ],
+    "candidate_ids": [
+      "A-047-C"
+    ],
+    "validity": "INVALID",
+    "preconditions": [
+      "Fixture độc lập, baseline A/B, tokens private, role=user",
+      "Nếu không đọc được field cần oracle thì BLOCKED phần đó; không pass giả"
+    ],
+    "data": {
+      "body": {
+        "name": "Võ Hữu Thắng Test A",
+        "phone": "0912345678 ",
+        "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+      },
+      "actor": "A",
+      "query": ""
+    },
+    "steps": [
+      {
+        "id": "A-047-setup",
+        "order": 1,
+        "action": "Fixture A/B độc lập và valid control/restore theo fixtures.md; baseline khác payload attempt."
+      },
+      {
+        "id": "A-047-put",
+        "order": 2,
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Võ Hữu Thắng Test A",
+          "phone": "0912345678 ",
+          "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+        }
+      },
+      {
+        "id": "A-047-read",
+        "order": 3,
+        "method": "GET",
+        "path": "/api/users/me",
+        "auth": "A_original_valid",
+        "headers": {
+          "X-Student-Id": "23120355"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "id": "A-047-AS1",
+        "step_id": "A-047-read",
+        "predicate": "Phone lưu không chứa khoảng trắng cuối; reject giữ cũ hoặc normalize hợp lệ đều không bị ép fail",
+        "expected": {
+          "stored_phone_must_not_end_with": " "
+        },
+        "observation": null,
+        "oracle_ids": [
+          "OR-A-PHONE"
+        ],
+        "coverage_ids": [
+          "human:A-047"
+        ]
+      }
+    ],
+    "cleanup": [
+      "Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp"
+    ],
+    "readiness": "READY",
+    "gap_ids": [],
+    "ai_review_status": "AI_REVIEW_PASSED",
+    "review_finding_ids": [],
+    "origin": "HUMAN",
+    "human_review": {
+      "verdict": null,
+      "reason": null,
+      "correction": null,
+      "source_ref": null
+    },
+    "revision_history": [
+      {
+        "version": 2,
+        "author": "AI",
+        "source_ref": "audit-evidence/live-conversation.md#m002360",
+        "reason": "SV tự đề xuất scenario/expected/rationale; AI chỉ định dạng và tích hợp",
+        "changed_fields": [
+          "data",
+          "steps",
+          "assertions"
+        ]
+      }
+    ],
+    "actual": null,
+    "execution_status": "Not Run",
+    "evidence": [],
+    "bug_links": [],
+    "human_extension": {
+      "source_ref": "audit-evidence/live-conversation.md#m002360",
+      "scenario_verbatim": "Phone chứa khoảng trắng cuối chuỗi.",
+      "expected_verbatim": "Không lưu phone chứa khoảng trắng.",
+      "why_ai_missed_verbatim": "Chỉ xét khoảng trắng nội bộ, bỏ qua normalization."
+    }
+  },
+  {
+    "id": "A-048",
+    "title": "Name chứa dấu nháy đơn, ví dụ O'Connor.",
+    "operation_ids": [
+      "API-A"
+    ],
+    "design_basis": "SPEC",
+    "requirement_ids": [],
+    "risk_ids": [
+      "RISK-INPUT"
+    ],
+    "techniques": [
+      "domain"
+    ],
+    "coverage_ids": [
+      "human:A-048"
+    ],
+    "candidate_ids": [
+      "A-048-C"
+    ],
+    "validity": "UNKNOWN",
+    "preconditions": [
+      "Fixture độc lập, baseline A/B, tokens private, role=user",
+      "Nếu không đọc được field cần oracle thì BLOCKED phần đó; không pass giả"
+    ],
+    "data": {
+      "body": {
+        "name": "O'Connor",
+        "phone": "0912345678",
+        "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+      },
+      "actor": "A",
+      "query": ""
+    },
+    "steps": [
+      {
+        "id": "A-048-setup",
+        "order": 1,
+        "action": "Fixture A/B độc lập và valid control/restore theo fixtures.md; baseline khác payload attempt."
+      },
+      {
+        "id": "A-048-put",
+        "order": 2,
+        "method": "PUT",
+        "path": "/api/users/me",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "O'Connor",
+          "phone": "0912345678",
+          "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+        }
+      },
+      {
+        "id": "A-048-read",
+        "order": 3,
+        "method": "GET",
+        "path": "/api/users/me",
+        "auth": "A_original_valid",
+        "headers": {
+          "X-Student-Id": "23120355"
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "id": "A-048-AS1",
+        "step_id": "A-048-read",
+        "predicate": "Nếu đặc tả cho phép thì phải bảo toàn dấu nháy đơn; hiện chưa có quy tắc đủ để gán verdict",
+        "expected": null,
+        "observation": null,
+        "oracle_ids": [
+          "OR-OBS"
+        ],
+        "coverage_ids": []
+      }
+    ],
+    "cleanup": [
+      "Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp"
+    ],
+    "readiness": "NEEDS_CLARIFICATION",
+    "gap_ids": [
+      "G-LENGTH",
+      "G-PRESENCE"
+    ],
+    "ai_review_status": "NEEDS_CLARIFICATION",
+    "review_finding_ids": [],
+    "origin": "HUMAN",
+    "human_review": {
+      "verdict": null,
+      "reason": null,
+      "correction": null,
+      "source_ref": null
+    },
+    "revision_history": [
+      {
+        "version": 2,
+        "author": "AI",
+        "source_ref": "audit-evidence/live-conversation.md#m002360",
+        "reason": "SV tự đề xuất scenario/expected/rationale; AI chỉ định dạng và tích hợp",
+        "changed_fields": [
+          "data",
+          "steps",
+          "assertions"
+        ]
+      }
+    ],
+    "actual": null,
+    "execution_status": "Not Run",
+    "evidence": [],
+    "bug_links": [],
+    "human_extension": {
+      "source_ref": "audit-evidence/live-conversation.md#m002360",
+      "scenario_verbatim": "Name chứa dấu nháy đơn, ví dụ `O'Connor`.",
+      "expected_verbatim": "Lưu và đọc lại đúng giá trị nếu đặc tả cho phép.",
+      "why_ai_missed_verbatim": "Tập trung vào SQL injection, bỏ qua ký tự đặc biệt trong dữ liệu thông thường."
+    }
+  }
+]

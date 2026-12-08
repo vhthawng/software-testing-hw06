@@ -4,7 +4,7 @@ Sinh viên: **Võ Hữu Thắng — 23120355**. Lớp/khóa và deadline: sinh v
 
 ## Trạng thái thực hiện
 
-**Giai đoạn 2 — đã có pseudocode, contract 1.1 và kiểm tra tích hợp giả lập; diagram hiện có đã được đối chiếu; đã hoàn tất, SV đã ủy quyền commit/push; giai đoạn 3 chưa bắt đầu.** Giai đoạn 1 đã commit/push `0e2cc37`. Commit Giai đoạn 0 `729f896` đã có trên origin/main. Chưa sinh/chạy bộ test nghiệp vụ HW06.
+**Giai đoạn 3 — API-A đã ghi human audit (25 VALID/17 INCOMPLETE) và tích hợp 6 case HUMAN.** Tổng 48 case, chưa thực thi; gaps còn mở. API-B/C chưa bắt đầu.
 
 | Pool | Tính năng | API mục tiêu |
 |---|---|---|
@@ -16,6 +16,7 @@ Sinh viên đã xác nhận bộ ba không trùng nhóm. Báo cáo HW02 chỉ đ
 
 ## Tài liệu điều hướng
 
+- [API-A: bàn giao và review 42 case](docs/phase-03-api-a-handover.md).
 - [Generator: bàn giao và việc review Giai đoạn 2](docs/phase-02-generator.md).
 - [Pseudocode generator](docs/generator-pseudocode.md).
 - [Plan đã chốt](docs/HW06-PLAN.md).
@@ -40,8 +41,8 @@ Giữ nguyên SUT. CI tăng dần: commit đầu có hai case thật đang pass;
 | Chỉ số | Hiện tại |
 |---|---|
 | API mục tiêu đã chọn | 3 |
-| Test case AI đã sinh cho HW06 | 0 |
-| Test case HUMAN tự bổ sung cho HW06 | 0 |
+| Test case AI đã sinh cho HW06 | 42; human audit: 25 VALID / 0 INVALID / 17 INCOMPLETE |
+| Test case HUMAN tự bổ sung cho HW06 | 6 (API-A: A-043–A-048) |
 | Test case HW06 đã thực thi | 0 |
 | Pass / Fail từ thực thi HW06 | 0 / 0 |
 | Bug HW06 đã tái hiện/xác nhận | 0 |

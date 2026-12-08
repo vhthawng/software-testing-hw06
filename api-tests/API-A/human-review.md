@@ -47,3 +47,11 @@
 | [A-041](test-cases.md#a-041) | INCOMPLETE | Thiếu success/error response schema và expected HTTP status. | Bổ sung contract và schema assertions. | Giữ gap, không tự bịa quy tắc |
 | [A-042](test-cases.md#a-042) | INCOMPLETE | Thiếu success/error response schema và expected HTTP status. | Bổ sung contract và schema assertions. | Giữ gap, không tự bịa quy tắc |
 
+## Case HUMAN tự bổ sung
+
+- [A-043](test-cases.md#a-043): Cập nhật profile bằng token B. — Tập trung vào negative authorization, bỏ qua positive ownership.
+- [A-044](test-cases.md#a-044): Đồng thời thiếu JWT và phone sai định dạng. — Bỏ qua tổ hợp nhiều điều kiện không hợp lệ.
+- [A-045](test-cases.md#a-045): Cập nhật không hợp lệ, sau đó cập nhật hợp lệ. — Chưa xét khả năng phục hồi sau rejection.
+- [A-046](test-cases.md#a-046): Gửi cùng request PUT hợp lệ hai lần. — Chưa xét tính idempotency của dữ liệu profile.
+- [A-047](test-cases.md#a-047): Phone chứa khoảng trắng cuối chuỗi. — Chỉ xét khoảng trắng nội bộ, bỏ qua normalization.
+- [A-048](test-cases.md#a-048): Name chứa dấu nháy đơn, ví dụ O’Connor. — Tập trung vào SQL injection, bỏ qua ký tự đặc biệt trong dữ liệu thông thường.

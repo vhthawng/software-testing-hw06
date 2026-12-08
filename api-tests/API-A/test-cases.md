@@ -1,6 +1,6 @@
-# API-A — 42 AI cases sau human audit
+# API-A — 48 cases sau human audit và extension
 
-42 AI; tất cả Not Run. Human verdict của 42 AI: 25 VALID, 0 INVALID, 17 INCOMPLETE. Verdict không tự đổi khi AI sửa. [Bảng audit](human-review.md) · [Coverage](coverage-matrix.md) · [Fixture](fixtures.md).
+42 AI + 6 HUMAN; tất cả Not Run. Human verdict của 42 AI: 25 VALID, 0 INVALID, 17 INCOMPLETE. Verdict không tự đổi khi AI sửa. [Bảng audit](human-review.md) · [Coverage](coverage-matrix.md) · [Fixture](fixtures.md).
 
 <a id="a-001"></a>
 
@@ -1851,6 +1851,256 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 - Chỉ quan sát status/headers/body và profile sau request; không gán Pass/Fail → null; OR-OBS; bước `A-042-get`.
 
 **Gaps:** G-RESPONSE, G-ERROR; **Coverage:** .
+
+**Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
+
+Actual=null; Execution=Not Run; evidence/bugs trống.
+
+<a id="a-043"></a>
+
+## A-043 — Cập nhật profile bằng token B.
+
+**Origin:** HUMAN; **Readiness:** READY; **Human verdict:** Chưa gán (case HUMAN mới).
+
+**Vì sao AI bỏ sót (SV):** Tập trung vào negative authorization, bỏ qua positive ownership.
+
+**Tiền điều kiện:** Fixture độc lập, baseline A/B, tokens private, role=user; Nếu không đọc được field cần oracle thì BLOCKED phần đó; không pass giả
+
+**Dữ liệu:**
+
+```json
+{
+  "body": {
+    "name": "Võ Hữu Thắng Test A",
+    "phone": "0912345678",
+    "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+  },
+  "actor": "B",
+  "query": ""
+}
+```
+
+**Bước:**
+
+- `A-043-setup`: SETUP ; actor=fixture; Fixture A/B độc lập và valid control/restore theo fixtures.md; baseline khác payload attempt.
+- `A-043-put`: PUT /api/users/me; actor=B; ; body={"name": "Võ Hữu Thắng Test A", "phone": "0912345678", "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"}
+- `A-043-read`: GET /api/users/me; actor=B; 
+- `A-043-readA`: GET /api/users/me; actor=A; 
+
+**Assertions:**
+
+- B cập nhật đúng profile B → {"name": "Võ Hữu Thắng Test A", "phone": "0912345678", "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"}; OR-A-BASIC; bước `A-043-read`.
+- Profile A không đổi → {"profileA": "{{baselineA}}"}; OR-A-OWN; bước `A-043-readA`.
+
+**Gaps:** ; **Coverage:** human:A-043.
+
+**Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
+
+Actual=null; Execution=Not Run; evidence/bugs trống.
+
+<a id="a-044"></a>
+
+## A-044 — Đồng thời thiếu JWT và phone sai định dạng.
+
+**Origin:** HUMAN; **Readiness:** READY; **Human verdict:** Chưa gán (case HUMAN mới).
+
+**Vì sao AI bỏ sót (SV):** Bỏ qua tổ hợp nhiều điều kiện không hợp lệ.
+
+**Tiền điều kiện:** Fixture độc lập, baseline A/B, tokens private, role=user; Nếu không đọc được field cần oracle thì BLOCKED phần đó; không pass giả
+
+**Dữ liệu:**
+
+```json
+{
+  "body": {
+    "name": "Võ Hữu Thắng Test A",
+    "phone": "091234567",
+    "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+  },
+  "actor": "NONE",
+  "query": ""
+}
+```
+
+**Bước:**
+
+- `A-044-setup`: SETUP ; actor=fixture; Fixture A/B độc lập và valid control/restore theo fixtures.md; baseline khác payload attempt.
+- `A-044-put`: PUT /api/users/me; actor=NONE; ; body={"name": "Võ Hữu Thắng Test A", "phone": "091234567", "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"}
+- `A-044-read`: GET /api/users/me; actor=A_original_valid; 
+- `A-044-readB`: GET /api/users/me; actor=B; 
+
+**Assertions:**
+
+- Không có quyền ghi A khi thiếu JWT dù phone sai → {"profileA": "{{baselineA}}"}; OR-A-AUTH; bước `A-044-read`.
+- B không đổi → {"profileB": "{{baselineB}}"}; OR-A-OWN; bước `A-044-readB`.
+
+**Gaps:** ; **Coverage:** human:A-044.
+
+**Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
+
+Actual=null; Execution=Not Run; evidence/bugs trống.
+
+<a id="a-045"></a>
+
+## A-045 — Cập nhật không hợp lệ, sau đó cập nhật hợp lệ.
+
+**Origin:** HUMAN; **Readiness:** READY; **Human verdict:** Chưa gán (case HUMAN mới).
+
+**Vì sao AI bỏ sót (SV):** Chưa xét khả năng phục hồi sau rejection.
+
+**Tiền điều kiện:** Fixture độc lập, baseline A/B, tokens private, role=user; Nếu không đọc được field cần oracle thì BLOCKED phần đó; không pass giả
+
+**Dữ liệu:**
+
+```json
+{
+  "body": {
+    "name": "Võ Hữu Thắng Test A",
+    "phone": "0912345678",
+    "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+  },
+  "actor": "A",
+  "query": ""
+}
+```
+
+**Bước:**
+
+- `A-045-setup`: SETUP ; actor=fixture; Fixture A/B độc lập và valid control/restore theo fixtures.md; baseline khác payload attempt.
+- `A-045-put1`: PUT /api/users/me; actor=A; ; body={"name": "Võ Hữu Thắng Test A", "phone": "091234567", "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"}
+- `A-045-get1`: GET /api/users/me; actor=A; 
+- `A-045-put2`: PUT /api/users/me; actor=A; ; body={"name": "Võ Hữu Thắng Test A", "phone": "0912345678", "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"}
+- `A-045-get2`: GET /api/users/me; actor=A; 
+
+**Assertions:**
+
+- Phone sai không lưu → {"phone": "{{baselineA.phone}}"}; OR-A-PHONE; bước `A-045-get1`.
+- Đọc lại profile đúng dữ liệu yêu cầu → {"name": "Võ Hữu Thắng Test A", "phone": "0912345678", "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"}; OR-A-BASIC; bước `A-045-get2`.
+
+**Gaps:** ; **Coverage:** human:A-045.
+
+**Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
+
+Actual=null; Execution=Not Run; evidence/bugs trống.
+
+<a id="a-046"></a>
+
+## A-046 — Gửi cùng request PUT hợp lệ hai lần.
+
+**Origin:** HUMAN; **Readiness:** READY; **Human verdict:** Chưa gán (case HUMAN mới).
+
+**Vì sao AI bỏ sót (SV):** Chưa xét tính idempotency của dữ liệu profile.
+
+**Tiền điều kiện:** Fixture độc lập, baseline A/B, tokens private, role=user; Nếu không đọc được field cần oracle thì BLOCKED phần đó; không pass giả
+
+**Dữ liệu:**
+
+```json
+{
+  "body": {
+    "name": "Võ Hữu Thắng Test A",
+    "phone": "0912345678",
+    "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+  },
+  "actor": "A",
+  "query": ""
+}
+```
+
+**Bước:**
+
+- `A-046-setup`: SETUP ; actor=fixture; Fixture A/B độc lập và valid control/restore theo fixtures.md; baseline khác payload attempt.
+- `A-046-put1`: PUT /api/users/me; actor=A; ; body={"name": "Võ Hữu Thắng Test A", "phone": "0912345678", "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"}
+- `A-046-get1`: GET /api/users/me; actor=A; 
+- `A-046-put2`: PUT /api/users/me; actor=A; ; body={"name": "Võ Hữu Thắng Test A", "phone": "0912345678", "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"}
+- `A-046-get2`: GET /api/users/me; actor=A; 
+
+**Assertions:**
+
+- Đọc lại profile đúng dữ liệu yêu cầu → {"name": "Võ Hữu Thắng Test A", "phone": "0912345678", "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"}; OR-A-BASIC; bước `A-046-get1`.
+- Đọc lại profile đúng dữ liệu yêu cầu → {"name": "Võ Hữu Thắng Test A", "phone": "0912345678", "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"}; OR-A-BASIC; bước `A-046-get2`.
+
+**Gaps:** ; **Coverage:** human:A-046.
+
+**Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
+
+Actual=null; Execution=Not Run; evidence/bugs trống.
+
+<a id="a-047"></a>
+
+## A-047 — Phone chứa khoảng trắng cuối chuỗi.
+
+**Origin:** HUMAN; **Readiness:** READY; **Human verdict:** Chưa gán (case HUMAN mới).
+
+**Vì sao AI bỏ sót (SV):** Chỉ xét khoảng trắng nội bộ, bỏ qua normalization.
+
+**Tiền điều kiện:** Fixture độc lập, baseline A/B, tokens private, role=user; Nếu không đọc được field cần oracle thì BLOCKED phần đó; không pass giả
+
+**Dữ liệu:**
+
+```json
+{
+  "body": {
+    "name": "Võ Hữu Thắng Test A",
+    "phone": "0912345678 ",
+    "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+  },
+  "actor": "A",
+  "query": ""
+}
+```
+
+**Bước:**
+
+- `A-047-setup`: SETUP ; actor=fixture; Fixture A/B độc lập và valid control/restore theo fixtures.md; baseline khác payload attempt.
+- `A-047-put`: PUT /api/users/me; actor=A; ; body={"name": "Võ Hữu Thắng Test A", "phone": "0912345678 ", "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"}
+- `A-047-read`: GET /api/users/me; actor=A_original_valid; 
+
+**Assertions:**
+
+- Phone lưu không chứa khoảng trắng cuối; reject giữ cũ hoặc normalize hợp lệ đều không bị ép fail → {"stored_phone_must_not_end_with": " "}; OR-A-PHONE; bước `A-047-read`.
+
+**Gaps:** ; **Coverage:** human:A-047.
+
+**Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
+
+Actual=null; Execution=Not Run; evidence/bugs trống.
+
+<a id="a-048"></a>
+
+## A-048 — Name chứa dấu nháy đơn, ví dụ O'Connor.
+
+**Origin:** HUMAN; **Readiness:** NEEDS_CLARIFICATION; **Human verdict:** Chưa gán (case HUMAN mới).
+
+**Vì sao AI bỏ sót (SV):** Tập trung vào SQL injection, bỏ qua ký tự đặc biệt trong dữ liệu thông thường.
+
+**Tiền điều kiện:** Fixture độc lập, baseline A/B, tokens private, role=user; Nếu không đọc được field cần oracle thì BLOCKED phần đó; không pass giả
+
+**Dữ liệu:**
+
+```json
+{
+  "body": {
+    "name": "O'Connor",
+    "phone": "0912345678",
+    "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
+  },
+  "actor": "A",
+  "query": ""
+}
+```
+
+**Bước:**
+
+- `A-048-setup`: SETUP ; actor=fixture; Fixture A/B độc lập và valid control/restore theo fixtures.md; baseline khác payload attempt.
+- `A-048-put`: PUT /api/users/me; actor=A; ; body={"name": "O'Connor", "phone": "0912345678", "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"}
+- `A-048-read`: GET /api/users/me; actor=A_original_valid; 
+
+**Assertions:**
+
+- Nếu đặc tả cho phép thì phải bảo toàn dấu nháy đơn; hiện chưa có quy tắc đủ để gán verdict → null; OR-OBS; bước `A-048-read`.
+
+**Gaps:** G-LENGTH, G-PRESENCE; **Coverage:** human:A-048.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 

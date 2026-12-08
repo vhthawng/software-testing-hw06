@@ -73,17 +73,25 @@
     "01a25652-20c7-71a2-bfc8-e210f1df79b0": [
       "A19",
       "A21"
+    ],
+    "01a2565d-5ac0-74a2-9978-76f2587fdc03": [
+      "A22",
+      "A23"
+    ],
+    "01a2567b-1155-7f43-bb47-7db0824b71fa": [
+      "A23",
+      "A24"
     ]
   },
   "state": {
-    "artifact_count": 21,
+    "artifact_count": 24,
     "reviewed": 11,
-    "pending": 10,
-    "message_count": 122,
+    "pending": 13,
+    "message_count": 137,
     "image_count": 1,
-    "report_sha256": "ef982bf795ea1bc2a7d81edb8184cc4156af734702a7d8189200e0ab84a97df1",
-    "transcript_sha256": "2b62eeabb46b93c8beb3b28318f65134e2ec57448a3dfc9bcd645960dc147c61",
-    "appendix_sha256": "ca8c5f55c526f690ab0d84812b8d2fe6ca91a8286dbf0581cd2c06836f62377a",
-    "last_message_utc": "2026-12-08T15:45:26.052Z"
+    "report_sha256": "622a97cba1c287c41bde11c03e8022a136f23360817fc47380eea0c88a3d360c",
+    "transcript_sha256": "1b90e6fe3d12ae6838c15a5701b14aab8010b4408aeda7c3783a5c5bf83e99b1",
+    "appendix_sha256": "8575481526f6d61d4ded5d39abb3d3126582ff05f667f2c2881741a33dba5a12",
+    "last_message_utc": "2026-12-08T16:43:00.421Z"
   }
 }

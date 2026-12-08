@@ -1,0 +1,52 @@
+{
+  "verdict_counts": {
+    "VALID": 25,
+    "INVALID": 0,
+    "INCOMPLETE": 17
+  },
+  "human_cases": 6,
+  "canonical_and_history": {
+    "errors": [],
+    "designed": {
+      "numerator": 28,
+      "denominator": 28,
+      "percent": 100
+    },
+    "requirementCoverage": [
+      {
+        "id": "A-BASIC",
+        "status": "FULL"
+      },
+      {
+        "id": "A-PHONE",
+        "status": "FULL"
+      },
+      {
+        "id": "A-OWN",
+        "status": "FULL"
+      },
+      {
+        "id": "A-ROLE",
+        "status": "FULL"
+      },
+      {
+        "id": "A-AUTH",
+        "status": "FULL"
+      },
+      {
+        "id": "A-SQL",
+        "status": "UNCOVERED"
+      }
+    ],
+    "clarification": [
+      "schema:success",
+      "schema:rejection",
+      "security:parameterization-proof",
+      "human:A-048"
+    ],
+    "executed": 0,
+    "verified": 0
+  },
+  "all_requests_student_header": true,
+  "execution_count": 0
+}

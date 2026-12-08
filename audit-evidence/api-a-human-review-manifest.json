@@ -1,0 +1,66 @@
+{
+  "source_message_id": "M002360",
+  "source_timestamp_utc": "2026-12-08T16:27:16.814Z",
+  "files": [
+    {
+      "artifact_id": "A24",
+      "path": "api-tests/API-A/student-feedback.json",
+      "sha256": "3c1f8fc5c9d57524ee96490834140250d8f28dd32254b151c5a55c982f37feeb",
+      "bytes": 5340
+    },
+    {
+      "artifact_id": "A24",
+      "path": "api-tests/API-A/human-audit-summary.json",
+      "sha256": "3f62b8115bc5411e5649ef4de6c530c64cacea14e04215c61358269d36b82a5f",
+      "bytes": 829
+    },
+    {
+      "artifact_id": "A24",
+      "path": "api-tests/API-A/human-review.md",
+      "sha256": "61b064554615ac1c044c2c652fc741452c8d82ec121fd95b8d9964382ec76011",
+      "bytes": 11945
+    },
+    {
+      "artifact_id": "A24",
+      "path": "api-tests/API-A/human-extension.json",
+      "sha256": "234b600bbb689737d7471cb246686786407c738ec090155d243ed6b67b4c5531",
+      "bytes": 2516
+    },
+    {
+      "artifact_id": "A24",
+      "path": "api-tests/API-A/test-cases.json",
+      "sha256": "5743db1436d733330e8a9b5c32bba214aaa8bb1e21f11d3f086b11611bab88c6",
+      "bytes": 205762
+    },
+    {
+      "artifact_id": "A24",
+      "path": "api-tests/API-A/coverage-matrix.md",
+      "sha256": "39cfef465f980fab89eb3692324809bb931bd8df33cfce004df23f6f9874371d",
+      "bytes": 6313
+    },
+    {
+      "artifact_id": "A24",
+      "path": "api-tests/API-A/human-integration-validation.json",
+      "sha256": "8be3c53a51b6c65a891d70e67ddee0e2a49d26d83949284c2e5b7eedc4fd7e56",
+      "bytes": 981
+    },
+    {
+      "artifact_id": "A24",
+      "path": "tools/prepare-expired-token.mjs",
+      "sha256": "cd815e57f071b67274be79422464f7e6323d4ec6cac503e5f45964180c0e9ef1",
+      "bytes": 2727
+    },
+    {
+      "artifact_id": "A24",
+      "path": "evidence/api-a/expired-token-fixture.json",
+      "sha256": "b5d933b790e056e82b7652b369c76cd8832d829d9e05c35ba27e7b7b1cc6e840",
+      "bytes": 528
+    },
+    {
+      "artifact_id": "A24",
+      "path": "docs/phase-03-api-a-handover.md",
+      "sha256": "5489b72d64f1ee08dd9d28c371e8d63fad5c9438ad810c6b96024b96df02549c",
+      "bytes": 3248
+    }
+  ]
+}

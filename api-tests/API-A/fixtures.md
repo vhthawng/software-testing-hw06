@@ -10,3 +10,7 @@
 8. Cleanup khôi phục basic fields A/B và xác minh. Nếu phát hiện role/cross-user thay đổi trái phép, reset runtime cô lập trước case phụ thuộc; không sử dụng chính role-injection để sửa role làm cleanup.
 
 SQL literals là payload giới hạn không DROP/DELETE và chưa được thực thi. Chỉ kiểm tra hành vi trong phạm vi fixture; không dùng generic HTTP error để kết luận query đã parameterized.
+
+## Fixture expired đã chuẩn bị
+
+Chạy `node tools/prepare-expired-token.mjs`: token nằm `.local/expired-token.private.json` đã ignore. Evidence công khai ở evidence/api-a/expired-token-fixture.json chỉ có metadata; chữ ký đúng và expiry quá hạn được xác minh bằng thư viện offline. Không gọi API, không suy TTL/revocation. Regenerate sau reset/đổi key, map biến expired_valid_signature_tokenA khi tạo collection.
