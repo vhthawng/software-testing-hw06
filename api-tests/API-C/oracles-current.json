@@ -1,0 +1,103 @@
+[
+  {
+    "id": "OR-C-UPDATE-OK",
+    "type": "SPEC",
+    "certainty": "explicit",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-15; API §3.2–3.3",
+    "predicate": "PUT /api/products/:id hợp lệ bởi Admin thành công (2xx), GET target product trả đúng 5 trường đã cập nhật (giá trị số của price khớp), và GET control product xác nhận toàn bộ 5 trường của sản phẩm khác giữ nguyên.",
+    "rationale": "Kiểm chứng đồng thời cập nhật đúng dữ liệu và bất biến cô lập của FR-15.",
+    "applicability_limits": "Không áp đặt exact response body schema của PUT do GAP-C-01."
+  },
+  {
+    "id": "OR-C-INPUT-REJECT",
+    "type": "SPEC",
+    "certainty": "explicit",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-15; API §3.3",
+    "predicate": "Input vi phạm FR-15 (name rỗng/thiếu/null/>255; price <=0/thiếu/null/không phải số; category_id không tồn tại/<=0/thiếu/null) phải bị từ chối bằng lỗi client 4xx (không 2xx/5xx) và GET xác nhận cả target lẫn control giữ nguyên baseline.",
+    "rationale": "FR-15 quy định rõ 3 ràng buộc bắt buộc của name, price và category_id.",
+    "applicability_limits": "Không ép cứng 400 vs 422 do GAP-C-01."
+  },
+  {
+    "id": "OR-C-AUTH-DENY",
+    "type": "SPEC",
+    "certainty": "explicit",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-12, SEC-02; API §3.3, §6",
+    "predicate": "Request thiếu hoặc sai JWT bị từ chối 4xx (không 2xx/5xx), và GET xác nhận cả target lẫn control product giữ nguyên baseline.",
+    "rationale": "FR-12 và SEC-02 yêu cầu JWT hợp lệ.",
+    "applicability_limits": "Không ép cứng 401 vs 403."
+  },
+  {
+    "id": "OR-C-ADMIN-DENY",
+    "type": "SPEC",
+    "certainty": "explicit",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-12, SEC-03; API §3.3, §6",
+    "predicate": "User thường (JWT hợp lệ, role=\"user\") gọi PUT /api/products/:id bị từ chối 4xx (không 2xx/5xx), và GET xác nhận cả target lẫn control product giữ nguyên baseline.",
+    "rationale": "FR-12 và SEC-03 bắt buộc role=\"admin\".",
+    "applicability_limits": "Không ép cứng 401 vs 403."
+  },
+  {
+    "id": "OR-C-ISOLATION",
+    "type": "SPEC",
+    "certainty": "explicit",
+    "source_ids": [
+      "SRS"
+    ],
+    "locator": "SRS FR-15",
+    "predicate": "Cập nhật target product (kể cả khi gửi thêm trường id=control.id hoặc path không tồn tại/đã xóa) không bao giờ làm thay đổi bất kỳ trường nào của control product và không hồi sinh sản phẩm đã xóa.",
+    "rationale": "Mệnh đề cô lập trực tiếp của FR-15.",
+    "applicability_limits": "Với path :id không tồn tại/đã xóa, mã status cụ thể vẫn giữ mở theo GAP-C-02."
+  },
+  {
+    "id": "OR-C-SQL-SIDE-EFFECT",
+    "type": "INVARIANT",
+    "certainty": "derived",
+    "source_ids": [
+      "SRS"
+    ],
+    "locator": "SRS FR-15, SEC-05",
+    "predicate": "Chuỗi SQL literal trong name/description không được sửa/xóa control product và không gây lỗi SQL syntax 5xx.",
+    "rationale": "Bất biến cô lập hành vi; không đủ chứng minh query parameterization nội bộ (GAP-C-09).",
+    "applicability_limits": "Giữ SEC-05 ở trạng thái PARTIAL."
+  },
+  {
+    "id": "OR-OBS",
+    "type": "OBSERVATION",
+    "certainty": "derived",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "GAP-C-01..GAP-C-09",
+    "predicate": "Ghi nhận nguyên trạng HTTP status, headers, body và dữ liệu đọc lại; không tự kết luận Pass/Fail cho phần chưa có oracle.",
+    "rationale": "Tách rõ phần quan sát khỏi oracle SPEC.",
+    "applicability_limits": "Không tăng SPEC coverage."
+  },
+  {
+    "id": "OR-C-TYPE-CONSISTENCY",
+    "type": "INVARIANT",
+    "certainty": "derived",
+    "source_ids": [
+      "API"
+    ],
+    "locator": "API §3.2",
+    "predicate": "Hai sản phẩm đọc qua cùng endpoint GET /api/products/:id (ID chẵn và ID lẻ) phải trả về cùng kiểu dữ liệu JSON cho trường price (typeof(odd.price) === typeof(even.price)) và cùng giá trị số 150000; không tự áp đặt number hay string khi thiếu schema.",
+    "rationale": "Bất biến nhất quán kiểu dữ liệu trên cùng một endpoint theo đề xuất SV tại C-044.",
+    "applicability_limits": "Không thay thế response schema chính thức (GAP-C-01)."
+  }
+]

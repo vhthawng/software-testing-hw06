@@ -1,0 +1,159 @@
+{
+  "api": "API-C",
+  "source_ref": "audit-evidence/antigravity-conversation.md#AG-T10",
+  "timestamp_local": "2026-12-09T04:27:44+07:00",
+  "counts": {
+    "VALID": 27,
+    "INVALID": 0,
+    "INCOMPLETE": 17,
+    "total_ai_cases": 44
+  },
+  "valid_ids": [
+    "C-001",
+    "C-002",
+    "C-003",
+    "C-004",
+    "C-005",
+    "C-007",
+    "C-008",
+    "C-011",
+    "C-012",
+    "C-013",
+    "C-014",
+    "C-016",
+    "C-017",
+    "C-018",
+    "C-020",
+    "C-021",
+    "C-022",
+    "C-023",
+    "C-029",
+    "C-030",
+    "C-031",
+    "C-032",
+    "C-033",
+    "C-034",
+    "C-036",
+    "C-038",
+    "C-039"
+  ],
+  "valid_note": "C-033 hợp lệ về thiết kế với điều kiện có fixture expired JWT. C-036 chỉ hợp lệ trong phạm vi kiểm tra SQL injection về mặt hành vi, không chứng minh toàn bộ SEC-05.",
+  "invalid_note": "Không phát hiện case có expected result mâu thuẫn rõ ràng với specification.",
+  "incomplete_entries": [
+    {
+      "ids": [
+        "C-006"
+      ],
+      "reason": "Chưa có quy định xử lý name chỉ chứa whitespace.",
+      "correction": "Làm rõ trimming policy và bổ sung assertion."
+    },
+    {
+      "ids": [
+        "C-009"
+      ],
+      "reason": "Chưa xác định chính sách ép kiểu name từ number sang string.",
+      "correction": "Bổ sung type validation oracle."
+    },
+    {
+      "ids": [
+        "C-010"
+      ],
+      "reason": "FR-15 quy định 255 ký tự, không phải 255 bytes. AI chưa tận dụng được oracle này.",
+      "correction": "Bổ sung expected result chấp nhận và lưu đúng 255 ký tự Unicode theo cách hiểu thông thường của FR-15."
+    },
+    {
+      "ids": [
+        "C-015"
+      ],
+      "reason": "0.01 thỏa mãn điều kiện price > 0 nhưng AI chỉ quan sát. Chưa có quy định precision.",
+      "correction": "Bổ sung oracle về giá dương; làm rõ precision và không gọi 0.01 là giá nhỏ nhất khi chưa có căn cứ."
+    },
+    {
+      "ids": [
+        "C-019"
+      ],
+      "reason": "Chưa rõ chính sách coercion đối với numeric string.",
+      "correction": "Nếu chấp nhận, kiểm tra giá trị số được lưu chính xác."
+    },
+    {
+      "ids": [
+        "C-024"
+      ],
+      "reason": "Thay đổi đồng thời description và imageUrl khiến khó xác định nguyên nhân lỗi.",
+      "correction": "Tách thành hai case và làm rõ empty-string policy."
+    },
+    {
+      "ids": [
+        "C-025"
+      ],
+      "reason": "Chưa xác định hành vi khi thiếu các field không bắt buộc.",
+      "correction": "Kiểm tra ba trường bắt buộc được cập nhật đúng; làm rõ giá trị của các field bị thiếu."
+    },
+    {
+      "ids": [
+        "C-026"
+      ],
+      "reason": "Spec không quy định URL validation.",
+      "correction": "Xác nhận format rule trước khi đặt expected result."
+    },
+    {
+      "ids": [
+        "C-027",
+        "C-028"
+      ],
+      "reason": "Chỉ kiểm tra hai sản phẩm hiện có không đổi, chưa kiểm tra phát sinh sản phẩm ngoài ý muốn.",
+      "correction": "Xác nhận ID không tồn tại trước test và kiểm tra không tạo mới sản phẩm sau PUT."
+    },
+    {
+      "ids": [
+        "C-035"
+      ],
+      "reason": "Chỉ assert control product không đổi, chưa kiểm tra target và tính toàn vẹn ID.",
+      "correction": "Kiểm tra target không bị đổi ID; nếu request được chấp nhận, chỉ target được cập nhật."
+    },
+    {
+      "ids": [
+        "C-037"
+      ],
+      "reason": "API response không đủ chứng minh XSS trên UI.",
+      "correction": "Giữ dạng security probe, kiểm tra SEC-04 qua UI riêng."
+    },
+    {
+      "ids": [
+        "C-040"
+      ],
+      "reason": "Chỉ đọc dữ liệu sau lần PUT thứ hai, chưa chứng minh idempotency giữa hai lần cập nhật.",
+      "correction": "GET và assert sau từng lần PUT."
+    },
+    {
+      "ids": [
+        "C-041"
+      ],
+      "reason": "Chưa xác minh DELETE thành công trước khi PUT.",
+      "correction": "Kiểm tra sản phẩm đã biến mất trước khi thực hiện PUT."
+    },
+    {
+      "ids": [
+        "C-042",
+        "C-043"
+      ],
+      "reason": "Thiếu success/error response schema trong API Specification.",
+      "correction": "Bổ sung response contract. Giữ authentication assertion hiện có của C-043."
+    },
+    {
+      "ids": [
+        "C-044"
+      ],
+      "reason": "Chỉ quan sát kiểu dữ liệu price giữa hai sản phẩm.",
+      "correction": "Bổ sung assertion về tính nhất quán kiểu dữ liệu và giá trị số; chưa áp đặt kiểu cụ thể khi thiếu schema."
+    }
+  ],
+  "coverage_feedback": [
+    "Domain: Nghĩa vụ dom:cat_zero_neg được đánh dấu DESIGNED nhưng C-021 chỉ kiểm tra giá trị 0, chưa kiểm tra số âm. Description và imageUrl còn thiếu các phân vùng độc lập.",
+    "Decision Table: Chưa xét các tổ hợp nhiều điều kiện không hợp lệ.",
+    "Security: C-035 chưa đủ assertions để kiểm tra toàn vẹn định danh sản phẩm.",
+    "State Transition: C-040 chưa chứng minh đầy đủ idempotency.",
+    "Response Schema: Đánh dấu UNKNOWN là hợp lý vì specification chưa cung cấp schema.",
+    "Kết quả 33/33 (100%) designed coverage cần được đánh giá lại sau khi sửa assertions và bổ sung các nghĩa vụ còn thiếu."
+  ]
+}

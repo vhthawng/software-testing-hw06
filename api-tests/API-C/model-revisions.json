@@ -1,0 +1,61 @@
+[
+  {
+    "revision": 1,
+    "finding_ids": [
+      "F-C-01",
+      "F-C-02",
+      "F-C-03"
+    ],
+    "summary": "Bổ sung C-010 (Unicode 255 ký tự) và C-028 (path :id=\"abc\"); bổ sung nghĩa vụ UNKNOWN sec:sql_parameterized_proof và assertion SEC-02 cho C-043; bổ sung C-041 (create→DELETE→PUT).",
+    "obligations_added": [
+      "sec:sql_parameterized_proof",
+      "st:update_after_delete"
+    ],
+    "obligations_removed": [],
+    "cases_added": [
+      "C-010",
+      "C-028",
+      "C-041"
+    ],
+    "cases_revised": [
+      "C-043"
+    ]
+  },
+  {
+    "revision": 2,
+    "source_ref": "audit-evidence/antigravity-conversation.md#AG-T10",
+    "summary": "Ghi nhận human audit 44 case AI (27 VALID / 0 INVALID / 17 INCOMPLETE), tách C-024 thành C-024 + C-024B, áp dụng sửa kỹ thuật trên C-010, C-015, C-019, C-024/B, C-025, C-027–C-028, C-035, C-040, C-041, C-044 và tích hợp 6 case HUMAN C-045–C-050.",
+    "obligations_added": [
+      "dom:cat_negative",
+      "dom:cat_non_numeric",
+      "dom:empty_body_all_missing",
+      "st:cat_deleted_update",
+      "sec:user_role_body_tamper",
+      "dom:single_field_price_update",
+      "dom:image_empty_gap"
+    ],
+    "obligations_removed": [],
+    "cases_added": [
+      "C-024B",
+      "C-045",
+      "C-046",
+      "C-047",
+      "C-048",
+      "C-049",
+      "C-050"
+    ],
+    "cases_revised": [
+      "C-010",
+      "C-015",
+      "C-019",
+      "C-024",
+      "C-025",
+      "C-027",
+      "C-028",
+      "C-035",
+      "C-040",
+      "C-041",
+      "C-044"
+    ]
+  }
+]
