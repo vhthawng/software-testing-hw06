@@ -1058,10 +1058,131 @@ Run GitHub Actions full regression suite ([48170414535](https://github.com/vhtha
 
 <a id="ag0327"></a>
 
-## AG0327 — assistant — final_answer
+## AG0327 — assistant — commentary
 
 Thời gian: 2026-12-09T04:55:17+07:00; turn: `AG-T13`; artifacts: A37, A38.
 
 ````text
 Run GitHub Actions full regression suite ([48170414535](https://github.com/vhthawng/software-testing-hw06/actions/runs/48170414535)) đã hoàn tất trong 42 giây với kết quả khớp tuyệt đối máy cục bộ: **151 case — 44 Pass, 65 Fail, 42 Inconclusive, 0 Blocked**, đã upload artifact `newman-full-suite-48170414535`. Tiếp theo sẽ cập nhật [CI-REPORT.md](file:///d:/university/software-testing/HW06/docs/CI-REPORT.md), [progress.json](file:///d:/university/software-testing/HW06/docs/progress.json), [README.md](file:///d:/university/software-testing/HW06/README.md), [AI-Audit-Report.md](file:///d:/university/software-testing/HW06/AI-Audit-Report.md) và push chốt Giai đoạn 4.
+````
+
+<a id="ag0346"></a>
+
+## AG0346 — assistant — final_answer
+
+Thời gian: 2026-12-09T04:57:21+07:00; turn: `AG-T13`; artifacts: A37, A38.
+
+````text
+Đã hoàn tất **Giai đoạn 4 (Full Regression Suite, CI mở rộng và Postman Features)**, đồng bộ audit Antigravity (giữ nguyên log Codex gốc) và push lên `origin/main` qua các commit `08bd680`, `8147735` và `9de02c9`.
+
+### 1. Bộ Regression Suite hợp nhất (151 test cases) & Data-Driven Demo
+- **Collection & Runner hợp nhất:**
+  - [HW06-Full-Regression.postman_collection.json](file:///d:/university/software-testing/HW06/postman/HW06-Full-Regression.postman_collection.json) (3 folder cho `API-A`, `API-B`, `API-C`, toàn bộ request mang header `X-Student-Id: 23120355`).
+  - [run-full-suite.mjs](file:///d:/university/software-testing/HW06/tools/run-full-suite.mjs) và các script trong [package.json](file:///d:/university/software-testing/HW06/package.json) (`test:api:a`, `test:api:b`, `test:api:c`, `test:api:all`, `test:api:data-driven`).
+- **Kết quả chạy Local Full Regression** (run `1796766658278-faa9150c`, xem [index.html](file:///d:/university/software-testing/HW06/evidence/full-suite/runs/1796766658278-faa9150c/index.html) và [summary.json](file:///d:/university/software-testing/HW06/evidence/full-suite/runs/1796766658278-faa9150c/summary.json)):
+
+| API | Tổng số case | Pass | Fail | Inconclusive | Blocked |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **API-A** (`PUT /api/users/me`) | 48 | 19 | 14 | 15 | 0 |
+| **API-B** (`POST /api/checkout`) | 52 | 16 | 23 | 13 | 0 |
+| **API-C** (`PUT /api/products/:id`) | 51 | 9 | 28 | 14 | 0 |
+| **Tổng cộng** | **151** | **44** | **65** | **42** | **0** |
+
+- **Data-Driven Demo (Iteration Data):**
+  - [api-c-price-bva.json](file:///d:/university/software-testing/HW06/postman/data/api-c-price-bva.json), [API-C-DataDriven-PriceBVA.postman_collection.json](file:///d:/university/software-testing/HW06/postman/API-C-DataDriven-PriceBVA.postman_collection.json), [run-data-driven-demo.mjs](file:///d:/university/software-testing/HW06/tools/run-data-driven-demo.mjs).
+  - Kết quả tại [summary.json](file:///d:/university/software-testing/HW06/evidence/full-suite/data-driven/summary.json): `4 iterations`, `8 requests`, `12 assertions`, phát hiện đúng 3 lỗi thật (`C-011`, `C-012`, `C-013`).
+
+### 2. GitHub Actions CI mở rộng (Live Run xác minh)
+- Workflow cập nhật: [api-tests.yml](file:///d:/university/software-testing/HW06/.github/workflows/api-tests.yml) tự khởi động `eshop-sut` (không sửa code SUT), chạy toàn bộ **151 cases**, xuất HTML + JSON report và upload artifact.
+- **Live CI Run:** https://github.com/vhthawng/software-testing-hw06/actions/runs/48170414535 (`42s` trên `ubuntu-latest`, artifact `newman-full-suite-48170414535`, metadata UTF-8 tại [full-suite-run.json](file:///d:/university/software-testing/HW06/evidence/ci/full-suite-run.json)).
+- Kết quả trên CI khớp **100%** với local: **151 cases → 44 Pass, 65 Fail, 42 Inconclusive, 0 Blocked** (job kết thúc `failure` đúng kỳ vọng vì SUT chứa 15 lỗi thật đã báo cáo từ Issue `#1` đến `#15`).
+
+### 3. Tài liệu & Theo dõi tiến độ
+- Danh mục tính năng Postman & Newman đã dùng: [POSTMAN-FEATURES.md](file:///d:/university/software-testing/HW06/docs/POSTMAN-FEATURES.md)
+- Báo cáo CI cập nhật đủ 3 mốc (Green → Red → Full 151-case Regression): [CI-REPORT.md](file:///d:/university/software-testing/HW06/docs/CI-REPORT.md)
+- Trạng thái tiến độ & audit: [progress.json](file:///d:/university/software-testing/HW06/docs/progress.json) (`phases["4"] = "COMPLETED"`), [AI-Audit-Report.md](file:///d:/university/software-testing/HW06/AI-Audit-Report.md) (`A37`, `A38` đã thêm; tổng 38 artifact, 11 VALID từ chặng Codex, 27 chờ bạn review).
+
+---
+
+Bạn có muốn tiếp tục sang **Giai đoạn 5** (xuất file Excel tổng hợp 151 test case, kịch bản video demo, dự thảo báo cáo chính `REPORT.md` + báo cáo bug tổng hợp + xuất PDF) không? Khi làm Giai đoạn 5, bạn cũng có thể gửi thêm thông tin còn thiếu nếu muốn đưa thẳng vào báo cáo:
+- Lớp/học phần và deadline nộp Moodle
+- Ghi chú/ý chính của bạn cho phần **AI Critique (200–300 từ)** (hoặc để khung sẵn cho bạn tự điền)
+- Link YouTube video demo và ảnh chụp Postman Console hiển thị `X-Student-Id: 23120355` (nếu đã có)
+````
+
+<a id="ag0347"></a>
+
+## AG0347 — user — chat
+
+Thời gian: 2026-12-09T05:03:41+07:00; turn: `AG-T14`; artifacts: chưa ánh xạ.
+
+````text
+tôi kiểm tra trên github không thấy regression suite full-test nào đạt ci xanh cả?
+````
+
+<a id="ag0356"></a>
+
+## AG0356 — assistant — final_answer
+
+Thời gian: 2026-12-09T05:04:10+07:00; turn: `AG-T14`; artifacts: chưa ánh xạ.
+
+````text
+Đúng rồi bạn — **không có run full regression suite nào đạt CI xanh, và điều này là hoàn toàn đúng thiết kế theo kế hoạch**, không phải lỗi pipeline.
+
+### 1. Vì sao Full Regression Suite (151 cases) phải báo ĐỎ?
+- SUT gốc `eshop-sut` (`85af3ba875c88283615e22cb108f13e2fccaf0e9`) **không được phép sửa code** và đang chứa **15 nhóm bug thật** đã báo cáo (`#1`–`#15`).
+- Khi chạy đủ **151 test case**, có **65 case FAIL do bug thật của SUT** (`0 Blocked`, không có lỗi setup/dependency/script).
+- Theo đúng quy định ở [HW06-PLAN.md §3](file:///d:/university/software-testing/HW06/docs/HW06-PLAN.md#L201-L207) và [CI-REPORT.md](file:///d:/university/software-testing/HW06/docs/CI-REPORT.md#L3-L18):
+  - **Không** sửa SUT để làm test pass.
+  - **Không** nới lỏng expected result sai đặc tả.
+  - **Không** dùng `continue-on-error` hay ép `exit 0` để che giấu failure.
+- Vì vậy, job `full-regression-suite` trả về `failure` (đỏ) trên GitHub Actions khi phát hiện 65 failure thật, đồng thời vẫn chạy bước `if: always()` để upload đầy đủ Newman HTML/JSON report (`newman-full-suite-48170414535`). Nếu full suite trên SUT có 15 bug mà báo **xanh** thì ngược lại sẽ là dấu hiệu che lỗi hoặc test sai oracle.
+
+### 2. Run CI XANH thật đang ở đâu?
+Theo kế hoạch hai mốc CI mẫu đã chốt trong [HW06-PLAN.md §3](file:///d:/university/software-testing/HW06/docs/HW06-PLAN.md#L168-L207), các run trên GitHub Actions được tổ chức theo trình tự:
+
+1. **Mốc 1 — Run XANH (2 case pass: `A-003`, `A-004`):**
+   - Commit `5bedead` → https://github.com/vhthawng/software-testing-hw06/actions/runs/48114952562 (`2 Pass, 0 Fail` → **success / xanh**)
+   - Do các commit sau đều kích hoạt CI trên suite có bug nên run xanh này nằm ở vị trí cuối danh sách Actions (bên dưới run `48115249862`).
+2. **Mốc 2 — Run ĐỎ (thêm 1 case bug thật `A-002`):**
+   - Commit `bdae8c7` → https://github.com/vhthawng/software-testing-hw06/actions/runs/48115249862 (`2 Pass, 1 Fail` → **failure / đỏ**)
+3. **Mở rộng API-A (48 cases):**
+   - Commit `485d315` → https://github.com/vhthawng/software-testing-hw06/actions/runs/48117255609 (`19 Pass, 14 Fail, 15 Inconclusive, 0 Blocked` → **failure / đỏ**)
+4. **Full Regression Suite 3 API (151 cases):**
+   - Commit `08bd680` → https://github.com/vhthawng/software-testing-hw06/actions/runs/48170414535 (`44 Pass, 65 Fail, 42 Inconclusive, 0 Blocked` → **failure / đỏ**)
+
+Tóm lại: **CI xanh** được chứng minh ở **Mốc 1** (`48114952562`), **CI đỏ phát hiện bug thật** được chứng minh từ **Mốc 2** (`48115249862`) đến **Full Suite 151 cases** (`48170414535`), và báo cáo [CI-REPORT.md](file:///d:/university/software-testing/HW06/docs/CI-REPORT.md) đã ghi tách bạch đúng phạm vi của từng mốc.
+
+Bạn muốn chuyển sang **Giai đoạn 5** luôn không, hay cần điều chỉnh thêm gì ở phần CI này?
+````
+
+<a id="ag0357"></a>
+
+## AG0357 — user — chat
+
+Thời gian: 2026-12-09T05:11:57+07:00; turn: `AG-T15`; artifacts: chưa ánh xạ.
+
+````text
+Làm giai đoạn 5 luôn đi. Hướng dẫn tôi chụp lại phần Postman Console đó luôn.
+Bạn viết AI Critique luôn, dựa trên những gì tôi review và nhận xét cho bạn tôi sẽ xem và điều chỉnh lại.
+````
+
+<a id="ag0432"></a>
+
+## AG0432 — assistant — commentary
+
+Thời gian: 2026-12-09T05:19:56+07:00; turn: `AG-T15`; artifacts: chưa ánh xạ.
+
+````text
+Đang xuất 5 bản PDF (`REPORT.pdf`, `BUG-REPORT.pdf`, `AI-Critique.pdf`, `AI-Audit-Report.pdf`, `docs/CI-REPORT.pdf`), xuất `git-commit-log.txt` và kiểm tra toàn bộ liên kết nội bộ...
+````
+
+<a id="ag0443"></a>
+
+## AG0443 — assistant — final_answer
+
+Thời gian: 2026-12-09T05:20:48+07:00; turn: `AG-T15`; artifacts: chưa ánh xạ.
+
+````text
+Đã sửa lỗi hiển thị định dạng in đậm bọc code trong `tools/export-pdfs.mjs` và đang xuất lại 5 bản PDF...
 ````

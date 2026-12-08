@@ -44,17 +44,17 @@
     ]
   },
   "state": {
-    "artifact_count": 38,
+    "artifact_count": 41,
     "reviewed": 11,
-    "pending": 27,
-    "message_count": 64,
-    "user_message_count": 13,
-    "assistant_message_count": 51,
-    "turn_count": 13,
-    "unmapped_turn_count": 5,
-    "report_sha256": "7b334e0a1c32b5c2250cbf4f01e33894be074646db253f2cfbbb2ac5b2cf4c01",
-    "transcript_sha256": "4d9ec7d914cff6ba9d306aebbacfc1894a457e9b5e9225195ac515c8df7f2fdc",
-    "appendix_sha256": "f823be8c13cfcdca6c0c8fe6ece6892daa9a671b472bbc856b82547a98026820",
-    "last_message_utc": "2026-12-08T21:55:17Z"
+    "pending": 30,
+    "message_count": 70,
+    "user_message_count": 15,
+    "assistant_message_count": 55,
+    "turn_count": 15,
+    "unmapped_turn_count": 7,
+    "report_sha256": "ee3654b673b11234bd352cc17d3c29b39f6283e53532a376a5a02a4e4b5d825f",
+    "transcript_sha256": "4a8be762ca4a1ad8decafcd6a74aed9c2c7115330491fb5dcb77197a168f4c43",
+    "appendix_sha256": "11d83688eeeb48ac53601640c39a6f7069a30902095212f81c313abc83674b20",
+    "last_message_utc": "2026-12-08T22:20:48Z"
   }
 }

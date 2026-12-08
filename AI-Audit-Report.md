@@ -5,7 +5,7 @@
 # AI Audit Report — HW06 API Testing
 
 <!-- BEGIN AUDIT STATUS -->
-**Trạng thái:** 11/38 artifact có verdict; VALID: 11, INVALID: 0, INCOMPLETE: 0, chờ đánh giá: 27. Verdict là review artifact, không xác nhận đã thực thi workflow/API.
+**Trạng thái:** 11/41 artifact có verdict; VALID: 11, INVALID: 0, INCOMPLETE: 0, chờ đánh giá: 30. Verdict là review artifact, không xác nhận đã thực thi workflow/API.
 <!-- END AUDIT STATUS -->
 
 ## 1. Thông tin Sinh viên
@@ -39,7 +39,7 @@ Prompt không được viết lại cho trau chuốt. Thời gian được chuy�
 <!-- END AUDIT LIVE LOG -->
 
 <!-- BEGIN ANTIGRAVITY LIVE LOG -->
-[Nhật ký liên tục nguyên văn (Antigravity)](audit-evidence/antigravity-conversation.md): 64 message (13 từ người dùng, 51 từ AI), 13 lượt; 5 lượt chưa ánh xạ artifact. Message count không phải artifact count.
+[Nhật ký liên tục nguyên văn (Antigravity)](audit-evidence/antigravity-conversation.md): 70 message (15 từ người dùng, 55 từ AI), 15 lượt; 7 lượt chưa ánh xạ artifact. Message count không phải artifact count.
 <!-- END ANTIGRAVITY LIVE LOG -->
 
 ## 3. Bảng Audit — Một hàng cho mỗi artifact
@@ -86,6 +86,9 @@ Prompt không được viết lại cho trau chuốt. Thời gian được chuy�
 | Antigravity; cùng lượt thực thi API-C | A36 — [Báo cáo thực thi API-C](docs/API-C-EXECUTION-REPORT.md), 6 bug report `bugs/API-C-001`–`006` và 6 GitHub Issues (`#10`–`#15`), cập nhật [progress.json](docs/progress.json) & [README](README.md) | Chờ SV đánh giá | Phân loại 28 failures vào 6 nhóm root-cause riêng biệt (gồm crash DoS `null.toString()` và lỗi kiểu `price` ID chẵn/lẻ phát hiện từ phản hồi SV tại `C-044`). | Giữ nguyên verdict audit lịch sử; không sửa expected hay SUT. |
 | Antigravity; [SV yêu cầu thực hiện Giai đoạn 4](audit-evidence/antigravity-conversation.md#ag0302) | A37 — [Full Regression Collection](postman/HW06-Full-Regression.postman_collection.json), [runner full suite](tools/run-full-suite.mjs), [demo data-driven Newman](evidence/full-suite/data-driven/summary.json) và [danh sách Postman features](docs/POSTMAN-FEATURES.md) | Chờ SV đánh giá | Chạy thật full suite cục bộ (`1796766658278-faa9150c`): 151 case (44 Pass, 65 Fail, 42 Inconclusive, 0 Blocked); demo `iterationData` (4 iterations, 12 assertions, 3 fail thật ở `C-011`–`C-013`, không đếm trùng). | Liệt kê trung thực các tính năng đã dùng và lý do không dùng Mock Server / Monitor; không sửa SUT. |
 | Antigravity; cùng lượt Giai đoạn 4 | A38 — [Workflow CI full suite](.github/workflows/api-tests.yml), [metadata CI run 48170414535](evidence/ci/full-suite-run.json) và cập nhật [CI-REPORT.md](docs/CI-REPORT.md) | Chờ SV đánh giá | GitHub Actions run `48170414535` (commit `08bd680`) chạy đủ 151 case trên `ubuntu-latest` trong 42 giây, khớp 100% số liệu (44/65/42/0) và upload artifact `newman-full-suite-48170414535`. | Phân biệt rõ 4 mốc CI (2 case xanh → 3 case đỏ → 48 case API-A → 151 case full suite); giữ pipeline báo đỏ đúng bug thật. |
+| Antigravity; [SV yêu cầu thực hiện Giai đoạn 5](audit-evidence/antigravity-conversation.md#ag0324) | A39 — [Excel tổng hợp 151 case](HW06-Test-Cases-and-Summary.xlsx) và [script sinh OOXML](tools/generate-excel-workbook.mjs) | Chờ SV đánh giá | 6 sheets (`Test Summary`, `API-A (48)`, `API-B (52)`, `API-C (51)`, `Bug Summary (15)`, `Human Extensions (18)`), công thức Excel khớp 100% dữ liệu thực thi gốc (44/65/42/0) và xác minh XML hợp lệ toàn bộ entry. | Không tự điền bảng tự chấm 30+30+30+10; giữ nguyên nhãn audit lịch sử của SV. |
+| Antigravity; cùng lượt Giai đoạn 5 | A40 — [Main Report](REPORT.md), [Consolidated Bug Report](BUG-REPORT.md), [kịch bản video demo](docs/VIDEO-DEMO-SCRIPT.md), [exporter PDF](tools/export-pdfs.mjs) và 5 bản PDF | Chờ SV đánh giá | Đầy đủ các mục bắt buộc theo §14, đính kèm diagram tự vẽ và ảnh CI thật, xuất PDF chuẩn UTF-8 không mở cửa sổ web; cập nhật checklist và `git-commit-log.txt`. | Giữ chỗ trống minh bạch cho lớp/khóa, deadline, link YouTube, ảnh Postman Console §11 và bảng tự chấm để SV điền. |
+| Antigravity; SV yêu cầu soạn nháp AI Critique từ review thực tế | A41 — [AI Critique (279 từ)](AI-Critique.md) và bản PDF `AI-Critique.pdf` | Chờ SV đánh giá | Tổng hợp đúng các lỗi/thiếu sót AI đã được SV chỉ ra trong Human Audit & Extension của API-A/B/C và Giai đoạn 2; kiểm tra độ dài đạt đúng 279 từ (trong khung 200–300 từ §10). | Ghi rõ là bản dự thảo biên tập từ review thực tế để SV rà soát, chỉnh câu chữ cá nhân và ký trước khi nộp. |
 
 
 Phản hồi review pseudocode mới: SV nhận xét phù hợp diagram và orchestration hợp lý, yêu cầu làm rõ kiểm tra coverage targets. [Nguyên văn và nguồn](audit-evidence/phase-02-coverage-feedback.json); [bản AI sửa A19/A21](audit-evidence/phase-02-coverage-update.md). Không tự gán verdict cho A20/A21 hoặc coi SV đã xác nhận bản sửa mới.
@@ -118,12 +121,12 @@ Các verdict được lấy từ bảng artifact do SV cập nhật. [Xác nhậ
 <!-- BEGIN AUDIT SUMMARY -->
 | Chỉ số | Số lượng | Tỉ lệ |
 |---|---|---|
-| Artifact đưa vào audit | 38 | 100% danh sách |
-| Artifact đã được SV gắn verdict | 11 | 28,95% danh sách |
+| Artifact đưa vào audit | 41 | 100% danh sách |
+| Artifact đã được SV gắn verdict | 11 | 26,83% danh sách |
 | VALID | 11 | 100,00% artifact đã review |
 | INVALID | 0 | 0,00% artifact đã review |
 | INCOMPLETE | 0 | 0,00% artifact đã review |
-| Artifact chờ verdict | 27 | 71,05% danh sách |
+| Artifact chờ verdict | 30 | 73,17% danh sách |
 <!-- END AUDIT SUMMARY -->
 
 Verdict phản ánh review artifact, không quy đổi thành kết quả thực thi workflow hoặc API.

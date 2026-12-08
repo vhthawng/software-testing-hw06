@@ -4,11 +4,12 @@ Sinh viên: **Võ Hữu Thắng — 23120355**. Lớp/khóa và deadline: sinh v
 
 ## Trạng thái thực hiện
 
-**Giai đoạn 4 hoàn tất — Full regression suite 151/151 case đã xác minh cả local lẫn GitHub Actions (0 Blocked; 15 nhóm bug thật `#1`–`#15`):**
+**Giai đoạn 5 (phần AI) hoàn tất — Toàn bộ báo cáo chính, Excel 151 case, Bug Report, AI Critique dự thảo, kịch bản video demo và bản xuất PDF đã sẵn sàng cho sinh viên review và đóng gói nộp:**
 - **API-A:** 48 case (19 Pass, 14 Fail, 15 Inconclusive, 0 Blocked; 2 nhóm bug #1–#2).
 - **API-B:** 52 case (16 Pass, 23 Fail, 13 Inconclusive, 0 Blocked; 7 nhóm bug #3–#9).
 - **API-C:** 51 case (9 Pass, 28 Fail, 14 Inconclusive, 0 Blocked; 6 nhóm bug #10–#15).
-- **Full-suite CI run thật:** [48170414535](https://github.com/vhthawng/software-testing-hw06/actions/runs/48170414535) (44 Pass, 65 Fail, 42 Inconclusive, 0 Blocked). Sẵn sàng chuyển sang Giai đoạn 5 (Excel, báo cáo chính/PDF, video demo).
+- **Full-suite CI run thật:** [48170414535](https://github.com/vhthawng/software-testing-hw06/actions/runs/48170414535) (44 Pass, 65 Fail, 42 Inconclusive, 0 Blocked).
+- **Việc HUMAN còn lại trước khi nén ZIP nộp Moodle:** chụp ảnh Postman Console có `X-Student-Id: 23120355` (§11), bổ sung ảnh cho Issues `#3`–`#15`, quay/đăng video demo YouTube, rà soát/chỉnh sửa `AI-Critique.md` + ký Disclosure trong `AI-Audit-Report.md`, điền lớp/deadline và bảng tự chấm điểm bên dưới.
 
 | Pool | Tính năng | API mục tiêu |
 |---|---|---|
@@ -20,6 +21,14 @@ Sinh viên đã xác nhận bộ ba không trùng nhóm. Báo cáo HW02 chỉ đ
 
 ## Tài liệu điều hướng
 
+- **Hồ sơ nộp Giai đoạn 5 (Markdown + PDF + Excel):**
+  - [Main Report](REPORT.md) ([PDF](REPORT.pdf))
+  - [Excel 151 Test Cases & Summary](HW06-Test-Cases-and-Summary.xlsx)
+  - [Consolidated Bug Report — 15 nhóm lỗi](BUG-REPORT.md) ([PDF](BUG-REPORT.pdf))
+  - [AI Critique (279 từ — dự thảo SV review)](AI-Critique.md) ([PDF](AI-Critique.pdf))
+  - [AI Audit Report](AI-Audit-Report.md) ([PDF](AI-Audit-Report.pdf)) và [nhật ký Codex](audit-evidence/live-conversation.md) + [nhật ký Antigravity](audit-evidence/antigravity-conversation.md)
+  - [Kịch bản Video Demo & Ôn tập Vấn đáp](docs/VIDEO-DEMO-SCRIPT.md)
+  - [Git Commit Log](git-commit-log.txt)
 - [Danh sách Postman features đã dùng](docs/POSTMAN-FEATURES.md) và [Full Regression Collection](postman/HW06-Full-Regression.postman_collection.json).
 - [API-C: kết quả thực thi & 6 nhóm bug](docs/API-C-EXECUTION-REPORT.md).
 - [API-C: bàn giao sau Human Audit & Extension](docs/phase-03-api-c-handover.md).

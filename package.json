@@ -24,7 +24,9 @@
     "test:api:b": "node tools/run-api-b.mjs",
     "test:api:c": "node tools/run-api-c.mjs",
     "test:api:all": "node tools/run-full-suite.mjs",
-    "test:api:data-driven": "node tools/run-data-driven-demo.mjs"
+    "test:api:data-driven": "node tools/run-data-driven-demo.mjs",
+    "report:excel": "node tools/generate-excel-workbook.mjs",
+    "report:pdf": "node tools/export-pdfs.mjs"
   },
   "devDependencies": {
     "newman": "6.2.3",

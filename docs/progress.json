@@ -1,6 +1,6 @@
 {
-  "current_phase": "4",
-  "phase_status": "PHASE_4_COMPLETED_READY_FOR_PHASE_5",
+  "current_phase": "5",
+  "phase_status": "PHASE_5_AI_DELIVERABLES_READY_FOR_HUMAN_FINALIZATION",
   "student": {
     "name": "Võ Hữu Thắng",
     "student_id": "23120355",
@@ -75,8 +75,8 @@
     "2": "COMPLETED",
     "3": "COMPLETED_ALL_THREE_APIS",
     "4": "COMPLETED",
-    "5": "NOT_STARTED",
-    "final_submission": "NOT_STARTED"
+    "5": "AI_DELIVERABLES_READY_PENDING_HUMAN_SIGNOFF",
+    "final_submission": "PENDING_HUMAN_SCREENSHOTS_VIDEO_SELF_GRADE_AND_ZIP"
   },
   "course_reading": {
     "confirmed_by_student": true,

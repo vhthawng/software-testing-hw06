@@ -1,0 +1,1158 @@
+commit 9de02c991194d75a010e2770ec5aa19a11fe3b96
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 04:57:12 +0700
+
+    fix(evidence): convert full-suite-run.json metadata to UTF-8
+
+ evidence/ci/full-suite-run.json | Bin 5218 -> 3804 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+commit 81477357cfef2105ff5cf0121613ea32aab627f2
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 04:56:02 +0700
+
+    docs(phase-4): verify live 151-case CI run 48170414535 and complete phase 4
+
+ AI-Audit-Report.md                            |  12 +-
+ README.md                                     |   7 +-
+ audit-evidence/antigravity-conversation.jsonl |  13 +-
+ audit-evidence/antigravity-conversation.md    | 171 +++++++++++++++++++++++++-
+ audit-evidence/antigravity-sync-manifest.json |  26 ++--
+ docs/CI-REPORT.md                             |   5 +-
+ docs/progress.json                            |  19 ++-
+ evidence/ci/full-suite-run.json               | Bin 0 -> 5218 bytes
+ 8 files changed, 225 insertions(+), 28 deletions(-)
+
+commit 08bd680e0120c9f36317184f70734127f21d1823
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 04:54:13 +0700
+
+    ci: expand full regression suite to 151 cases across all three APIs and add Postman features inventory
+
+ .github/workflows/api-tests.yml                    |    18 +-
+ docs/POSTMAN-FEATURES.md                           |    25 +
+ evidence/full-suite/data-driven/console.txt        |     8 +
+ .../full-suite/data-driven/price-bva-report.html   |  2054 ++
+ evidence/full-suite/data-driven/summary.json       |    23 +
+ evidence/full-suite/latest-run.json                |    46 +
+ .../runs/1796766658278-faa9150c/index.html         |     1 +
+ .../runs/1796766658278-faa9150c/summary.json       |    59 +
+ package.json                                       |     7 +-
+ ...I-C-DataDriven-PriceBVA.postman_collection.json |    90 +
+ .../HW06-Full-Regression.postman_collection.json   | 21215 +++++++++++++++++++
+ postman/data/api-c-price-bva.json                  |    26 +
+ tools/run-data-driven-demo.mjs                     |    85 +
+ tools/run-full-suite.mjs                           |   143 +
+ 14 files changed, 23791 insertions(+), 9 deletions(-)
+
+commit dcf31ea2371159f22478102829e9840c35541b0b
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 04:39:24 +0700
+
+    docs(api-c): report 6 reproduced API-C bug groups with GitHub issues #10-#15
+
+ AI-Audit-Report.md                                 |  12 +-
+ README.md                                          |  20 ++--
+ audit-evidence/antigravity-conversation.jsonl      |  12 +-
+ audit-evidence/antigravity-conversation.md         | 130 ++++++++++++++++++++-
+ audit-evidence/antigravity-sync-manifest.json      |  24 ++--
+ .../API-C-001-missing-auth-and-admin-role-check.md |  22 ++++
+ .../API-C-002-null-price-crashes-backend-server.md |  22 ++++
+ bugs/API-C-003-invalid-price-accepted.md           |  22 ++++
+ bugs/API-C-004-invalid-name-accepted.md            |  22 ++++
+ bugs/API-C-005-invalid-category-id-accepted.md     |  22 ++++
+ ...I-C-006-get-product-price-type-inconsistency.md |  22 ++++
+ docs/API-C-EXECUTION-REPORT.md                     |  35 ++++++
+ docs/progress.json                                 |  31 +++--
+ 13 files changed, 365 insertions(+), 31 deletions(-)
+
+commit 83c508adc93d72b68322b8532f8438e9aab5719e
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 04:39:23 +0700
+
+    test(api-c): execute all 51 product update cases via Newman with crash recovery
+
+ api-tests/API-C/execution-results.json             |  1277 +++
+ api-tests/API-C/test-cases.executed.json           | 10094 +++++++++++++++++++
+ docs/api-c-execution.md                            |     8 +
+ evidence/api-c/latest-run.json                     |    63 +
+ evidence/api-c/postman-cli-console.txt             |   Bin 0 -> 4560 bytes
+ .../runs/1796765725143-60ee21fb/C-001.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-001.html   |  1336 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-001.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-002.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-002.html   |  1336 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-002.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-003.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-003.html   |  1336 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-003.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-004.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-004.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-004.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-005.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-005.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-005.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-006.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-006.html   |  1260 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-006.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-007.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-007.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-007.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-008.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-008.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-008.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-009.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-009.html   |  1260 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-009.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-010.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-010.html   |  1298 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-010.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-011.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-011.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-011.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-012.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-012.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-012.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-013.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-013.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-013.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-014.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-014.html   |  1336 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-014.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-015.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-015.html   |  1298 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-015.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-016.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-016.html   |  1527 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-016.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-017.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-017.html   |  1527 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-017.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-018.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-018.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-018.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-019.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-019.html   |  1298 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-019.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-020.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-020.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-020.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-021.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-021.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-021.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-022.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-022.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-022.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-023.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-023.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-023.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-024.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-024.html   |  1260 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-024.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-024B.console.txt |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-024B.html  |  1260 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-024B.json  |     1 +
+ .../runs/1796765725143-60ee21fb/C-025.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-025.html   |  1298 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-025.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-026.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-026.html   |  1260 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-026.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-027.console.txt  |     5 +
+ .../api-c/runs/1796765725143-60ee21fb/C-027.html   |  1478 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-027.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-028.console.txt  |     5 +
+ .../api-c/runs/1796765725143-60ee21fb/C-028.html   |  1478 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-028.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-029.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-029.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-029.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-030.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-030.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-030.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-031.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-031.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-031.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-032.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-032.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-032.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-033.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-033.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-033.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-034.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-034.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-034.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-035.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-035.html   |  1298 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-035.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-036.console.txt  |     2 +
+ .../api-c/runs/1796765725143-60ee21fb/C-036.html   |  1227 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-036.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-037.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-037.html   |  1260 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-037.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-038.console.txt  |     5 +
+ .../api-c/runs/1796765725143-60ee21fb/C-038.html   |  1478 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-038.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-039.console.txt  |     5 +
+ .../api-c/runs/1796765725143-60ee21fb/C-039.html   |  1603 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-039.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-040.console.txt  |     5 +
+ .../api-c/runs/1796765725143-60ee21fb/C-040.html   |  1478 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-040.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-041.console.txt  |     4 +
+ .../api-c/runs/1796765725143-60ee21fb/C-041.html   |  1407 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-041.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-042.console.txt  |     1 +
+ .../api-c/runs/1796765725143-60ee21fb/C-042.html   |  1080 ++
+ .../api-c/runs/1796765725143-60ee21fb/C-042.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-043.console.txt  |     1 +
+ .../api-c/runs/1796765725143-60ee21fb/C-043.html   |  1167 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-043.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-044.console.txt  |     2 +
+ .../api-c/runs/1796765725143-60ee21fb/C-044.html   |  1238 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-044.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-045.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-045.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-045.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-046.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-046.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-046.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-047.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-047.html   |  1527 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-047.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-048.console.txt  |     4 +
+ .../api-c/runs/1796765725143-60ee21fb/C-048.html   |  1532 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-048.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-049.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-049.html   |  1423 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-049.json   |     1 +
+ .../runs/1796765725143-60ee21fb/C-050.console.txt  |     3 +
+ .../api-c/runs/1796765725143-60ee21fb/C-050.html   |  1336 +++
+ .../api-c/runs/1796765725143-60ee21fb/C-050.json   |     1 +
+ .../api-c/runs/1796765725143-60ee21fb/index.html   |     1 +
+ .../api-c/runs/1796765725143-60ee21fb/summary.json |   478 +
+ postman/API-C.postman_collection.json              |  4764 +++++++++
+ tools/run-api-c.mjs                                |   657 ++
+ 162 files changed, 87912 insertions(+)
+
+commit 595a55c237e1b49b61a3e28e7131ac30e0f6a2f5
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 04:31:30 +0700
+
+    test(api-c): integrate six human product update cases and recalculate coverage
+
+ AI-Audit-Report.md                                 |   13 +-
+ api-tests/API-C/bundle.json                        | 9979 ++++++++++++++++++++
+ api-tests/API-C/coverage-matrix.md                 |   74 +
+ api-tests/API-C/human-extension.json               |   43 +
+ api-tests/API-C/human-integration-validation.json  |  101 +
+ api-tests/API-C/human-review.md                    |   62 +
+ api-tests/API-C/manifest.json                      |  103 +
+ api-tests/API-C/obligations-current.json           | 1188 +++
+ .../API-C/snapshots/human-extension-cases.json     |  993 ++
+ api-tests/API-C/test-cases.json                    | 8428 +++++++++++++++++
+ api-tests/API-C/test-cases.md                      | 1137 +++
+ api-tests/API-C/unresolved-questions.md            |   13 +
+ audit-evidence/antigravity-conversation.jsonl      |   11 +-
+ audit-evidence/antigravity-conversation.md         |  220 +-
+ audit-evidence/antigravity-sync-manifest.json      |   27 +-
+ docs/phase-03-api-c-handover.md                    |   10 +
+ docs/progress.json                                 |   28 +-
+ 17 files changed, 22409 insertions(+), 21 deletions(-)
+
+commit 6e234b59e05d504dd5c0656b603c4026c39fb993
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 04:31:30 +0700
+
+    test(api-c): record human audit verdicts and apply requested revisions
+
+ api-tests/API-C/human-audit-summary.json           |   17 +
+ api-tests/API-C/model-revisions.json               |   61 +
+ api-tests/API-C/oracles-current.json               |  103 +
+ .../snapshots/after-human-audit-ai-cases.json      | 7437 ++++++++++++++++++++
+ api-tests/API-C/student-feedback.json              |  159 +
+ 5 files changed, 7777 insertions(+)
+
+commit 756be9700ef8c133e8146acfeb62df9e52fea782
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 04:31:29 +0700
+
+    test(api-c): generate 44 AI product update cases with initial snapshots and self-review
+
+ api-tests/API-C/audit-log.md                       |    6 +
+ api-tests/API-C/review-report.md                   |   10 +
+ .../API-C/snapshots/before-human-audit-bundle.json | 8322 ++++++++++++++++++++
+ api-tests/API-C/snapshots/initial-test-cases.json  | 6451 +++++++++++++++
+ api-tests/API-C/validation.json                    |  112 +
+ 5 files changed, 14901 insertions(+)
+
+commit 429fedd333ab04665b1d6b391495b4f37d3d94e8
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 04:31:26 +0700
+
+    docs(api-c): analyze product update requirements and 5-branch obligations
+
+ api-tests/API-C/analysis.json                 |  526 +++++++++
+ api-tests/API-C/analysis.md                   |   13 +
+ api-tests/API-C/analysis/decision-table.md    |   19 +
+ api-tests/API-C/analysis/domain.md            |   19 +
+ api-tests/API-C/analysis/response-schema.md   |    7 +
+ api-tests/API-C/analysis/security.md          |   15 +
+ api-tests/API-C/analysis/state-transition.md  |   10 +
+ api-tests/API-C/configuration.json            |   28 +
+ api-tests/API-C/fixtures.md                   |    7 +
+ api-tests/API-C/gaps.json                     |  143 +++
+ api-tests/API-C/obligations-initial.json      |  972 ++++++++++++++++
+ api-tests/API-C/requirements.json             |   95 ++
+ api-tests/API-C/risks.json                    |  135 +++
+ api-tests/API-C/snapshots/analysis-stage.json | 1519 +++++++++++++++++++++++++
+ api-tests/API-C/sources.json                  |   20 +
+ 15 files changed, 3528 insertions(+)
+
+commit 965563bddb24a7205b31d62103e189458b347c38
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 04:11:16 +0700
+
+    docs(api-b): report 7 reproduced API-B bug groups with GitHub issues #3-#9
+
+ AI-Audit-Report.md                                 |  12 +-
+ README.md                                          |  16 +-
+ audit-evidence/antigravity-conversation.jsonl      |  11 +-
+ audit-evidence/antigravity-conversation.md         | 121 ++++-
+ audit-evidence/antigravity-sync-manifest.json      |  24 +-
+ bugs/API-B-001-client-total-amount-trusted.md      |  23 +
+ bugs/API-B-002-cart-not-cleared-after-checkout.md  |  23 +
+ ...-B-003-admin-order-status-missing-role-check.md |  22 +
+ ...PI-B-004-order-detail-idor-missing-ownership.md |  22 +
+ bugs/API-B-005-user-can-cancel-shipping-order.md   |  22 +
+ ...6-canceled-order-can-transition-to-delivered.md |  23 +
+ bugs/API-B-007-cart-duplicate-item-not-merged.md   |  23 +
+ docs/API-B-EXECUTION-REPORT.md                     |  38 ++
+ docs/progress.json                                 | 520 +++++++++++----------
+ 14 files changed, 625 insertions(+), 275 deletions(-)
+
+commit 57b2fbf878e552f37fb68affc796181b7b3eccd4
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 04:11:15 +0700
+
+    test(api-b): execute all 52 checkout cases via Newman and save redacted evidence
+
+ api-tests/API-B/execution-results.json             | 1108 +++
+ api-tests/API-B/test-cases.executed.json           | 9651 ++++++++++++++++++++
+ docs/api-b-execution.md                            |    9 +
+ evidence/api-b/latest-run.json                     |   64 +
+ evidence/api-b/postman-cli-console.txt             |  Bin 0 -> 6256 bytes
+ .../runs/1796764056746-6168fe43/B-001.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-001.html   | 1347 +++
+ .../api-b/runs/1796764056746-6168fe43/B-001.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-002.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-002.html   | 1347 +++
+ .../api-b/runs/1796764056746-6168fe43/B-002.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-003.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-003.html   | 1347 +++
+ .../api-b/runs/1796764056746-6168fe43/B-003.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-004.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-004.html   | 1385 +++
+ .../api-b/runs/1796764056746-6168fe43/B-004.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-005.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-005.html   | 1385 +++
+ .../api-b/runs/1796764056746-6168fe43/B-005.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-006.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-006.html   | 1385 +++
+ .../api-b/runs/1796764056746-6168fe43/B-006.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-007.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-007.html   | 1385 +++
+ .../api-b/runs/1796764056746-6168fe43/B-007.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-008.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-008.html   | 1385 +++
+ .../api-b/runs/1796764056746-6168fe43/B-008.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-009.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-009.html   | 1385 +++
+ .../api-b/runs/1796764056746-6168fe43/B-009.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-010.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-010.html   | 1385 +++
+ .../api-b/runs/1796764056746-6168fe43/B-010.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-011.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-011.html   | 1385 +++
+ .../api-b/runs/1796764056746-6168fe43/B-011.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-012.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-012.html   | 1385 +++
+ .../api-b/runs/1796764056746-6168fe43/B-012.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-013.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-013.html   | 1222 +++
+ .../api-b/runs/1796764056746-6168fe43/B-013.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-014.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-014.html   | 1222 +++
+ .../api-b/runs/1796764056746-6168fe43/B-014.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-015.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-015.html   | 1222 +++
+ .../api-b/runs/1796764056746-6168fe43/B-015.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-016.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-016.html   | 1222 +++
+ .../api-b/runs/1796764056746-6168fe43/B-016.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-017.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-017.html   | 1222 +++
+ .../api-b/runs/1796764056746-6168fe43/B-017.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-018.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-018.html   | 1222 +++
+ .../api-b/runs/1796764056746-6168fe43/B-018.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-019.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-019.html   | 1385 +++
+ .../api-b/runs/1796764056746-6168fe43/B-019.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-020.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-020.html   | 1260 +++
+ .../api-b/runs/1796764056746-6168fe43/B-020.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-021.console.txt  |    4 +
+ .../api-b/runs/1796764056746-6168fe43/B-021.html   | 1293 +++
+ .../api-b/runs/1796764056746-6168fe43/B-021.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-022.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-022.html   | 1309 +++
+ .../api-b/runs/1796764056746-6168fe43/B-022.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-023.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-023.html   | 1336 +++
+ .../api-b/runs/1796764056746-6168fe43/B-023.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-024.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-024.html   | 1336 +++
+ .../api-b/runs/1796764056746-6168fe43/B-024.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-025.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-025.html   | 1336 +++
+ .../api-b/runs/1796764056746-6168fe43/B-025.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-026.console.txt  |    5 +
+ .../api-b/runs/1796764056746-6168fe43/B-026.html   | 1554 ++++
+ .../api-b/runs/1796764056746-6168fe43/B-026.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-027.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-027.html   | 1336 +++
+ .../api-b/runs/1796764056746-6168fe43/B-027.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-028.console.txt  |    4 +
+ .../api-b/runs/1796764056746-6168fe43/B-028.html   | 1407 +++
+ .../api-b/runs/1796764056746-6168fe43/B-028.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-029.console.txt  |    6 +
+ .../api-b/runs/1796764056746-6168fe43/B-029.html   | 1674 ++++
+ .../api-b/runs/1796764056746-6168fe43/B-029.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-030.console.txt  |    2 +
+ .../api-b/runs/1796764056746-6168fe43/B-030.html   | 1314 +++
+ .../api-b/runs/1796764056746-6168fe43/B-030.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-031.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-031.html   | 1336 +++
+ .../api-b/runs/1796764056746-6168fe43/B-031.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-032.console.txt  |    2 +
+ .../api-b/runs/1796764056746-6168fe43/B-032.html   | 1151 +++
+ .../api-b/runs/1796764056746-6168fe43/B-032.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-033.console.txt  |    6 +
+ .../api-b/runs/1796764056746-6168fe43/B-033.html   | 1636 ++++
+ .../api-b/runs/1796764056746-6168fe43/B-033.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-034.console.txt  |    4 +
+ .../api-b/runs/1796764056746-6168fe43/B-034.html   | 1380 +++
+ .../api-b/runs/1796764056746-6168fe43/B-034.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-035.console.txt  |    8 +
+ .../api-b/runs/1796764056746-6168fe43/B-035.html   | 1729 ++++
+ .../api-b/runs/1796764056746-6168fe43/B-035.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-036.console.txt  |    2 +
+ .../api-b/runs/1796764056746-6168fe43/B-036.html   | 1189 +++
+ .../api-b/runs/1796764056746-6168fe43/B-036.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-037.console.txt  |    4 +
+ .../api-b/runs/1796764056746-6168fe43/B-037.html   | 1369 +++
+ .../api-b/runs/1796764056746-6168fe43/B-037.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-038.console.txt  |    2 +
+ .../api-b/runs/1796764056746-6168fe43/B-038.html   | 1189 +++
+ .../api-b/runs/1796764056746-6168fe43/B-038.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-039.console.txt  |    2 +
+ .../api-b/runs/1796764056746-6168fe43/B-039.html   | 1314 +++
+ .../api-b/runs/1796764056746-6168fe43/B-039.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-040.console.txt  |    6 +
+ .../api-b/runs/1796764056746-6168fe43/B-040.html   | 1663 ++++
+ .../api-b/runs/1796764056746-6168fe43/B-040.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-041.console.txt  |    4 +
+ .../api-b/runs/1796764056746-6168fe43/B-041.html   | 1532 ++++
+ .../api-b/runs/1796764056746-6168fe43/B-041.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-042.console.txt  |    6 +
+ .../api-b/runs/1796764056746-6168fe43/B-042.html   | 1663 ++++
+ .../api-b/runs/1796764056746-6168fe43/B-042.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-043.console.txt  |    4 +
+ .../api-b/runs/1796764056746-6168fe43/B-043.html   | 1445 +++
+ .../api-b/runs/1796764056746-6168fe43/B-043.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-044.console.txt  |    2 +
+ .../api-b/runs/1796764056746-6168fe43/B-044.html   | 1151 +++
+ .../api-b/runs/1796764056746-6168fe43/B-044.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-045.console.txt  |    1 +
+ .../api-b/runs/1796764056746-6168fe43/B-045.html   | 1080 +++
+ .../api-b/runs/1796764056746-6168fe43/B-045.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-046.console.txt  |    1 +
+ .../api-b/runs/1796764056746-6168fe43/B-046.html   | 1118 +++
+ .../api-b/runs/1796764056746-6168fe43/B-046.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-047.console.txt  |    6 +
+ .../api-b/runs/1796764056746-6168fe43/B-047.html   | 1636 ++++
+ .../api-b/runs/1796764056746-6168fe43/B-047.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-048.console.txt  |    3 +
+ .../api-b/runs/1796764056746-6168fe43/B-048.html   | 1298 +++
+ .../api-b/runs/1796764056746-6168fe43/B-048.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-049.console.txt  |    2 +
+ .../api-b/runs/1796764056746-6168fe43/B-049.html   | 1314 +++
+ .../api-b/runs/1796764056746-6168fe43/B-049.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-050.console.txt  |    4 +
+ .../api-b/runs/1796764056746-6168fe43/B-050.html   | 1456 +++
+ .../api-b/runs/1796764056746-6168fe43/B-050.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-051.console.txt  |    2 +
+ .../api-b/runs/1796764056746-6168fe43/B-051.html   | 1189 +++
+ .../api-b/runs/1796764056746-6168fe43/B-051.json   |    1 +
+ .../runs/1796764056746-6168fe43/B-052.console.txt  |    2 +
+ .../api-b/runs/1796764056746-6168fe43/B-052.html   | 1227 +++
+ .../api-b/runs/1796764056746-6168fe43/B-052.json   |    1 +
+ .../api-b/runs/1796764056746-6168fe43/index.html   |    1 +
+ .../api-b/runs/1796764056746-6168fe43/summary.json |  487 +
+ postman/API-B.postman_collection.json              | 5564 +++++++++++
+ tools/run-api-b.mjs                                | 1116 +++
+ 165 files changed, 88667 insertions(+)
+
+commit db751428a996a846937a41b0d4820ad47bb0a229
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 04:04:45 +0700
+
+    test(api-b): integrate six human checkout cases and recalculate coverage
+
+ AI-Audit-Report.md                                 |    21 +-
+ api-tests/API-B/bundle.json                        | 10261 +++++++++++++++++++
+ api-tests/API-B/coverage-matrix.md                 |    92 +
+ api-tests/API-B/human-extension.json               |    43 +
+ api-tests/API-B/human-integration-validation.json  |   127 +
+ api-tests/API-B/human-review.md                    |    63 +
+ api-tests/API-B/manifest.json                      |   107 +
+ api-tests/API-B/obligations-current.json           |  1408 +++
+ .../API-B/snapshots/human-extension-cases.json     |   926 ++
+ api-tests/API-B/test-cases.json                    |  8307 +++++++++++++++
+ api-tests/API-B/test-cases.md                      |  1144 +++
+ api-tests/API-B/unresolved-questions.md            |    18 +
+ audit-evidence/antigravity-conversation.jsonl      |    25 +
+ audit-evidence/antigravity-conversation.md         |   433 +
+ audit-evidence/antigravity-sync-manifest.json      |    41 +
+ docs/phase-03-api-b-handover.md                    |    35 +
+ docs/progress.json                                 |    27 +-
+ 17 files changed, 23068 insertions(+), 10 deletions(-)
+
+commit ac327903a4bfd0d5d0f390c4ac162ea53c395377
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 04:04:44 +0700
+
+    test(api-b): record human audit verdicts and apply requested revisions
+
+ api-tests/API-B/gaps-current.json                  |  224 +
+ api-tests/API-B/human-audit-summary.json           |   15 +
+ api-tests/API-B/model-revisions.json               |   68 +
+ api-tests/API-B/oracles-current.json               |  168 +
+ .../snapshots/after-human-audit-ai-cases.json      | 7383 ++++++++++++++++++++
+ api-tests/API-B/student-feedback.json              |  166 +
+ 6 files changed, 8024 insertions(+)
+
+commit 9279cc041030b855675ee10fffac5560caeb9bf0
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 04:04:43 +0700
+
+    test(api-b): generate 46 AI checkout cases with initial snapshots and self-review
+
+ api-tests/API-B/audit-log.md                       |   12 +
+ api-tests/API-B/review-report.md                   |   19 +
+ .../API-B/snapshots/before-human-audit-bundle.json | 8476 ++++++++++++++++++++
+ api-tests/API-B/snapshots/initial-test-cases.json  | 6151 ++++++++++++++
+ api-tests/API-B/validation.json                    |  139 +
+ 5 files changed, 14797 insertions(+)
+
+commit 2d2b817984a2a36d367fe45fedbea47d20123839
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 04:04:42 +0700
+
+    docs(api-b): analyze checkout requirements and 5-branch obligations
+
+ api-tests/API-B/analysis.json                 |  708 +++++++++
+ api-tests/API-B/analysis.md                   |   18 +
+ api-tests/API-B/analysis/decision-table.md    |   40 +
+ api-tests/API-B/analysis/domain.md            |   35 +
+ api-tests/API-B/analysis/response-schema.md   |   16 +
+ api-tests/API-B/analysis/security.md          |   32 +
+ api-tests/API-B/analysis/state-transition.md  |   34 +
+ api-tests/API-B/configuration.json            |   33 +
+ api-tests/API-B/fixtures.md                   |    9 +
+ api-tests/API-B/gaps.json                     |  194 +++
+ api-tests/API-B/obligations-initial.json      | 1231 ++++++++++++++++
+ api-tests/API-B/requirements.json             |  132 ++
+ api-tests/API-B/risks.json                    |  153 ++
+ api-tests/API-B/snapshots/analysis-stage.json | 1928 +++++++++++++++++++++++++
+ api-tests/API-B/sources.json                  |   20 +
+ tools/sync-antigravity-audit.mjs              |  286 ++++
+ 16 files changed, 4869 insertions(+)
+
+commit 68df6928f45e6365015e04b2bf384f1d382c8430
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 03:31:58 +0700
+
+    docs(api-a): link role escalation issue #2 and sync API-A bug/CI status
+
+ README.md                         |  4 ++--
+ bugs/API-A-002-role-escalation.md |  2 ++
+ docs/API-A-EXECUTION-REPORT.md    |  2 +-
+ docs/CI-REPORT.md                 |  1 +
+ docs/progress.json                | 18 ++++++++++++------
+ 5 files changed, 18 insertions(+), 9 deletions(-)
+
+commit 485d315fbbdfc508256390185486376503ee9854
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 00:21:10 +0700
+
+    test(api-a): execute all 48 cases and preserve real failures and CI evidence
+
+ .github/workflows/api-tests.yml                    |    4 +-
+ AI-Audit-Report.md                                 |   12 +-
+ README.md                                          |   14 +-
+ api-tests/API-A/execution-results.json             |  416 +
+ api-tests/API-A/test-cases.executed.json           | 8289 ++++++++++++++++++++
+ api-tests/API-A/test-cases.md                      | 4130 +++++-----
+ audit-evidence/api-a-execution-final.json          |  614 ++
+ audit-evidence/conversation.jsonl                  |    3 +
+ audit-evidence/live-conversation.md                |   41 +-
+ audit-evidence/sync-manifest.json                  |   14 +-
+ bugs/API-A-002-role-escalation.md                  |   20 +
+ docs/API-A-EXECUTION-REPORT.md                     |   28 +
+ docs/CI-REPORT.md                                  |   18 +
+ docs/progress.json                                 |   27 +-
+ evidence/api-a/latest-run.json                     |   10 +-
+ evidence/api-a/postman-cli-console.txt             |   75 +
+ .../runs/1796749922638-6accaf75/A-001.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-001.html   | 1549 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-001.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-002.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-002.html   | 1598 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-002.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-003.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-003.html   | 1549 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-003.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-004.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-004.html   | 1549 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-004.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-005.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-005.html   | 1598 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-005.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-006.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-006.html   | 1598 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-006.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-007.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-007.html   | 1598 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-007.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-008.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-008.html   | 1598 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-008.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-009.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-009.html   | 1598 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-009.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-010.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-010.html   | 1598 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-010.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-011.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-011.html   | 1598 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-011.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-012.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-012.html   | 1511 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-012.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-013.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-013.html   | 1511 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-013.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-014.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-014.html   | 1549 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-014.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-015.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-015.html   | 1511 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-015.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-016.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-016.html   | 1511 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-016.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-017.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-017.html   | 1511 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-017.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-018.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-018.html   | 1511 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-018.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-019.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-019.html   | 1511 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-019.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-020.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-020.html   | 1511 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-020.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-021.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-021.html   | 1511 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-021.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-022.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-022.html   | 1511 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-022.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-023.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-023.html   | 1511 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-023.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-024.console.txt  |    7 +
+ .../api-a/runs/1796749922638-6accaf75/A-024.html   | 1696 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-024.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-025.console.txt  |    7 +
+ .../api-a/runs/1796749922638-6accaf75/A-025.html   | 1696 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-025.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-026.console.txt  |    7 +
+ .../api-a/runs/1796749922638-6accaf75/A-026.html   | 1696 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-026.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-027.console.txt  |    7 +
+ .../api-a/runs/1796749922638-6accaf75/A-027.html   | 1696 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-027.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-028.console.txt  |    7 +
+ .../api-a/runs/1796749922638-6accaf75/A-028.html   | 1696 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-028.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-029.console.txt  |    7 +
+ .../api-a/runs/1796749922638-6accaf75/A-029.html   | 1696 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-029.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-030.console.txt  |    8 +
+ .../api-a/runs/1796749922638-6accaf75/A-030.html   | 1778 +++++
+ .../api-a/runs/1796749922638-6accaf75/A-030.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-031.console.txt  |    8 +
+ .../api-a/runs/1796749922638-6accaf75/A-031.html   | 1778 +++++
+ .../api-a/runs/1796749922638-6accaf75/A-031.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-032.console.txt  |    8 +
+ .../api-a/runs/1796749922638-6accaf75/A-032.html   | 1729 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-032.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-033.console.txt  |    7 +
+ .../api-a/runs/1796749922638-6accaf75/A-033.html   | 1620 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-033.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-034.console.txt  |    7 +
+ .../api-a/runs/1796749922638-6accaf75/A-034.html   | 1620 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-034.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-035.console.txt  |    7 +
+ .../api-a/runs/1796749922638-6accaf75/A-035.html   | 1620 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-035.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-036.console.txt  |    7 +
+ .../api-a/runs/1796749922638-6accaf75/A-036.html   | 1620 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-036.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-037.console.txt  |    7 +
+ .../api-a/runs/1796749922638-6accaf75/A-037.html   | 1620 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-037.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-038.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-038.html   | 1549 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-038.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-039.console.txt  |    8 +
+ .../api-a/runs/1796749922638-6accaf75/A-039.html   | 1729 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-039.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-040.console.txt  |    8 +
+ .../api-a/runs/1796749922638-6accaf75/A-040.html   | 1778 +++++
+ .../api-a/runs/1796749922638-6accaf75/A-040.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-041.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-041.html   | 1511 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-041.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-042.console.txt  |    6 +
+ .../api-a/runs/1796749922638-6accaf75/A-042.html   | 1511 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-042.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-043.console.txt  |    7 +
+ .../api-a/runs/1796749922638-6accaf75/A-043.html   | 1658 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-043.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-044.console.txt  |    8 +
+ .../api-a/runs/1796749922638-6accaf75/A-044.html   | 1729 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-044.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-045.console.txt  |    8 +
+ .../api-a/runs/1796749922638-6accaf75/A-045.html   | 1778 +++++
+ .../api-a/runs/1796749922638-6accaf75/A-045.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-046.console.txt  |    8 +
+ .../api-a/runs/1796749922638-6accaf75/A-046.html   | 1729 ++++
+ .../api-a/runs/1796749922638-6accaf75/A-046.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-047.console.txt  |   10 +
+ .../api-a/runs/1796749922638-6accaf75/A-047.html   | 1958 +++++
+ .../api-a/runs/1796749922638-6accaf75/A-047.json   |    1 +
+ .../runs/1796749922638-6accaf75/A-048.console.txt  |    8 +
+ .../api-a/runs/1796749922638-6accaf75/A-048.html   | 1854 +++++
+ .../api-a/runs/1796749922638-6accaf75/A-048.json   |    1 +
+ .../api-a/runs/1796749922638-6accaf75/index.html   |    1 +
+ .../api-a/runs/1796749922638-6accaf75/summary.json |  451 ++
+ .../runs/1796750099615-d7cbc5b0/A-003.console.txt  |    6 +
+ .../api-a/runs/1796750099615-d7cbc5b0/A-003.html   | 1549 ++++
+ .../api-a/runs/1796750099615-d7cbc5b0/A-003.json   |    1 +
+ .../runs/1796750099615-d7cbc5b0/A-030-report.png   |  Bin 0 -> 93086 bytes
+ .../runs/1796750099615-d7cbc5b0/A-030.console.txt  |    8 +
+ .../api-a/runs/1796750099615-d7cbc5b0/A-030.html   | 1778 +++++
+ .../api-a/runs/1796750099615-d7cbc5b0/A-030.json   |    1 +
+ .../api-a/runs/1796750099615-d7cbc5b0/index.html   |    1 +
+ .../api-a/runs/1796750099615-d7cbc5b0/summary.json |   37 +
+ evidence/ci/green-run.png                          |  Bin 0 -> 53656 bytes
+ .../green/newman-api-a-48114952562/latest-run.json |   14 +
+ .../runs/1796749830411-708e18a0/A-003.console.txt  |    6 +
+ .../runs/1796749830411-708e18a0/A-003.html         | 1549 ++++
+ .../runs/1796749830411-708e18a0/A-003.json         |    1 +
+ .../runs/1796749830411-708e18a0/A-004.console.txt  |    6 +
+ .../runs/1796749830411-708e18a0/A-004.html         | 1549 ++++
+ .../runs/1796749830411-708e18a0/A-004.json         |    1 +
+ .../runs/1796749830411-708e18a0/index.html         |    1 +
+ .../runs/1796749830411-708e18a0/summary.json       |   37 +
+ evidence/ci/red-run.json                           |  136 +
+ evidence/ci/red-run.png                            |  Bin 0 -> 59961 bytes
+ .../red/newman-api-a-48115249862/latest-run.json   |   15 +
+ .../runs/1796749906065-9c595914/A-002.console.txt  |    6 +
+ .../runs/1796749906065-9c595914/A-002.html         | 1598 ++++
+ .../runs/1796749906065-9c595914/A-002.json         |    1 +
+ .../runs/1796749906065-9c595914/A-003.console.txt  |    6 +
+ .../runs/1796749906065-9c595914/A-003.html         | 1549 ++++
+ .../runs/1796749906065-9c595914/A-003.json         |    1 +
+ .../runs/1796749906065-9c595914/A-004.console.txt  |    6 +
+ .../runs/1796749906065-9c595914/A-004.html         | 1549 ++++
+ .../runs/1796749906065-9c595914/A-004.json         |    1 +
+ .../runs/1796749906065-9c595914/index.html         |    1 +
+ .../runs/1796749906065-9c595914/summary.json       |   46 +
+ tools/run-api-a.mjs                                |    4 +
+ 196 files changed, 101846 insertions(+), 2101 deletions(-)
+
+commit bdae8c782c31528ac669ac0f698dbcf1fd0fb3f8
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 00:11:26 +0700
+
+    ci: add one reproduced FR-04 bug while keeping both passing cases
+
+ .github/workflows/api-tests.yml    |  4 ++--
+ bugs/API-A-001-phone-validation.md | 48 ++++++++++++++++++++------------------
+ evidence/ci/green-run.json         | 18 ++++++++++++++
+ 3 files changed, 45 insertions(+), 25 deletions(-)
+
+commit 5bedead32e104478631f982330504f952496e28d
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 00:09:56 +0700
+
+    ci: run two verified passing API-A cases
+
+ .github/workflows/api-tests.yml                    |    37 +
+ AI-Audit-Report.md                                 |     4 +-
+ .../api-a-execution-initial-manifest.json          |    26 +
+ audit-evidence/api-a-execution-initial.md          |   336 +
+ audit-evidence/conversation.jsonl                  |     2 +
+ audit-evidence/live-conversation.md                |    22 +
+ audit-evidence/sync-manifest.json                  |    13 +-
+ bugs/API-A-001-phone-validation.md                 |    23 +
+ docs/api-a-execution.md                            |    15 +
+ evidence/api-a/latest-run.json                     |    14 +
+ .../runs/1796749499791-b1bb8112/A-002-failure.png  |   Bin 0 -> 23573 bytes
+ .../runs/1796749499791-b1bb8112/A-002-report.png   |   Bin 0 -> 95077 bytes
+ .../runs/1796749499791-b1bb8112/A-002.console.txt  |     6 +
+ .../api-a/runs/1796749499791-b1bb8112/A-002.html   |  1598 +++
+ .../api-a/runs/1796749499791-b1bb8112/A-002.json   |     1 +
+ .../runs/1796749499791-b1bb8112/A-003.console.txt  |     6 +
+ .../api-a/runs/1796749499791-b1bb8112/A-003.html   |  1549 +++
+ .../api-a/runs/1796749499791-b1bb8112/A-003.json   |     1 +
+ .../runs/1796749499791-b1bb8112/A-004.console.txt  |     6 +
+ .../api-a/runs/1796749499791-b1bb8112/A-004.html   |  1549 +++
+ .../api-a/runs/1796749499791-b1bb8112/A-004.json   |     1 +
+ .../api-a/runs/1796749499791-b1bb8112/index.html   |     1 +
+ .../api-a/runs/1796749499791-b1bb8112/summary.json |    46 +
+ .../runs/1796749688863-ed2180f5/A-003.console.txt  |     6 +
+ .../api-a/runs/1796749688863-ed2180f5/A-003.html   |  1549 +++
+ .../api-a/runs/1796749688863-ed2180f5/A-003.json   |     1 +
+ .../runs/1796749688863-ed2180f5/A-004.console.txt  |     6 +
+ .../api-a/runs/1796749688863-ed2180f5/A-004.html   |  1549 +++
+ .../api-a/runs/1796749688863-ed2180f5/A-004.json   |     1 +
+ .../api-a/runs/1796749688863-ed2180f5/index.html   |     1 +
+ .../api-a/runs/1796749688863-ed2180f5/summary.json |    37 +
+ postman/API-A.postman_collection.json              | 10911 +++++++++++++++++++
+ tools/run-api-a.mjs                                |   138 +
+ 33 files changed, 19449 insertions(+), 6 deletions(-)
+
+commit c6d6f08973a61dfb7022d56ab2a8bdc668114079
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 00:00:31 +0700
+
+    test(api-a): apply second human review and replace combined-security cases
+
+ AI-Audit-Report.md                                 |     4 +-
+ api-tests/API-A/analysis/decision-table.md         |     4 +
+ api-tests/API-A/bundle.json                        | 34873 ++++++++++---------
+ api-tests/API-A/coverage-matrix.md                 |    86 +-
+ api-tests/API-A/human-extension.json               |    99 +-
+ api-tests/API-A/human-review.md                    |   130 +-
+ api-tests/API-A/manifest.json                      |    16 +-
+ api-tests/API-A/obligations-current.json           |    38 +-
+ api-tests/API-A/oracles-current.json               |   105 +
+ api-tests/API-A/review-2-validation.json           |    44 +
+ api-tests/API-A/review-report.md                   |     4 +
+ .../API-A/snapshots/after-review-2-bundle.json     | 17711 ++++++++++
+ .../API-A/snapshots/before-review-2-bundle.json    | 17162 +++++++++
+ api-tests/API-A/snapshots/human-extension-v1.json  |    49 +
+ .../snapshots/superseded-human-A047-A048.json      |   245 +
+ api-tests/API-A/student-feedback-2.json            |     6 +
+ api-tests/API-A/test-cases.json                    |   686 +-
+ api-tests/API-A/test-cases.md                      |  4173 ++-
+ api-tests/API-A/validation.json                    |     7 +-
+ audit-evidence/api-a-review-2-manifest.json        |    25 +
+ audit-evidence/api-a-review-2-outputs.md           |  8017 +++++
+ audit-evidence/conversation.jsonl                  |    16 +
+ audit-evidence/live-conversation.md                |   248 +
+ audit-evidence/sync-manifest.json                  |    13 +-
+ docs/phase-03-api-a-handover.md                    |    10 +-
+ docs/progress.json                                 |    13 +-
+ 26 files changed, 64249 insertions(+), 19535 deletions(-)
+
+commit 0a9d6ada90fca394f0da9e7dbfc50ffb4e1def7a
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-08 23:45:33 +0700
+
+    test(api-a): integrate six human cases and preserve coverage gaps
+
+ AI-Audit-Report.md                                 |    15 +-
+ README.md                                          |     7 +-
+ api-tests/API-A/analysis/decision-table.md         |    36 +-
+ api-tests/API-A/bundle.json                        | 33292 ++++++++++---------
+ api-tests/API-A/coverage-matrix.md                 |    48 +
+ api-tests/API-A/design-checks.json                 |    12 +
+ api-tests/API-A/fixtures.md                        |    28 +-
+ api-tests/API-A/gaps-current.json                  |   106 +
+ api-tests/API-A/human-extension.json               |    49 +
+ api-tests/API-A/human-integration-validation.json  |    52 +
+ api-tests/API-A/human-review.md                    |     8 +
+ api-tests/API-A/manifest.json                      |   104 +
+ api-tests/API-A/obligations-current.json           |   714 +
+ api-tests/API-A/review-report.md                   |    22 +-
+ api-tests/API-A/revision-validation.json           |    41 +
+ .../API-A/snapshots/human-extension-cases.json     |   875 +
+ api-tests/API-A/sources-current.json               |    28 +
+ api-tests/API-A/test-cases.json                    |   873 +
+ api-tests/API-A/test-cases.md                      |  3966 +--
+ api-tests/API-A/unresolved-questions.md            |    12 +
+ api-tests/API-A/validation.json                    |    42 +
+ audit-evidence/api-a-human-review-applied.md       |  7716 +++++
+ audit-evidence/api-a-human-review-manifest.json    |    66 +
+ audit-evidence/conversation.jsonl                  |    15 +
+ audit-evidence/live-conversation.md                |   246 +
+ audit-evidence/sync-manifest.json                  |    22 +-
+ docs/phase-03-api-a-handover.md                    |    31 +
+ docs/progress.json                                 |    55 +-
+ docs/requirements-checklist.md                     |     8 +-
+ 29 files changed, 30441 insertions(+), 18048 deletions(-)
+
+commit e31d3433afcdbbef8eba509a5086f598c19467ca
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-08 23:45:30 +0700
+
+    test(api-a): record human audit and prepare expired-token fixture
+
+ api-tests/API-A/bundle.json                        |   783 +-
+ api-tests/API-A/human-audit-summary.json           |    52 +
+ api-tests/API-A/human-review.md                    |    93 +-
+ .../snapshots/after-human-audit-ai-cases.json      |  6434 ++++++++
+ .../API-A/snapshots/before-human-audit-bundle.json | 15701 +++++++++++++++++++
+ api-tests/API-A/student-feedback.json              |     6 +
+ api-tests/API-A/test-cases.json                    |   783 +-
+ api-tests/API-A/test-cases.md                      |   738 +-
+ evidence/api-a/expired-token-fixture.json          |    14 +
+ tools/prepare-expired-token.mjs                    |    36 +
+ 10 files changed, 23954 insertions(+), 686 deletions(-)
+
+commit 982bfedd93b8d1dbef0f1f41f710f7dad82b86b1
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-08 23:45:27 +0700
+
+    test(api-a): generate 42 AI profile cases with initial snapshots
+
+ api-tests/API-A/analysis.json                     |  8765 +++++++++++
+ api-tests/API-A/audit-log.md                      |     3 +
+ api-tests/API-A/bundle.json                       | 15701 ++++++++++++++++++++
+ api-tests/API-A/human-review.md                   |    50 +
+ api-tests/API-A/model-revisions.json              |    10 +
+ api-tests/API-A/review-report.md                  |     9 +
+ api-tests/API-A/snapshots/initial-test-cases.json |  4524 ++++++
+ api-tests/API-A/test-cases.json                   |  6005 ++++++++
+ api-tests/API-A/test-cases.md                     |  1690 +++
+ audit-evidence/phase-03-api-a-manifest.json       |   186 +
+ audit-evidence/phase-03-api-a-outputs.md          | 13272 +++++++++++++++++
+ 11 files changed, 50215 insertions(+)
+
+commit bfdb6e48e5241a56657196e443e9770a5f3cf41d
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-08 23:44:52 +0700
+
+    docs(api-a): analyze profile requirements and coverage obligations
+
+ api-tests/API-A/analysis.md                   |  17 +
+ api-tests/API-A/analysis/decision-table.md    |  16 +
+ api-tests/API-A/analysis/domain.md            |  12 +
+ api-tests/API-A/analysis/response-schema.md   |   7 +
+ api-tests/API-A/analysis/security.md          |  13 +
+ api-tests/API-A/analysis/state-transition.md  |  12 +
+ api-tests/API-A/configuration.json            |  25 +
+ api-tests/API-A/fixtures.md                   |  12 +
+ api-tests/API-A/gaps.json                     | 106 ++++
+ api-tests/API-A/obligations-initial.json      | 548 ++++++++++++++++++
+ api-tests/API-A/requirements.json             |  74 +++
+ api-tests/API-A/risks.json                    |  32 ++
+ api-tests/API-A/snapshots/analysis-stage.json | 775 ++++++++++++++++++++++++++
+ api-tests/API-A/sources.json                  |  20 +
+ 14 files changed, 1669 insertions(+)
+
+commit 1c5c084c7aa35dc0126d450fc4ba4d7a71d6db13
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-08 22:46:39 +0700
+
+    feat: complete API test generator design and integration checks
+
+ .../api-test-generator/references/contract.md      |    11 +-
+ .../references/review-and-export.md                |     2 +-
+ .../api-test-generator/references/workflow.md      |    10 +-
+ AI-Audit-Report.md                                 |    17 +-
+ README.md                                          |     6 +-
+ audit-evidence/conversation.jsonl                  |    32 +
+ audit-evidence/live-conversation.md                |   431 +
+ audit-evidence/phase-02-artifact-manifest.json     |   167 +
+ audit-evidence/phase-02-coverage-feedback.json     |     8 +
+ .../phase-02-coverage-update-manifest.json         |    12 +
+ audit-evidence/phase-02-coverage-update.md         |   166 +
+ audit-evidence/phase-02-diagram-correction.md      |   364 +
+ audit-evidence/phase-02-outputs.md                 | 11846 +++++++++++++++++++
+ audit-evidence/phase-02-skill-changes.diff         |    58 +
+ audit-evidence/sync-manifest.json                  |    29 +-
+ docs/HW06-PLAN.md                                  |   487 +-
+ docs/generator-pseudocode.md                       |    90 +
+ docs/phase-02-generator.md                         |    54 +
+ docs/progress.json                                 |    27 +-
+ docs/requirements-checklist.md                     |     8 +-
+ evidence/generator/integration-tests.txt           |    82 +
+ .../generator/skill-validation-first-attempt.json  |    38 +
+ evidence/generator/skill-validation.json           |    41 +
+ .../synthetic-label-publish/analysis.json          |  1944 +++
+ .../analysis/decision-table.md                     |   497 +
+ .../synthetic-label-publish/analysis/domain.md     |   622 +
+ .../analysis/response-schema.md                    |   244 +
+ .../synthetic-label-publish/analysis/security.md   |   242 +
+ .../analysis/state-transition.md                   |   357 +
+ .../generator/synthetic-label-publish/audit-log.md |     3 +
+ .../generator/synthetic-label-publish/bundle.json  |  3537 ++++++
+ .../synthetic-label-publish/coverage-matrix.md     |    23 +
+ .../synthetic-label-publish/manifest.json          |    94 +
+ .../synthetic-label-publish/review-report.md       |     7 +
+ .../snapshots/initial-test-cases.json              |  1088 ++
+ evidence/generator/synthetic-label-publish/spec.md |     9 +
+ .../synthetic-label-publish/test-cases.json        |  1150 ++
+ .../synthetic-label-publish/test-cases.md          |  1202 ++
+ .../unresolved-questions.md                        |     3 +
+ .../synthetic-label-publish/validation.json        |    31 +
+ package.json                                       |     8 +-
+ tools/test-generator-design.mjs                    |    85 +
+ tools/validate-generator-design.mjs                |    92 +
+ 43 files changed, 24959 insertions(+), 265 deletions(-)
+
+commit 0e2cc379135656ae72286c65c06f1698ba98393f
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-08 01:10:05 +0700
+
+    chore: establish isolated HW06 API testing environment
+
+ .agents/skills/ai-audit-log/SKILL.md               |   35 +
+ .agents/skills/ai-audit-log/references/format.md   |   40 +
+ .../skills/ai-audit-log/scripts/external_format.py |  270 ++
+ .../skills/ai-audit-log/scripts/legacy_format.py   |  293 ++
+ .agents/skills/ai-audit-log/scripts/sync_audit.py  |  136 +
+ .../skills/ai-audit-log/scripts/test_sync_audit.py |  162 +
+ .agents/skills/api-test-generator/SKILL.md         |   41 +
+ .../api-test-generator/references/contract.md      |   68 +
+ .../references/review-and-export.md                |   40 +
+ .../api-test-generator/references/workflow.md      |   54 +
+ .agents/skills/decision-table-testing/SKILL.md     |   37 +
+ .../decision-table-testing/references/method.md    |   27 +
+ .agents/skills/domain-testing/SKILL.md             |  106 +
+ .../domain-testing/references/boundary-rules.md    |  115 +
+ .../domain-testing/references/domain-types.md      |   77 +
+ .../domain-testing/references/report-template.md   |  215 ++
+ .../references/risk-based-testing.md               |   56 +
+ .agents/skills/response-schema-testing/SKILL.md    |   34 +
+ .../references/schema-rules.md                     |   26 +
+ .agents/skills/security-testing/SKILL.md           |   32 +
+ .../security-testing/references/analysis-guide.md  |   26 +
+ .agents/skills/state-transition-testing/SKILL.md   |   32 +
+ .../state-transition-testing/references/method.md  |   33 +
+ .gitattributes                                     |    2 +
+ .gitignore                                         |   14 +
+ .gitmodules                                        |    3 +
+ AGENTS.md                                          |    9 +
+ AI-Audit-Report.md                                 |  135 +
+ README.md                                          |  117 +-
+ audit-evidence/artifact-manifest.json              |   62 +
+ ...be89604e28b3ce872cb0970b3097deedd02df7701f8.png |  Bin 0 -> 58886 bytes
+ audit-evidence/checks.md                           |   64 +
+ audit-evidence/conversation-records.json           |   62 +
+ audit-evidence/conversation.jsonl                  |   90 +
+ audit-evidence/conversation.md                     |  406 ++
+ audit-evidence/live-conversation.md                | 2271 +++++++++++
+ audit-evidence/logger-artifact-manifest.json       |   37 +
+ audit-evidence/logger-outputs.md                   |  990 +++++
+ audit-evidence/logger-validation.json              |   27 +
+ audit-evidence/logger-validation.txt               |   21 +
+ audit-evidence/phase-00-artifact-manifest.json     |   38 +
+ audit-evidence/phase-00-commit.json                |   17 +
+ audit-evidence/phase-00-outputs.md                 |  911 +++++
+ audit-evidence/phase-00-reading-update.json        |   33 +
+ audit-evidence/phase-00-reading-update.md          |  265 ++
+ audit-evidence/phase-01-artifact-manifest.json     |  134 +
+ audit-evidence/phase-01-outputs.md                 | 4065 ++++++++++++++++++++
+ audit-evidence/postman-cli-check-manifest.json     |   52 +
+ audit-evidence/postman-cli-check-outputs.md        |  605 +++
+ audit-evidence/response-view-manifest.json         |   30 +
+ audit-evidence/response-view-outputs.md            |  474 +++
+ audit-evidence/skill-outputs.md                    |  540 +++
+ audit-evidence/student-review.json                 |   48 +
+ audit-evidence/student-review.md                   |   32 +
+ audit-evidence/sync-manifest.json                  |   76 +
+ audit-evidence/verdict-update.json                 |   20 +
+ docs/phase-00-scope.md                             |    4 +-
+ docs/phase-01-environment.md                       |  153 +
+ docs/progress.json                                 |  236 +-
+ docs/requirements-checklist.md                     |  130 +-
+ docs/sut-revision.json                             |  404 ++
+ eshop-sut                                          |    1 +
+ evidence/environment/delivery-check.json           |    9 +
+ evidence/environment/newman-smoke-console.txt      |   37 +
+ evidence/environment/newman-smoke.html             | 1253 ++++++
+ evidence/environment/newman-smoke.json             | 1537 ++++++++
+ evidence/environment/phase-01-command-results.json |  133 +
+ evidence/environment/phase-01-verification.json    |   97 +
+ evidence/environment/postman-cli-check.json        |   35 +
+ .../postman-cli-smoke/console.stderr.txt           |    2 +
+ .../postman-cli-smoke/console.stdout.txt           |    3 +
+ .../environment/postman-cli-smoke/execution.json   |   27 +
+ .../postman-cli-smoke/latest-execution.json        |   26 +
+ .../run-1796665706588/console.stderr.txt           |    0
+ .../run-1796665706588/console.stdout.txt           |   74 +
+ .../run-1796665706588/execution.json               |   25 +
+ .../run-1796665706588/response.body.json           |   58 +
+ .../run-1796665706588/response.capture.json        |   15 +
+ .../run-1796665706588/response.md                  |   77 +
+ evidence/environment/postman-desktop-check.json    |    7 +
+ evidence/environment/smoke-summary.json            |   16 +
+ package-lock.json                                  | 2395 ++++++++++++
+ package.json                                       |   24 +
+ resources/S05_Decision Table Testing.pdf           |  Bin 0 -> 606273 bytes
+ resources/S06.1_State Transition Tesing.pdf        |  Bin 0 -> 1614859 bytes
+ .../[AI-02] - FIT@HCMUS - AI Audit Report_Vn.md    |  102 +
+ test-diagram.excalidraw                            | 2219 +++++++++++
+ test-diagram.png                                   |  Bin 0 -> 222227 bytes
+ tools/api-environment.mjs                          |  232 ++
+ tools/environment-smoke.postman_collection.json    |   24 +
+ tools/postman-environment.template.json            |   14 +
+ tools/render-postman-cli-response.mjs              |   39 +
+ tools/run-postman-cli-smoke.mjs                    |   26 +
+ tools/verify-environment.mjs                       |   64 +
+ 94 files changed, 22882 insertions(+), 221 deletions(-)
+
+commit 729f896f7c8e43a1bb69b17db1c003e00aad330a
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-07 19:04:12 +0700
+
+    docs: finalize phase 0 scope and execution plan
+
+ README.md                      |  56 +++++++
+ docs/HW06-PLAN.md              | 236 ++++++++++++++++++++++++++++
+ docs/phase-00-review.json      |  25 +++
+ docs/phase-00-scope.md         |  93 +++++++++++
+ docs/progress.json             |  98 ++++++++++++
+ docs/requirements-checklist.md |  65 ++++++++
+ docs/sut-baseline.json         | 339 +++++++++++++++++++++++++++++++++++++++++
+ 7 files changed, 912 insertions(+)
+
+commit 70b2f6188bf7649ba368aabfe411bb4f8a96b2c3
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-05 18:28:33 +0700
+
+    first commit
+
+ 2026.HW06.API Testing_En.pdf | Bin 0 -> 455391 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
