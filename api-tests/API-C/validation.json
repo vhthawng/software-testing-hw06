@@ -1,0 +1,112 @@
+{
+  "initial": {
+    "errors": [],
+    "designed": {
+      "numerator": 33,
+      "denominator": 33,
+      "percent": 100
+    },
+    "requirementCoverage": [
+      {
+        "id": "C-AUTH",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "C-ADMIN-ROLE",
+        "status": "FULL"
+      },
+      {
+        "id": "C-NAME",
+        "status": "FULL"
+      },
+      {
+        "id": "C-PRICE",
+        "status": "FULL"
+      },
+      {
+        "id": "C-CATEGORY",
+        "status": "FULL"
+      },
+      {
+        "id": "C-ISOLATION",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "C-SEC-SQL",
+        "status": "FULL"
+      },
+      {
+        "id": "C-SEC-XSS-BOUNDARY",
+        "status": "UNCOVERED"
+      }
+    ],
+    "clarification": [
+      "dom:name_gap_probes",
+      "dom:price_gap_probes",
+      "dom:optional_fields_gap",
+      "dom:path_id_gap",
+      "sec:xss_api_boundary",
+      "rs:success_contract_gap",
+      "rs:error_contract_gap",
+      "rs:get_price_type_consistency"
+    ],
+    "executed": 0,
+    "verified": 0
+  },
+  "revised": {
+    "errors": [],
+    "designed": {
+      "numerator": 33,
+      "denominator": 33,
+      "percent": 100
+    },
+    "requirementCoverage": [
+      {
+        "id": "C-AUTH",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "C-ADMIN-ROLE",
+        "status": "FULL"
+      },
+      {
+        "id": "C-NAME",
+        "status": "FULL"
+      },
+      {
+        "id": "C-PRICE",
+        "status": "FULL"
+      },
+      {
+        "id": "C-CATEGORY",
+        "status": "FULL"
+      },
+      {
+        "id": "C-ISOLATION",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "C-SEC-SQL",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "C-SEC-XSS-BOUNDARY",
+        "status": "UNCOVERED"
+      }
+    ],
+    "clarification": [
+      "dom:name_gap_probes",
+      "dom:price_gap_probes",
+      "dom:optional_fields_gap",
+      "dom:path_id_gap",
+      "sec:xss_api_boundary",
+      "rs:success_contract_gap",
+      "rs:error_contract_gap",
+      "rs:get_price_type_consistency",
+      "sec:sql_parameterized_proof",
+      "st:update_after_delete"
+    ],
+    "executed": 0,
+    "verified": 0
+  }
+}
