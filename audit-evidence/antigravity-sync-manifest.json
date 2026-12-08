@@ -1,0 +1,41 @@
+{
+  "format": "antigravity-evidence-v1",
+  "conversation_id": "c04acbc6-2304-49a0-877b-aa15aac0ca14",
+  "source_transcript": "C:/Users/Admin/.gemini/antigravity/brain/c04acbc6-2304-49a0-877b-aa15aac0ca14/.system_generated/logs/transcript.jsonl",
+  "source_transcript_full": "C:/Users/Admin/.gemini/antigravity/brain/c04acbc6-2304-49a0-877b-aa15aac0ca14/.system_generated/logs/transcript_full.jsonl",
+  "timezone_offset_minutes": 420,
+  "paths": {
+    "report": "AI-Audit-Report.md",
+    "transcript": "audit-evidence/antigravity-conversation.jsonl",
+    "appendix": "audit-evidence/antigravity-conversation.md"
+  },
+  "selection": {
+    "rationale": "Phụ lục riêng cho phiên Antigravity nối tiếp sau chặng Codex (Giai đoạn 0 -> API-A). Giữ nguyên bộ log Codex lịch sử trong audit-evidence/conversation.jsonl và live-conversation.md; chỉ trích nguyên văn USER_REQUEST và PLANNER_RESPONSE content, không xuất reasoning hay tool scaffolding."
+  },
+  "turn_artifacts": {
+    "AG-T02": [
+      "A26"
+    ],
+    "AG-T06": [
+      "A27",
+      "A28"
+    ],
+    "AG-T07": [
+      "A29"
+    ]
+  },
+  "state": {
+    "artifact_count": 29,
+    "reviewed": 11,
+    "pending": 18,
+    "message_count": 25,
+    "user_message_count": 7,
+    "assistant_message_count": 18,
+    "turn_count": 7,
+    "unmapped_turn_count": 4,
+    "report_sha256": "8bd23208112c85202a596208e8d67f6b597bac9615a1a4c772aa5915715fcf30",
+    "transcript_sha256": "768e024fd80112ff610b3bfa1996ad8536a4909f08667e8c5c1a5aae9635033c",
+    "appendix_sha256": "a58318ad0b878065ccfba32d8334c24272de8a890ea379fb27ae64513bf4f20f",
+    "last_message_utc": "2026-12-08T21:02:15Z"
+  }
+}

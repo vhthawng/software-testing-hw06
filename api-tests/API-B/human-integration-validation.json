@@ -1,0 +1,127 @@
+{
+  "after_human_audit_and_extension": {
+    "errors": [],
+    "designed": {
+      "numerator": 46,
+      "denominator": 46,
+      "percent": 100
+    },
+    "requirementCoverage": [
+      {
+        "id": "B-AUTH",
+        "status": "FULL"
+      },
+      {
+        "id": "B-SERVER-TOTAL",
+        "status": "FULL"
+      },
+      {
+        "id": "B-CART-CLEAR",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "B-ORDER-INIT",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "B-STATE-VALID",
+        "status": "FULL"
+      },
+      {
+        "id": "B-STATE-GUARD",
+        "status": "FULL"
+      },
+      {
+        "id": "B-OWNERSHIP",
+        "status": "FULL"
+      },
+      {
+        "id": "B-SEC-JWT",
+        "status": "FULL"
+      },
+      {
+        "id": "B-SEC-ADMIN",
+        "status": "FULL"
+      },
+      {
+        "id": "B-SEC-SQL",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "B-SEC-XSS-BOUNDARY",
+        "status": "UNCOVERED"
+      }
+    ],
+    "clarification": [
+      "dom:total_presence_type_gap",
+      "dom:address_policy_gap",
+      "dom:empty_cart_gap",
+      "dom:cart_price_authority_gap",
+      "dt:r3_empty_match",
+      "sec:xss_api_boundary",
+      "st:cart_replay_empty_gap",
+      "st:ambig_admin_cancel_shipping",
+      "rs:success_contract_gap",
+      "rs:error_contract_gap",
+      "sec:sql_parameterized_proof",
+      "dom:shipping_address_persistence",
+      "st:concurrent_checkout_risk"
+    ],
+    "executed": 0,
+    "verified": 0
+  },
+  "ai_only_recalculated_against_expanded_obligations": {
+    "designed": {
+      "numerator": 42,
+      "denominator": 46,
+      "percent": 91.30434782608695
+    },
+    "requirementCoverage": [
+      {
+        "id": "B-AUTH",
+        "status": "FULL"
+      },
+      {
+        "id": "B-SERVER-TOTAL",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "B-CART-CLEAR",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "B-ORDER-INIT",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "B-STATE-VALID",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "B-STATE-GUARD",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "B-OWNERSHIP",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "B-SEC-JWT",
+        "status": "FULL"
+      },
+      {
+        "id": "B-SEC-ADMIN",
+        "status": "FULL"
+      },
+      {
+        "id": "B-SEC-SQL",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "B-SEC-XSS-BOUNDARY",
+        "status": "UNCOVERED"
+      }
+    ],
+    "note": "Đánh giá lại tập AI ban đầu trên bộ nghĩa vụ đã bổ sung theo nhận xét SV (thêm TR-05-ADMIN, shipping->pending, FR-07 cart merge, SC-COMBO-1) cho thấy AI ban đầu không đạt 100% mà chỉ phủ 42/46 nghĩa vụ khả thi (chưa kể thiếu assertions trên B-026, B-029, B-031, B-039–B-043)."
+  }
+}

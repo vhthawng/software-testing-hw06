@@ -1,0 +1,43 @@
+{
+  "api": "API-B",
+  "source_ref": "audit-evidence/antigravity-conversation.md#AG-T07",
+  "timestamp_local": "2026-12-09T03:59:24+07:00",
+  "cases": [
+    {
+      "id": "B-047",
+      "scenario": "Checkout sau khi thêm cùng một sản phẩm vào giỏ hai lần, mỗi lần qty=1.",
+      "expected_result": "Đơn hàng có quantity=2, tổng tiền bằng price × 2.",
+      "why_ai_missed": "Chỉ kiểm tra quantity=2 trực tiếp, chưa xét chuỗi thao tác FR-07."
+    },
+    {
+      "id": "B-048",
+      "scenario": "Checkout với địa chỉ giao hàng khác địa chỉ mặc định trong profile.",
+      "expected_result": "Đơn hàng lưu đúng địa chỉ được gửi khi checkout, không ghi đè địa chỉ mặc định.",
+      "why_ai_missed": "Tập trung vào tổng tiền, bỏ qua tính chính xác của địa chỉ giao hàng. Đây là kỳ vọng nghiệp vụ cần xác nhận."
+    },
+    {
+      "id": "B-049",
+      "scenario": "Gửi đồng thời hai request checkout trên cùng một giỏ hàng.",
+      "expected_result": "Không tạo hai đơn hàng từ cùng một giỏ ban đầu.",
+      "why_ai_missed": "Chỉ kiểm tra request tuần tự, chưa xét concurrency risk. Đây là risk-based oracle cần xác nhận."
+    },
+    {
+      "id": "B-050",
+      "scenario": "Checkout với token A khi giỏ A trống, giỏ B có sản phẩm và client gửi tổng tiền của B.",
+      "expected_result": "Không tạo đơn từ sản phẩm của B; giỏ B không thay đổi.",
+      "why_ai_missed": "Chưa kết hợp empty cart, price tampering và ownership isolation."
+    },
+    {
+      "id": "B-051",
+      "scenario": "Admin chuyển đơn từ confirmed → canceled.",
+      "expected_result": "Đơn chuyển sang canceled thành công.",
+      "why_ai_missed": "Chỉ kiểm tra User hủy ở confirmed, bỏ sót Admin trong sơ đồ FR-10."
+    },
+    {
+      "id": "B-052",
+      "scenario": "Admin chuyển đơn từ shipping → pending.",
+      "expected_result": "Request bị từ chối, trả lỗi phù hợp và trạng thái vẫn là shipping.",
+      "why_ai_missed": "Chỉ kiểm tra một số backward transitions, chưa bao phủ toàn bộ."
+    }
+  ]
+}

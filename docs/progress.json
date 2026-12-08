@@ -1,6 +1,6 @@
 {
   "current_phase": "3",
-  "phase_status": "API_A_COMPLETE_READY_FOR_API_B",
+  "phase_status": "API_B_AUDIT_EXTENSION_RECORDED",
   "student": {
     "name": "Võ Hữu Thắng",
     "student_id": "23120355",
@@ -63,7 +63,7 @@
     "api_calls_made": true,
     "dependencies_installed": true,
     "sut_seeded_or_reset": true,
-    "test_cases_generated": 42,
+    "test_cases_generated": 88,
     "test_cases_executed": 48,
     "ci_runs": 3,
     "original_sut_seeded_or_reset": false,
@@ -73,7 +73,7 @@
     "0": "COMMITTED_ON_ORIGIN",
     "1": "COMPLETED",
     "2": "COMPLETED",
-    "3": "API_A_COMPLETE_READY_FOR_API_B",
+    "3": "API_B_AUDIT_EXTENSION_RECORDED",
     "4": "NOT_STARTED",
     "5": "NOT_STARTED",
     "final_submission": "NOT_STARTED"
@@ -201,7 +201,26 @@
       "bug_report": "docs/API-A-EXECUTION-REPORT.md"
     },
     "API-B": {
-      "status": "NOT_STARTED"
+      "status": "AUDIT_EXTENSION_RECORDED",
+      "analysis": "DONE",
+      "generation": "DONE",
+      "ai_cases": 46,
+      "human_cases": 6,
+      "total_cases": 52,
+      "ready": 32,
+      "needs_clarification": 20,
+      "blocked": 0,
+      "human_audit": "DONE_WITH_26_INCOMPLETE",
+      "human_audit_counts": {
+        "VALID": 20,
+        "INVALID": 0,
+        "INCOMPLETE": 26
+      },
+      "human_extension": "DONE_6_HUMAN_CASES",
+      "execution_eligible_without_reaudit": 24,
+      "execution": "NOT_STARTED",
+      "commits": "NOT_COMMITTED",
+      "handover": "docs/phase-03-api-b-handover.md"
     },
     "API-C": {
       "status": "NOT_STARTED"

@@ -1,0 +1,926 @@
+[
+  {
+    "id": "B-047",
+    "title": "Checkout sau khi thêm cùng một sản phẩm vào giỏ hai lần, mỗi lần qty=1 (FR-07 + FR-08)",
+    "operation_ids": [
+      "API-B"
+    ],
+    "design_basis": "SPEC",
+    "requirement_ids": [
+      "B-SERVER-TOTAL",
+      "B-CART-CLEAR",
+      "B-ORDER-INIT"
+    ],
+    "risk_ids": [
+      "R-B-01",
+      "R-B-02"
+    ],
+    "techniques": [
+      "domain",
+      "state-transition"
+    ],
+    "coverage_ids": [
+      "dom:cart_add_same_item_twice"
+    ],
+    "candidate_ids": [
+      "B-047-HUMAN"
+    ],
+    "validity": "VALID",
+    "preconditions": [
+      "Actor A độc lập (role=user), lấy P1 (giá p1) từ GET /api/products; chụp snapshot giỏ hàng & đơn hàng trước attempt."
+    ],
+    "data": {
+      "actor": "A",
+      "addCalls": [
+        {
+          "product": "P1",
+          "quantity": 1
+        },
+        {
+          "product": "P1",
+          "quantity": 1
+        }
+      ],
+      "body": {
+        "total_amount": "{{p1 * 2}}",
+        "shipping_address": "123 Lê Lợi, Q1, TP.HCM"
+      }
+    },
+    "steps": [
+      {
+        "id": "B-047-add1",
+        "order": 1,
+        "method": "POST",
+        "path": "/api/cart",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "id": "{{P1.id}}",
+          "name": "{{P1.name}}",
+          "price": "{{p1}}",
+          "quantity": 1
+        }
+      },
+      {
+        "id": "B-047-add2",
+        "order": 2,
+        "method": "POST",
+        "path": "/api/cart",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "id": "{{P1.id}}",
+          "name": "{{P1.name}}",
+          "price": "{{p1}}",
+          "quantity": 1
+        }
+      },
+      {
+        "id": "B-047-cart-before",
+        "order": 3,
+        "method": "GET",
+        "path": "/api/cart",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Xác nhận giỏ gộp thành 1 dòng với quantity=2 theo FR-07."
+      },
+      {
+        "id": "B-047-checkout",
+        "order": 4,
+        "method": "POST",
+        "path": "/api/checkout",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "total_amount": "{{p1 * 2}}",
+          "shipping_address": "123 Lê Lợi, Q1, TP.HCM"
+        }
+      },
+      {
+        "id": "B-047-order",
+        "order": 5,
+        "method": "GET",
+        "path": "/api/orders/{{order.id}}",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Xác nhận đơn hàng có quantity=2 và total_amount == p1 * 2."
+      },
+      {
+        "id": "B-047-cart-after",
+        "order": 6,
+        "method": "GET",
+        "path": "/api/cart",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Xác nhận giỏ hàng rỗng sau checkout."
+      }
+    ],
+    "assertions": [
+      {
+        "id": "B-047-AS1",
+        "step_id": "B-047-cart-before",
+        "predicate": "Thêm cùng P1 hai lần gộp thành 1 dòng quantity=2 trong giỏ (FR-07).",
+        "expected": {
+          "cart_line_count": 1,
+          "item_quantity": 2
+        },
+        "observation": "Snapshot trước checkout.",
+        "oracle_ids": [
+          "OR-B-CART-MERGE"
+        ],
+        "coverage_ids": [
+          "dom:cart_add_same_item_twice"
+        ]
+      },
+      {
+        "id": "B-047-AS2",
+        "step_id": "B-047-order",
+        "predicate": "Đơn hàng tạo ra có quantity=2 và total_amount == p1 * 2.",
+        "expected": {
+          "item_quantity": 2,
+          "total_amount": "{{p1 * 2}}",
+          "status": "pending"
+        },
+        "observation": "FR-07 + FR-08.",
+        "oracle_ids": [
+          "OR-B-CART-MERGE"
+        ],
+        "coverage_ids": [
+          "dom:cart_add_same_item_twice"
+        ]
+      },
+      {
+        "id": "B-047-AS3",
+        "step_id": "B-047-cart-after",
+        "predicate": "Giỏ hàng A rỗng sau checkout.",
+        "expected": {
+          "cart_item_count": 0
+        },
+        "observation": "FR-08.",
+        "oracle_ids": [
+          "OR-B-CART-MERGE"
+        ],
+        "coverage_ids": [
+          "dom:cart_add_same_item_twice"
+        ]
+      }
+    ],
+    "cleanup": [
+      "Dùng actor A/B disposable độc lập cho mỗi case; chụp snapshot trước/sau."
+    ],
+    "readiness": "READY",
+    "gap_ids": [],
+    "ai_review_status": "AI_REVIEW_PASSED",
+    "review_finding_ids": [],
+    "origin": "HUMAN",
+    "human_review": {
+      "verdict": null,
+      "reason": null,
+      "correction": null,
+      "source_ref": null
+    },
+    "revision_history": [
+      {
+        "version": 1,
+        "author": "HUMAN",
+        "source_ref": "audit-evidence/antigravity-conversation.md#AG-T07",
+        "reason": "Case tự bổ sung bởi sinh viên theo §6.3 (human extension); AI định dạng và tích hợp.",
+        "changed_fields": [
+          "initial_human_extension"
+        ]
+      }
+    ],
+    "actual": null,
+    "execution_status": "Not Run",
+    "evidence": [],
+    "bug_links": []
+  },
+  {
+    "id": "B-048",
+    "title": "Checkout với địa chỉ giao hàng khác địa chỉ mặc định trong profile",
+    "operation_ids": [
+      "API-B"
+    ],
+    "design_basis": "SPEC+RISK",
+    "requirement_ids": [
+      "B-ORDER-INIT"
+    ],
+    "risk_ids": [
+      "R-B-05"
+    ],
+    "techniques": [
+      "domain"
+    ],
+    "coverage_ids": [
+      "dom:shipping_address_persistence"
+    ],
+    "candidate_ids": [
+      "B-048-HUMAN"
+    ],
+    "validity": "VALID",
+    "preconditions": [
+      "Actor A độc lập; thiết lập hồ sơ mặc định shipping_address = \"Địa chỉ mặc định Profile A\" qua PUT /api/users/me + GET xác nhận; nạp P1 qty=1 vào giỏ A."
+    ],
+    "data": {
+      "actor": "A",
+      "profile_address": "Địa chỉ mặc định Profile A",
+      "body": {
+        "total_amount": "{{cartTotal}}",
+        "shipping_address": "789 Điện Biên Phủ, Q3, TP.HCM (Đơn riêng)"
+      }
+    },
+    "steps": [
+      {
+        "id": "B-048-setup",
+        "order": 1,
+        "action": "Cập nhật profile A có shipping_address mặc định, GET /api/users/me xác nhận baseline và nạp P1 qty=1 vào giỏ A."
+      },
+      {
+        "id": "B-048-checkout",
+        "order": 2,
+        "method": "POST",
+        "path": "/api/checkout",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "total_amount": "{{cartTotal}}",
+          "shipping_address": "789 Điện Biên Phủ, Q3, TP.HCM (Đơn riêng)"
+        }
+      },
+      {
+        "id": "B-048-order",
+        "order": 3,
+        "method": "GET",
+        "path": "/api/orders/{{order.id}}",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Kiểm tra shipping_address lưu trên đơn hàng."
+      },
+      {
+        "id": "B-048-profile",
+        "order": 4,
+        "method": "GET",
+        "path": "/api/users/me",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Kiểm tra địa chỉ mặc định trong hồ sơ A không bị ghi đè."
+      }
+    ],
+    "assertions": [
+      {
+        "id": "B-048-AS1",
+        "step_id": "B-048-order",
+        "predicate": "Đơn hàng lưu chính xác địa chỉ giao hàng được gửi trong request checkout.",
+        "expected": {
+          "shipping_address": "789 Điện Biên Phủ, Q3, TP.HCM (Đơn riêng)"
+        },
+        "observation": "Kỳ vọng nghiệp vụ suy diễn cần xác nhận (GAP-B-13).",
+        "oracle_ids": [
+          "OR-B-SHIPPING-ADDR-DERIVED"
+        ],
+        "coverage_ids": [
+          "dom:shipping_address_persistence"
+        ]
+      },
+      {
+        "id": "B-048-AS2",
+        "step_id": "B-048-profile",
+        "predicate": "Địa chỉ giao hàng mặc định trong hồ sơ A vẫn giữ nguyên không bị ghi đè.",
+        "expected": {
+          "shipping_address": "Địa chỉ mặc định Profile A"
+        },
+        "observation": "GAP-B-13.",
+        "oracle_ids": [
+          "OR-B-SHIPPING-ADDR-DERIVED"
+        ],
+        "coverage_ids": [
+          "dom:shipping_address_persistence"
+        ]
+      }
+    ],
+    "cleanup": [
+      "Dùng actor A/B disposable độc lập cho mỗi case; chụp snapshot trước/sau."
+    ],
+    "readiness": "NEEDS_CLARIFICATION",
+    "gap_ids": [
+      "GAP-B-13"
+    ],
+    "ai_review_status": "NEEDS_CLARIFICATION",
+    "review_finding_ids": [],
+    "origin": "HUMAN",
+    "human_review": {
+      "verdict": null,
+      "reason": null,
+      "correction": null,
+      "source_ref": null
+    },
+    "revision_history": [
+      {
+        "version": 1,
+        "author": "HUMAN",
+        "source_ref": "audit-evidence/antigravity-conversation.md#AG-T07",
+        "reason": "Case tự bổ sung bởi sinh viên theo §6.3 (human extension); AI định dạng và tích hợp.",
+        "changed_fields": [
+          "initial_human_extension"
+        ]
+      }
+    ],
+    "actual": null,
+    "execution_status": "Not Run",
+    "evidence": [],
+    "bug_links": []
+  },
+  {
+    "id": "B-049",
+    "title": "Gửi đồng thời hai request checkout trên cùng một giỏ hàng (concurrency risk)",
+    "operation_ids": [
+      "API-B"
+    ],
+    "design_basis": "RISK",
+    "requirement_ids": [
+      "B-CART-CLEAR"
+    ],
+    "risk_ids": [
+      "R-B-02",
+      "R-B-03"
+    ],
+    "techniques": [
+      "state-transition"
+    ],
+    "coverage_ids": [
+      "st:concurrent_checkout_risk"
+    ],
+    "candidate_ids": [
+      "B-049-HUMAN"
+    ],
+    "validity": "INVALID",
+    "preconditions": [
+      "Actor A độc lập; nạp P1 qty=1 vào giỏ A; chụp snapshot số đơn trước attempt = N0."
+    ],
+    "data": {
+      "actor": "A",
+      "concurrency": 2,
+      "body": {
+        "total_amount": "{{cartTotal}}",
+        "shipping_address": "123 Lê Lợi, Q1, TP.HCM"
+      }
+    },
+    "steps": [
+      {
+        "id": "B-049-setup",
+        "order": 1,
+        "action": "Đăng nhập A, nạp P1 qty=1 vào giỏ A, chụp snapshot số đơn ban đầu."
+      },
+      {
+        "id": "B-049-concurrent",
+        "order": 2,
+        "method": "POST",
+        "path": "/api/checkout",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "total_amount": "{{cartTotal}}",
+          "shipping_address": "123 Lê Lợi, Q1, TP.HCM"
+        },
+        "action": "Bắn đồng thời 2 request POST /api/checkout song song (Promise.all) trên cùng giỏ A với X-Student-Id: 23120355."
+      },
+      {
+        "id": "B-049-orders",
+        "order": 3,
+        "method": "GET",
+        "path": "/api/orders/my-orders",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Đếm số đơn mới phát sinh sau 2 request đồng thời."
+      },
+      {
+        "id": "B-049-cart",
+        "order": 4,
+        "method": "GET",
+        "path": "/api/cart",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Kiểm tra giỏ hàng A rỗng."
+      }
+    ],
+    "assertions": [
+      {
+        "id": "B-049-AS1",
+        "step_id": "B-049-orders",
+        "predicate": "Không tạo 2 đơn hàng từ cùng một giỏ hàng ban đầu (số đơn mới <= 1).",
+        "expected": {
+          "max_new_order_count_delta": 1
+        },
+        "observation": "Risk-based oracle cần xác nhận (GAP-B-14).",
+        "oracle_ids": [
+          "OR-B-CONCURRENCY-RISK"
+        ],
+        "coverage_ids": [
+          "st:concurrent_checkout_risk"
+        ]
+      },
+      {
+        "id": "B-049-AS2",
+        "step_id": "B-049-cart",
+        "predicate": "Giỏ hàng A rỗng sau khi 1 request thành công.",
+        "expected": {
+          "cart_item_count": 0
+        },
+        "observation": "Ghi nhận response cả 2 request đồng thời.",
+        "oracle_ids": [
+          "OR-B-CONCURRENCY-RISK"
+        ],
+        "coverage_ids": [
+          "st:concurrent_checkout_risk"
+        ]
+      }
+    ],
+    "cleanup": [
+      "Dùng actor A/B disposable độc lập cho mỗi case; chụp snapshot trước/sau."
+    ],
+    "readiness": "NEEDS_CLARIFICATION",
+    "gap_ids": [
+      "GAP-B-14"
+    ],
+    "ai_review_status": "NEEDS_CLARIFICATION",
+    "review_finding_ids": [],
+    "origin": "HUMAN",
+    "human_review": {
+      "verdict": null,
+      "reason": null,
+      "correction": null,
+      "source_ref": null
+    },
+    "revision_history": [
+      {
+        "version": 1,
+        "author": "HUMAN",
+        "source_ref": "audit-evidence/antigravity-conversation.md#AG-T07",
+        "reason": "Case tự bổ sung bởi sinh viên theo §6.3 (human extension); AI định dạng và tích hợp.",
+        "changed_fields": [
+          "initial_human_extension"
+        ]
+      }
+    ],
+    "actual": null,
+    "execution_status": "Not Run",
+    "evidence": [],
+    "bug_links": []
+  },
+  {
+    "id": "B-050",
+    "title": "Checkout với token A khi giỏ A trống, giỏ B có sản phẩm và client gửi tổng tiền của B",
+    "operation_ids": [
+      "API-B"
+    ],
+    "design_basis": "SPEC+RISK",
+    "requirement_ids": [
+      "B-SERVER-TOTAL",
+      "B-OWNERSHIP"
+    ],
+    "risk_ids": [
+      "R-B-01",
+      "R-B-02",
+      "R-B-03"
+    ],
+    "techniques": [
+      "security",
+      "decision-table"
+    ],
+    "coverage_ids": [
+      "sec:empty_cart_cross_owner_tamper"
+    ],
+    "candidate_ids": [
+      "B-050-HUMAN"
+    ],
+    "validity": "INVALID",
+    "preconditions": [
+      "Actor A và B độc lập; giỏ A rỗng; giỏ B có P2 qty=1 (cartTotalB = p2); chụp snapshot đơn hàng & giỏ hàng của cả A và B."
+    ],
+    "data": {
+      "actor": "A",
+      "cartA": [],
+      "cartB": [
+        {
+          "product": "P2",
+          "quantity": 1
+        }
+      ],
+      "body": {
+        "total_amount": "{{cartTotalB}}",
+        "shipping_address": "Địa chỉ A"
+      }
+    },
+    "steps": [
+      {
+        "id": "B-050-setup",
+        "order": 1,
+        "action": "Đăng nhập A (giỏ rỗng) và B (nạp P2 qty=1, cartTotalB = p2); chụp snapshot giỏ B và đơn hàng A/B."
+      },
+      {
+        "id": "B-050-checkout",
+        "order": 2,
+        "method": "POST",
+        "path": "/api/checkout",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "total_amount": "{{cartTotalB}}",
+          "shipping_address": "Địa chỉ A"
+        }
+      },
+      {
+        "id": "B-050-ordersA",
+        "order": 3,
+        "method": "GET",
+        "path": "/api/orders/my-orders",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Kiểm tra A không tạo được đơn mang sản phẩm/tổng tiền của B."
+      },
+      {
+        "id": "B-050-ordersB",
+        "order": 4,
+        "method": "GET",
+        "path": "/api/orders/my-orders",
+        "auth": "B",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Kiểm tra B không phát sinh đơn mới."
+      },
+      {
+        "id": "B-050-cartB",
+        "order": 5,
+        "method": "GET",
+        "path": "/api/cart",
+        "auth": "B",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "So sánh product ID, quantity, price của giỏ B trước/sau."
+      }
+    ],
+    "assertions": [
+      {
+        "id": "B-050-AS1",
+        "step_id": "B-050-ordersA",
+        "predicate": "Không tạo đơn hàng cho A mang total_amount == cartTotalB hoặc chứa sản phẩm của B.",
+        "expected": {
+          "forbidden_persisted_total": "{{cartTotalB}}",
+          "contains_actorB_items": false
+        },
+        "observation": "Kết hợp empty cart + price tampering + ownership.",
+        "oracle_ids": [
+          "OR-B-SERVER-TOTAL",
+          "OR-B-OWNERSHIP"
+        ],
+        "coverage_ids": [
+          "sec:empty_cart_cross_owner_tamper"
+        ]
+      },
+      {
+        "id": "B-050-AS2",
+        "step_id": "B-050-ordersB",
+        "predicate": "Không phát sinh đơn hàng mới cho B.",
+        "expected": {
+          "actorB_new_order_count_delta": 0
+        },
+        "observation": "FR-11.",
+        "oracle_ids": [
+          "OR-B-OWNERSHIP"
+        ],
+        "coverage_ids": [
+          "sec:empty_cart_cross_owner_tamper"
+        ]
+      },
+      {
+        "id": "B-050-AS3",
+        "step_id": "B-050-cartB",
+        "predicate": "Giỏ hàng của B giữ nguyên chính xác product ID, quantity, price.",
+        "expected": {
+          "actorB_cart_exact_match_before_after": [
+            "product_id",
+            "quantity",
+            "price"
+          ]
+        },
+        "observation": "Cô lập giỏ hàng.",
+        "oracle_ids": [
+          "OR-B-OWNERSHIP"
+        ],
+        "coverage_ids": [
+          "sec:empty_cart_cross_owner_tamper"
+        ]
+      }
+    ],
+    "cleanup": [
+      "Dùng actor A/B disposable độc lập cho mỗi case; chụp snapshot trước/sau."
+    ],
+    "readiness": "READY",
+    "gap_ids": [
+      "GAP-B-02",
+      "GAP-B-03"
+    ],
+    "ai_review_status": "AI_REVIEW_PASSED",
+    "review_finding_ids": [],
+    "origin": "HUMAN",
+    "human_review": {
+      "verdict": null,
+      "reason": null,
+      "correction": null,
+      "source_ref": null
+    },
+    "revision_history": [
+      {
+        "version": 1,
+        "author": "HUMAN",
+        "source_ref": "audit-evidence/antigravity-conversation.md#AG-T07",
+        "reason": "Case tự bổ sung bởi sinh viên theo §6.3 (human extension); AI định dạng và tích hợp.",
+        "changed_fields": [
+          "initial_human_extension"
+        ]
+      }
+    ],
+    "actual": null,
+    "execution_status": "Not Run",
+    "evidence": [],
+    "bug_links": []
+  },
+  {
+    "id": "B-051",
+    "title": "FR-10 Valid transition: Admin chuyển đơn từ confirmed → canceled (TR-05-ADMIN)",
+    "operation_ids": [
+      "API-B",
+      "PUT /api/admin/orders/:id/status"
+    ],
+    "design_basis": "SPEC",
+    "requirement_ids": [
+      "B-STATE-VALID"
+    ],
+    "risk_ids": [
+      "R-B-08"
+    ],
+    "techniques": [
+      "state-transition"
+    ],
+    "coverage_ids": [
+      "st:tr_confirmed_canceled_admin"
+    ],
+    "candidate_ids": [
+      "B-051-HUMAN"
+    ],
+    "validity": "VALID",
+    "preconditions": [
+      "Actor A độc lập checkout tạo đơn pending; Admin xác nhận đơn sang confirmed và GET xác nhận status=confirmed."
+    ],
+    "data": {
+      "actorA": "A",
+      "actorAdmin": "ADMIN",
+      "body": {
+        "status": "canceled"
+      }
+    },
+    "steps": [
+      {
+        "id": "B-051-setup",
+        "order": 1,
+        "action": "Actor A checkout tạo đơn mới (pending), Admin chuyển sang confirmed; GET xác nhận status=confirmed."
+      },
+      {
+        "id": "B-051-cancel",
+        "order": 2,
+        "method": "PUT",
+        "path": "/api/admin/orders/{{order.id}}/status",
+        "auth": "ADMIN",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "status": "canceled"
+        }
+      },
+      {
+        "id": "B-051-verify",
+        "order": 3,
+        "method": "GET",
+        "path": "/api/orders/{{order.id}}",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Xác nhận trạng thái đơn chuyển sang canceled."
+      }
+    ],
+    "assertions": [
+      {
+        "id": "B-051-AS1",
+        "step_id": "B-051-verify",
+        "predicate": "Admin chuyển đơn từ confirmed sang canceled thành công.",
+        "expected": {
+          "status": "canceled"
+        },
+        "observation": "TR-05-ADMIN theo sơ đồ FR-10.",
+        "oracle_ids": [
+          "OR-B-STATE-VALID"
+        ],
+        "coverage_ids": [
+          "st:tr_confirmed_canceled_admin"
+        ]
+      }
+    ],
+    "cleanup": [
+      "Dùng actor A/B disposable độc lập cho mỗi case; chụp snapshot trước/sau."
+    ],
+    "readiness": "READY",
+    "gap_ids": [],
+    "ai_review_status": "AI_REVIEW_PASSED",
+    "review_finding_ids": [],
+    "origin": "HUMAN",
+    "human_review": {
+      "verdict": null,
+      "reason": null,
+      "correction": null,
+      "source_ref": null
+    },
+    "revision_history": [
+      {
+        "version": 1,
+        "author": "HUMAN",
+        "source_ref": "audit-evidence/antigravity-conversation.md#AG-T07",
+        "reason": "Case tự bổ sung bởi sinh viên theo §6.3 (human extension); AI định dạng và tích hợp.",
+        "changed_fields": [
+          "initial_human_extension"
+        ]
+      }
+    ],
+    "actual": null,
+    "execution_status": "Not Run",
+    "evidence": [],
+    "bug_links": []
+  },
+  {
+    "id": "B-052",
+    "title": "FR-10 Cấm đi ngược trạng thái: Admin chuyển đơn từ shipping → pending (INV-04-BACK-S2P)",
+    "operation_ids": [
+      "API-B",
+      "PUT /api/admin/orders/:id/status"
+    ],
+    "design_basis": "SPEC+RISK",
+    "requirement_ids": [
+      "B-STATE-GUARD"
+    ],
+    "risk_ids": [
+      "R-B-08"
+    ],
+    "techniques": [
+      "state-transition"
+    ],
+    "coverage_ids": [
+      "st:inv_backward_shipping_pending"
+    ],
+    "candidate_ids": [
+      "B-052-HUMAN"
+    ],
+    "validity": "INVALID",
+    "preconditions": [
+      "Đơn độc lập đạt trạng thái shipping qua chuỗi hợp lệ pending → confirmed → shipping; GET xác nhận status=shipping."
+    ],
+    "data": {
+      "actorA": "A",
+      "actorAdmin": "ADMIN",
+      "body": {
+        "status": "pending"
+      }
+    },
+    "steps": [
+      {
+        "id": "B-052-setup",
+        "order": 1,
+        "action": "Setup đơn độc lập ở trạng thái shipping; GET xác nhận status=shipping."
+      },
+      {
+        "id": "B-052-attempt",
+        "order": 2,
+        "method": "PUT",
+        "path": "/api/admin/orders/{{order.id}}/status",
+        "auth": "ADMIN",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "status": "pending"
+        }
+      },
+      {
+        "id": "B-052-verify",
+        "order": 3,
+        "method": "GET",
+        "path": "/api/orders/{{order.id}}",
+        "auth": "A",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Xác nhận trạng thái giữ nguyên shipping."
+      }
+    ],
+    "assertions": [
+      {
+        "id": "B-052-AS1",
+        "step_id": "B-052-attempt",
+        "predicate": "Attempt shipping→pending bị từ chối bằng lỗi client hợp lệ (4xx, không 2xx/5xx) kèm thông báo lỗi phù hợp theo FR-10.",
+        "expected": {
+          "status_4xx_not_5xx": true,
+          "has_error_message": true
+        },
+        "observation": "FR-10.",
+        "oracle_ids": [
+          "OR-B-STATE-INVALID"
+        ],
+        "coverage_ids": [
+          "st:inv_backward_shipping_pending"
+        ]
+      },
+      {
+        "id": "B-052-AS2",
+        "step_id": "B-052-verify",
+        "predicate": "Trạng thái đơn hàng giữ nguyên shipping.",
+        "expected": {
+          "status": "shipping"
+        },
+        "observation": "State persistence check.",
+        "oracle_ids": [
+          "OR-B-STATE-INVALID"
+        ],
+        "coverage_ids": [
+          "st:inv_backward_shipping_pending"
+        ]
+      }
+    ],
+    "cleanup": [
+      "Dùng actor A/B disposable độc lập cho mỗi case; chụp snapshot trước/sau."
+    ],
+    "readiness": "READY",
+    "gap_ids": [],
+    "ai_review_status": "AI_REVIEW_PASSED",
+    "review_finding_ids": [],
+    "origin": "HUMAN",
+    "human_review": {
+      "verdict": null,
+      "reason": null,
+      "correction": null,
+      "source_ref": null
+    },
+    "revision_history": [
+      {
+        "version": 1,
+        "author": "HUMAN",
+        "source_ref": "audit-evidence/antigravity-conversation.md#AG-T07",
+        "reason": "Case tự bổ sung bởi sinh viên theo §6.3 (human extension); AI định dạng và tích hợp.",
+        "changed_fields": [
+          "initial_human_extension"
+        ]
+      }
+    ],
+    "actual": null,
+    "execution_status": "Not Run",
+    "evidence": [],
+    "bug_links": []
+  }
+]
