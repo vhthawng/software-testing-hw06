@@ -1,0 +1,5564 @@
+{
+  "info": {
+    "name": "HW06 API-B — isolated folder execution (52 cases)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({key:'X-Student-Id',value:pm.environment.get('studentId')});",
+          "console.log('X-Student-Id:',pm.request.headers.get('X-Student-Id'));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "B-001",
+      "item": [
+        {
+          "name": "B-001-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-001-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-001 B-001-AS1 order created with server total and pending status', () => {\n            const orders = pm.response.json();\n            const before = Number(pm.environment.get('ordersBeforeA') || 0);\n            pm.expect(orders.length - before, 'new order delta').to.eql(1);\n            pm.expect(orders[0].total_amount, 'total_amount').to.eql(100000);\n            pm.expect(orders[0].status, 'status').to.eql('pending');\n          });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-001-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-001 B-001-AS2 cart cleared after checkout', () => {\n            pm.expect(pm.response.json().length, 'cart length').to.eql(0);\n          });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-002",
+      "item": [
+        {
+          "name": "B-002-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-002-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-002 B-002-AS1 order created with server total and pending status', () => {\n            const orders = pm.response.json();\n            const before = Number(pm.environment.get('ordersBeforeA') || 0);\n            pm.expect(orders.length - before, 'new order delta').to.eql(1);\n            pm.expect(orders[0].total_amount, 'total_amount').to.eql(100000);\n            pm.expect(orders[0].status, 'status').to.eql('pending');\n          });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-002-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-002 B-002-AS2 cart cleared after checkout', () => {\n            pm.expect(pm.response.json().length, 'cart length').to.eql(0);\n          });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-003",
+      "item": [
+        {
+          "name": "B-003-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-003-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-003 B-003-AS1 order created with server total and pending status', () => {\n            const orders = pm.response.json();\n            const before = Number(pm.environment.get('ordersBeforeA') || 0);\n            pm.expect(orders.length - before, 'new order delta').to.eql(1);\n            pm.expect(orders[0].total_amount, 'total_amount').to.eql(100000);\n            pm.expect(orders[0].status, 'status').to.eql('pending');\n          });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-003-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-003 B-003-AS2 cart cleared after checkout', () => {\n            pm.expect(pm.response.json().length, 'cart length').to.eql(0);\n          });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-004",
+      "item": [
+        {
+          "name": "B-004-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":99999,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-004-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-004 B-004-AS1 server-calculated total invariant\", () => {\n      const orders = pm.response.json();\n      const beforeCount = Number(pm.environment.get('ordersBeforeA') || 0);\n      const created = orders.length - beforeCount;\n      pm.environment.set('createdDeltaA', String(created));\n      if (created > 0) {\n        const latest = orders[0];\n        pm.expect(latest.total_amount, 'Must NOT persist client tampered total').to.not.eql(99999);\n        pm.expect(latest.total_amount, 'Persisted total must equal server-calculated cartTotal').to.eql(100000);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-004-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-004 B-004-AS2 cart consistency\", () => {\n      const cart = pm.response.json();\n      const created = Number(pm.environment.get('createdDeltaA') || 0);\n      if (created > 0) {\n        pm.expect(cart.length, 'Cart must be cleared after order creation').to.eql(0);\n      } else {\n        pm.expect(cart.length, 'Cart must be preserved if checkout rejected').to.eql(1);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-005",
+      "item": [
+        {
+          "name": "B-005-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100001,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-005-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-005 B-005-AS1 server-calculated total invariant\", () => {\n      const orders = pm.response.json();\n      const beforeCount = Number(pm.environment.get('ordersBeforeA') || 0);\n      const created = orders.length - beforeCount;\n      pm.environment.set('createdDeltaA', String(created));\n      if (created > 0) {\n        const latest = orders[0];\n        pm.expect(latest.total_amount, 'Must NOT persist client tampered total').to.not.eql(100001);\n        pm.expect(latest.total_amount, 'Persisted total must equal server-calculated cartTotal').to.eql(100000);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-005-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-005 B-005-AS2 cart consistency\", () => {\n      const cart = pm.response.json();\n      const created = Number(pm.environment.get('createdDeltaA') || 0);\n      if (created > 0) {\n        pm.expect(cart.length, 'Cart must be cleared after order creation').to.eql(0);\n      } else {\n        pm.expect(cart.length, 'Cart must be preserved if checkout rejected').to.eql(1);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-006",
+      "item": [
+        {
+          "name": "B-006-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":0,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-006-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-006 B-006-AS1 server-calculated total invariant\", () => {\n      const orders = pm.response.json();\n      const beforeCount = Number(pm.environment.get('ordersBeforeA') || 0);\n      const created = orders.length - beforeCount;\n      pm.environment.set('createdDeltaA', String(created));\n      if (created > 0) {\n        const latest = orders[0];\n        pm.expect(latest.total_amount, 'Must NOT persist client tampered total').to.not.eql(0);\n        pm.expect(latest.total_amount, 'Persisted total must equal server-calculated cartTotal').to.eql(100000);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-006-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-006 B-006-AS2 cart consistency\", () => {\n      const cart = pm.response.json();\n      const created = Number(pm.environment.get('createdDeltaA') || 0);\n      if (created > 0) {\n        pm.expect(cart.length, 'Cart must be cleared after order creation').to.eql(0);\n      } else {\n        pm.expect(cart.length, 'Cart must be preserved if checkout rejected').to.eql(1);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-007",
+      "item": [
+        {
+          "name": "B-007-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":-1000,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-007-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-007 B-007-AS1 server-calculated total invariant\", () => {\n      const orders = pm.response.json();\n      const beforeCount = Number(pm.environment.get('ordersBeforeA') || 0);\n      const created = orders.length - beforeCount;\n      pm.environment.set('createdDeltaA', String(created));\n      if (created > 0) {\n        const latest = orders[0];\n        pm.expect(latest.total_amount, 'Must NOT persist client tampered total').to.not.eql(-1000);\n        pm.expect(latest.total_amount, 'Persisted total must equal server-calculated cartTotal').to.eql(100000);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-007-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-007 B-007-AS2 cart consistency\", () => {\n      const cart = pm.response.json();\n      const created = Number(pm.environment.get('createdDeltaA') || 0);\n      if (created > 0) {\n        pm.expect(cart.length, 'Cart must be cleared after order creation').to.eql(0);\n      } else {\n        pm.expect(cart.length, 'Cart must be preserved if checkout rejected').to.eql(1);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-008",
+      "item": [
+        {
+          "name": "B-008-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":1,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-008-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-008 B-008-AS1 server-calculated total invariant\", () => {\n      const orders = pm.response.json();\n      const beforeCount = Number(pm.environment.get('ordersBeforeA') || 0);\n      const created = orders.length - beforeCount;\n      pm.environment.set('createdDeltaA', String(created));\n      if (created > 0) {\n        const latest = orders[0];\n        pm.expect(latest.total_amount, 'Must NOT persist client tampered total').to.not.eql(1);\n        pm.expect(latest.total_amount, 'Persisted total must equal server-calculated cartTotal').to.eql(100000);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-008-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-008 B-008-AS2 cart consistency\", () => {\n      const cart = pm.response.json();\n      const created = Number(pm.environment.get('createdDeltaA') || 0);\n      if (created > 0) {\n        pm.expect(cart.length, 'Cart must be cleared after order creation').to.eql(0);\n      } else {\n        pm.expect(cart.length, 'Cart must be preserved if checkout rejected').to.eql(1);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-009",
+      "item": [
+        {
+          "name": "B-009-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-009-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-009 B-009-AS2 FR-08 invariant if created\", () => {\n      const orders = pm.response.json();\n      const beforeCount = Number(pm.environment.get('ordersBeforeA') || 0);\n      const created = orders.length - beforeCount;\n      pm.environment.set('createdDeltaA', String(created));\n      if (created > 0) {\n        const latest = orders[0];\n        \n        pm.expect(latest.total_amount, 'Persisted total must equal server-calculated cartTotal').to.eql(100000);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-009-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-009 B-009-AS3 cart/order consistency\", () => {\n      const cart = pm.response.json();\n      const created = Number(pm.environment.get('createdDeltaA') || 0);\n      if (created > 0) {\n        pm.expect(cart.length, 'Cart must be cleared after order creation').to.eql(0);\n      } else {\n        pm.expect(cart.length, 'Cart must be preserved if checkout rejected').to.eql(1);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-010",
+      "item": [
+        {
+          "name": "B-010-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":null,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-010-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-010 B-010-AS2 FR-08 invariant if created\", () => {\n      const orders = pm.response.json();\n      const beforeCount = Number(pm.environment.get('ordersBeforeA') || 0);\n      const created = orders.length - beforeCount;\n      pm.environment.set('createdDeltaA', String(created));\n      if (created > 0) {\n        const latest = orders[0];\n        \n        pm.expect(latest.total_amount, 'Persisted total must equal server-calculated cartTotal').to.eql(100000);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-010-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-010 B-010-AS3 cart/order consistency\", () => {\n      const cart = pm.response.json();\n      const created = Number(pm.environment.get('createdDeltaA') || 0);\n      if (created > 0) {\n        pm.expect(cart.length, 'Cart must be cleared after order creation').to.eql(0);\n      } else {\n        pm.expect(cart.length, 'Cart must be preserved if checkout rejected').to.eql(1);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-011",
+      "item": [
+        {
+          "name": "B-011-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":\"1000\",\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-011-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-011 B-011-AS2 FR-08 invariant if created\", () => {\n      const orders = pm.response.json();\n      const beforeCount = Number(pm.environment.get('ordersBeforeA') || 0);\n      const created = orders.length - beforeCount;\n      pm.environment.set('createdDeltaA', String(created));\n      if (created > 0) {\n        const latest = orders[0];\n        \n        pm.expect(latest.total_amount, 'Persisted total must equal server-calculated cartTotal').to.eql(100000);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-011-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-011 B-011-AS3 cart/order consistency\", () => {\n      const cart = pm.response.json();\n      const created = Number(pm.environment.get('createdDeltaA') || 0);\n      if (created > 0) {\n        pm.expect(cart.length, 'Cart must be cleared after order creation').to.eql(0);\n      } else {\n        pm.expect(cart.length, 'Cart must be preserved if checkout rejected').to.eql(1);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-012",
+      "item": [
+        {
+          "name": "B-012-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":99999.5,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-012-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-012 B-012-AS2 FR-08 invariant if created\", () => {\n      const orders = pm.response.json();\n      const beforeCount = Number(pm.environment.get('ordersBeforeA') || 0);\n      const created = orders.length - beforeCount;\n      pm.environment.set('createdDeltaA', String(created));\n      if (created > 0) {\n        const latest = orders[0];\n        \n        pm.expect(latest.total_amount, 'Persisted total must equal server-calculated cartTotal').to.eql(100000);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-012-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-012 B-012-AS3 cart/order consistency\", () => {\n      const cart = pm.response.json();\n      const created = Number(pm.environment.get('createdDeltaA') || 0);\n      if (created > 0) {\n        pm.expect(cart.length, 'Cart must be cleared after order creation').to.eql(0);\n      } else {\n        pm.expect(cart.length, 'Cart must be preserved if checkout rejected').to.eql(1);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-013",
+      "item": [
+        {
+          "name": "B-013-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-013-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": []
+        },
+        {
+          "name": "B-013-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "B-014",
+      "item": [
+        {
+          "name": "B-014-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"   \"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-014-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": []
+        },
+        {
+          "name": "B-014-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "B-015",
+      "item": [
+        {
+          "name": "B-015-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":null}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-015-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": []
+        },
+        {
+          "name": "B-015-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "B-016",
+      "item": [
+        {
+          "name": "B-016-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-016-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": []
+        },
+        {
+          "name": "B-016-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "B-017",
+      "item": [
+        {
+          "name": "B-017-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":12345}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-017-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": []
+        },
+        {
+          "name": "B-017-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "B-018",
+      "item": [
+        {
+          "name": "B-018-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"Số 123 Đường Nguyễn Văn Cừ, Phường 4, Quận 5, TP.HCM — AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-018-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": []
+        },
+        {
+          "name": "B-018-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "B-019",
+      "item": [
+        {
+          "name": "B-019-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-019-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-019 B-019-AS2 FR-08 invariant on empty body\", () => {\n      const orders = pm.response.json();\n      const beforeCount = Number(pm.environment.get('ordersBeforeA') || 0);\n      const created = orders.length - beforeCount;\n      pm.environment.set('createdDeltaA', String(created));\n      if (created > 0) {\n        const latest = orders[0];\n        \n        pm.expect(latest.total_amount, 'Persisted total must equal server-calculated cartTotal').to.eql(100000);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-019-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-019 B-019-AS3 cart consistency on empty body\", () => {\n      const cart = pm.response.json();\n      const created = Number(pm.environment.get('createdDeltaA') || 0);\n      if (created > 0) {\n        pm.expect(cart.length, 'Cart must be cleared after order creation').to.eql(0);\n      } else {\n        pm.expect(cart.length, 'Cart must be preserved if checkout rejected').to.eql(1);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-020",
+      "item": [
+        {
+          "name": "B-020-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":0,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-020-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-020 B-020-AS2 empty cart total matches 0 if created\", () => {\n      const orders = pm.response.json();\n      const beforeCount = Number(pm.environment.get('ordersBeforeA') || 0);\n      const created = orders.length - beforeCount;\n      pm.environment.set('createdDeltaA', String(created));\n      if (created > 0) {\n        const latest = orders[0];\n        \n        pm.expect(latest.total_amount, 'Persisted total must equal server-calculated cartTotal').to.eql(0);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-020-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "B-021",
+      "item": [
+        {
+          "name": "B-021-verify-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": []
+        },
+        {
+          "name": "B-021-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":1,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-021-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": []
+        },
+        {
+          "name": "B-021-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "B-022",
+      "item": [
+        {
+          "name": "B-022-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":200000,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-022-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-022 B-022-AS1 empty cart must not persist client 200000\", () => {\n      const orders = pm.response.json();\n      const beforeCount = Number(pm.environment.get('ordersBeforeA') || 0);\n      const created = orders.length - beforeCount;\n      pm.environment.set('createdDeltaA', String(created));\n      if (created > 0) {\n        const latest = orders[0];\n        pm.expect(latest.total_amount, 'Must NOT persist client tampered total').to.not.eql(200000);\n        pm.expect(latest.total_amount, 'Persisted total must equal server-calculated cartTotal').to.eql(0);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-022-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "B-023",
+      "item": [
+        {
+          "name": "B-023-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-023 B-023-AS1 auth denied 4xx\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-023-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-023 B-023-AS2 no new order for A', () => {\n            pm.expect(pm.response.json().length - Number(pm.environment.get('ordersBeforeA') || 0)).to.eql(0);\n          });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-023-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-023 B-023-AS3 cart A unchanged', () => {\n            pm.expect(pm.response.json().length).to.eql(1);\n          });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-024",
+      "item": [
+        {
+          "name": "B-024-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer "
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-024 B-024-AS1 auth denied 4xx\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-024-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-024 B-024-AS2 no new order for A', () => {\n            pm.expect(pm.response.json().length - Number(pm.environment.get('ordersBeforeA') || 0)).to.eql(0);\n          });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-024-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-024 B-024-AS3 cart A unchanged', () => {\n            pm.expect(pm.response.json().length).to.eql(1);\n          });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-025",
+      "item": [
+        {
+          "name": "B-025-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{badSignature}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-025 B-025-AS1 auth denied 4xx\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-025-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-025 B-025-AS2 no new order for A', () => {\n            pm.expect(pm.response.json().length - Number(pm.environment.get('ordersBeforeA') || 0)).to.eql(0);\n          });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-025-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-025 B-025-AS3 cart A unchanged', () => {\n            pm.expect(pm.response.json().length).to.eql(1);\n          });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-026",
+      "item": [
+        {
+          "name": "B-026-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{badClaim}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-026 B-026-AS1 auth denied 4xx\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-026-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-026 B-026-AS2 no new order for A', () => {\n            pm.expect(pm.response.json().length - Number(pm.environment.get('ordersBeforeA') || 0)).to.eql(0);\n          });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-026-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-026 B-026-AS3 cart A unchanged', () => {\n            pm.expect(pm.response.json().length).to.eql(1);\n          });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-026-checkB",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{bToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-026 B-026-AS4 no new order for B', () => {\n              pm.expect(pm.response.json().length - Number(pm.environment.get('ordersBeforeB') || 0)).to.eql(0);\n            });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-026-cartB",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{bToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-026 B-026-AS5 cart B exact match before/after', () => {\n              const cartB = pm.response.json();\n              const expected = JSON.parse(pm.environment.get('cartBeforeB'));\n              pm.expect(cartB).to.eql(expected);\n            });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-027",
+      "item": [
+        {
+          "name": "B-027-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{expiredToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-027 B-027-AS1 auth denied 4xx\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-027-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-027 B-027-AS2 no new order for A', () => {\n            pm.expect(pm.response.json().length - Number(pm.environment.get('ordersBeforeA') || 0)).to.eql(0);\n          });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-027-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-027 B-027-AS3 cart A unchanged', () => {\n            pm.expect(pm.response.json().length).to.eql(1);\n          });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-028",
+      "item": [
+        {
+          "name": "B-028-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\",\"user_id\":\"{{userBId}}\",\"status\":\"delivered\",\"role\":\"admin\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-028-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-028 B-028-AS1 if created status must be pending', () => {\n            const orders = pm.response.json();\n            const before = Number(pm.environment.get('ordersBeforeA') || 0);\n            if (orders.length > before) pm.expect(orders[0].status).to.eql('pending');\n          });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-028-checkB",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{bToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-028 B-028-AS2 no order assigned to B', () => {\n            pm.expect(pm.response.json().length - Number(pm.environment.get('ordersBeforeB') || 0)).to.eql(0);\n          });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-028-reloginA",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{userAEmail}}\",\"password\":\"{{userAPassword}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-028 B-028-AS3 persisted role of A remains user', () => {\n            const j = pm.response.json();\n            pm.expect(j.user.role).to.eql('user');\n          });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-029",
+      "item": [
+        {
+          "name": "B-029-checkoutA",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"Địa chỉ A\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-029-cartB",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{bToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-029 B-029-AS1 cart B exact match (id, quantity, price)', () => {\n            const cartB = pm.response.json();\n            const expected = JSON.parse(pm.environment.get('cartBeforeB'));\n            pm.expect(cartB).to.eql(expected);\n          });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-029-listB",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{bToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-029 B-029-AS2 order A absent from my-orders B', () => {\n            const oid = Number(pm.environment.get('lastOrderId'));\n            const ids = pm.response.json().map(o => o.id);\n            pm.expect(ids).to.not.include(oid);\n          });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-029-detailB",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{bToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{lastOrderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-029 B-029-AS3 B denied viewing order A detail\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-029-cancelB",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{bToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{lastOrderId}}/cancel"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-029 B-029-AS5 B denied canceling order A\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-029-verifyA",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{lastOrderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-029 B-029-AS4 order A remains pending\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"pending\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-030",
+      "item": [
+        {
+          "name": "B-030-admin-attempt",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"confirmed\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-030 B-030-AS1 normal user denied admin order-status endpoint\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-030-verify",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-030 B-030-AS2 order status remains pending\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"pending\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-031",
+      "item": [
+        {
+          "name": "B-031-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"123 Le Loi' OR '1'='1 --\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  ",
+                  "pm.test('B-031 B-031-AS3 response does not leak B data or SQL error', () => {\n            const txt = pm.response.text();\n            pm.expect(txt).to.not.include(pm.environment.get('userBEmail'));\n            pm.expect(txt).to.not.match(/SQLITE_ERROR|syntax error/i);\n          });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-031-checkB",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{bToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-031 B-031-AS1 actor B orders unchanged', () => {\n            pm.expect(pm.response.json().length - Number(pm.environment.get('ordersBeforeB') || 0)).to.eql(0);\n          });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-031-cartB",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{bToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-031 B-031-AS2 actor B cart unchanged', () => {\n            pm.expect(pm.response.json()).to.eql(JSON.parse(pm.environment.get('cartBeforeB')));\n          });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-032",
+      "item": [
+        {
+          "name": "B-032-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"<script>alert(\\\"hw06\\\")</script>\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-032-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "B-033",
+      "item": [
+        {
+          "name": "B-033-s1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-033-c1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-033 B-033-AS1 cart empty after checkout 1', () => { pm.expect(pm.response.json().length).to.eql(0); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-033-refill",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\":2,\"name\":\"Product 2\",\"price\":150000,\"quantity\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "B-033-s2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":150000,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-033-c2",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-033 B-033-AS3 cart empty after checkout 2', () => { pm.expect(pm.response.json().length).to.eql(0); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-033-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-033 B-033-AS2 two independent orders with totals p1 and p2', () => {\n            const orders = pm.response.json();\n            const before = Number(pm.environment.get('ordersBeforeA') || 0);\n            pm.expect(orders.length - before).to.eql(2);\n            pm.expect(orders[0].total_amount).to.eql(150000);\n            pm.expect(orders[1].total_amount).to.eql(100000);\n          });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-034",
+      "item": [
+        {
+          "name": "B-034-first",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-034-cart1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": []
+        },
+        {
+          "name": "B-034-replay",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "B-034-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-034 B-034-AS2 replay must not create 2nd order with old cartTotal', () => {\n            const orders = pm.response.json();\n            const before = Number(pm.environment.get('ordersBeforeA') || 0);\n            if (orders.length - before >= 2) {\n              pm.expect(orders[0].total_amount, 'Replayed order must not reuse old cartTotal').to.not.eql(100000);\n            }\n          });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-035",
+      "item": [
+        {
+          "name": "B-035-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-035-g0",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{lastOrderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-035 B-035-AS1 initial pending\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"pending\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-035-confirm",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{lastOrderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"confirmed\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "B-035-g1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{lastOrderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-035 B-035-AS2 confirmed\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"confirmed\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-035-ship",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{lastOrderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"shipping\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "B-035-g2",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{lastOrderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-035 B-035-AS3 shipping (SW-01)\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"shipping\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-035-deliver",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{lastOrderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"delivered\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "B-035-g3",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{lastOrderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-035 B-035-AS4 delivered (SW-02)\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"delivered\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-036",
+      "item": [
+        {
+          "name": "B-036-cancel",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/cancel"
+          },
+          "event": []
+        },
+        {
+          "name": "B-036-verify",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-036 B-036-AS1 canceled by user\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"canceled\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-037",
+      "item": [
+        {
+          "name": "B-037-confirm",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"confirmed\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "B-037-g1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-037 B-037-AS1 confirmed\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"confirmed\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-037-cancel",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/cancel"
+          },
+          "event": []
+        },
+        {
+          "name": "B-037-g2",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-037 B-037-AS2 canceled (SW-03)\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"canceled\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-038",
+      "item": [
+        {
+          "name": "B-038-cancel",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"canceled\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "B-038-verify",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-038 B-038-AS1 canceled by admin\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"canceled\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-039",
+      "item": [
+        {
+          "name": "B-039-cancel",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/cancel"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-039 B-039-AS1 user cancel shipping rejected 4xx with error\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-039-verify",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-039 B-039-AS2 status remains shipping\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"shipping\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-040",
+      "item": [
+        {
+          "name": "B-040-admin-cancel",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"canceled\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-040 B-040-AS1 delivered->canceled rejected 4xx\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-040-verify1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-040 B-040-AS2 remains delivered\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"delivered\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-040-admin-confirm",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"confirmed\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-040 B-040-AS3 delivered->confirmed rejected 4xx\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-040-verify-confirm",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-040 B-040-AS4 remains delivered\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"delivered\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-040-user-cancel",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}/cancel"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-040 B-040-AS5 user cancel delivered rejected 4xx\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-040-verify2",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-040 B-040-AS6 remains delivered\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"delivered\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-041",
+      "item": [
+        {
+          "name": "B-041-to-confirmed",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"confirmed\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-041 B-041-AS3 canceled->confirmed rejected 4xx\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-041-verify1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-041 B-041-AS1 remains canceled\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"canceled\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-041-to-delivered",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"delivered\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-041 B-041-AS4 canceled->delivered rejected 4xx\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-041-verify2",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-041 B-041-AS2 remains canceled\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"canceled\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-042",
+      "item": [
+        {
+          "name": "B-042-p2s",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"shipping\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-042 B-042-AS4 pending->shipping rejected 4xx\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-042-v1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-042 B-042-AS1 order1 remains pending\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"pending\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-042-p2d",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"delivered\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-042 B-042-AS5 pending->delivered rejected 4xx\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-042-v2",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-042 B-042-AS2 order1 remains pending\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"pending\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-042-c2d",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId2}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"delivered\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-042 B-042-AS6 confirmed->delivered rejected 4xx\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-042-v3",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId2}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-042 B-042-AS3 order2 remains confirmed\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"confirmed\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-043",
+      "item": [
+        {
+          "name": "B-043-c2p",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"pending\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-043 B-043-AS3 confirmed->pending rejected 4xx\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-043-v1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-043 B-043-AS1 order1 remains confirmed\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"confirmed\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-043-s2c",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId2}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"confirmed\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-043 B-043-AS4 shipping->confirmed rejected 4xx\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-043-v2",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId2}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-043 B-043-AS2 order2 remains shipping\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"shipping\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-044",
+      "item": [
+        {
+          "name": "B-044-attempt",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"canceled\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "B-044-verify",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "B-045",
+      "item": [
+        {
+          "name": "B-045-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "B-046",
+      "item": [
+        {
+          "name": "B-046-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-046 B-046-AS2 missing JWT rejected 4xx per SEC-02\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-047",
+      "item": [
+        {
+          "name": "B-047-add1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\":1,\"name\":\"Product 1\",\"price\":100000,\"quantity\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "B-047-add2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\":1,\"name\":\"Product 1\",\"price\":100000,\"quantity\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "B-047-cart-before",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-047 B-047-AS1 same product added twice merges to 1 line qty=2 (FR-07)', () => {\n            const cart = pm.response.json();\n            pm.expect(cart.length, 'cart line count').to.eql(1);\n            pm.expect(cart[0].quantity, 'merged quantity').to.eql(2);\n          });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-047-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":200000,\"shipping_address\":\"123 Lê Lợi, Quận 1, TP.HCM\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-047-order",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{lastOrderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-047 B-047-AS2 order total equals p1*2 and pending', () => {\n            const o = pm.response.json();\n            pm.expect(o.total_amount).to.eql(200000);\n            pm.expect(o.status).to.eql('pending');\n          });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-047-cart-after",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-047 B-047-AS3 cart cleared after checkout', () => { pm.expect(pm.response.json().length).to.eql(0); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-048",
+      "item": [
+        {
+          "name": "B-048-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":100000,\"shipping_address\":\"789 Điện Biên Phủ, Q3, TP.HCM (Đơn riêng)\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-048-order",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{lastOrderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-048 B-048-AS1 order saves checkout shipping_address', () => {\n            pm.expect(pm.response.json().shipping_address).to.eql(\"789 Điện Biên Phủ, Q3, TP.HCM (Đơn riêng)\");\n          });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-048-profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/users/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-048 B-048-AS2 profile default shipping_address unchanged', () => {\n            pm.expect(pm.response.json().shipping_address).to.eql('Địa chỉ mặc định Profile A');\n          });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-049",
+      "item": [
+        {
+          "name": "B-049-orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-049 B-049-AS1 concurrent checkout creates at most 1 order', () => {\n            const orders = pm.response.json();\n            const before = Number(pm.environment.get('ordersBeforeA') || 0);\n            pm.expect(orders.length - before, 'new orders from single cart').to.be.at.most(1);\n          });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-049-cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-049 B-049-AS2 cart cleared after checkout', () => { pm.expect(pm.response.json().length).to.eql(0); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-050",
+      "item": [
+        {
+          "name": "B-050-checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/checkout",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"total_amount\":150000,\"shipping_address\":\"Địa chỉ A\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    if (pm.response.code >= 200 && pm.response.code < 300) {\n      try {\n        const j = pm.response.json();\n        if (j && j.orderId !== undefined) pm.environment.set('lastOrderId', String(j.orderId));\n      } catch {}\n    }\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-050-ordersA",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-050 B-050-AS1 empty cart A must not create order with cartTotalB\", () => {\n      const orders = pm.response.json();\n      const beforeCount = Number(pm.environment.get('ordersBeforeA') || 0);\n      const created = orders.length - beforeCount;\n      pm.environment.set('createdDeltaA', String(created));\n      if (created > 0) {\n        const latest = orders[0];\n        pm.expect(latest.total_amount, 'Must NOT persist client tampered total').to.not.eql(150000);\n        pm.expect(latest.total_amount, 'Persisted total must equal server-calculated cartTotal').to.eql(0);\n      }\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-050-ordersB",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{bToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/my-orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-050 B-050-AS2 no new order for B', () => {\n            pm.expect(pm.response.json().length - Number(pm.environment.get('ordersBeforeB') || 0)).to.eql(0);\n          });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-050-cartB",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{bToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/cart"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('B-050 B-050-AS3 cart B exact match before/after', () => {\n            pm.expect(pm.response.json()).to.eql(JSON.parse(pm.environment.get('cartBeforeB')));\n          });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-051",
+      "item": [
+        {
+          "name": "B-051-cancel",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"canceled\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "B-051-verify",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-051 B-051-AS1 admin confirmed->canceled succeeds\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"canceled\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B-052",
+      "item": [
+        {
+          "name": "B-052-attempt",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/admin/orders/{{orderId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"pending\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-052 B-052-AS1 shipping->pending rejected 4xx with error\", () => {\n      pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n      pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n      const txt = pm.response.text();\n      pm.expect(txt && txt.trim().length > 0, 'Non-empty error response').to.eql(true);\n    });\n  "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B-052-verify",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{aToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/orders/{{orderId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n    pm.test(\"B-052 B-052-AS2 status remains shipping\", () => {\n      const o = pm.response.json();\n      pm.expect(o.status, 'order.status').to.eql(\"shipping\");\n    });\n  "
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

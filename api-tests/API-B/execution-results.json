@@ -1,0 +1,1108 @@
+{
+  "run_id": "1796764056746-6168fe43",
+  "counts": {
+    "Pass": 16,
+    "Fail": 23,
+    "Inconclusive": 13,
+    "Blocked": 0
+  },
+  "cases": [
+    {
+      "id": "B-001",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "assertions": 2,
+      "failed_assertions": 1,
+      "failures": [
+        {
+          "source": "B-001-cart",
+          "test": "B-001 B-001-AS2 cart cleared after checkout",
+          "message": "cart length: expected 1 to deeply equal +0"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-001.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-001.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-001.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/4"
+      ]
+    },
+    {
+      "id": "B-002",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "assertions": 2,
+      "failed_assertions": 1,
+      "failures": [
+        {
+          "source": "B-002-cart",
+          "test": "B-002 B-002-AS2 cart cleared after checkout",
+          "message": "cart length: expected 1 to deeply equal +0"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-002.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-002.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-002.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/4"
+      ]
+    },
+    {
+      "id": "B-003",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "assertions": 2,
+      "failed_assertions": 1,
+      "failures": [
+        {
+          "source": "B-003-cart",
+          "test": "B-003 B-003-AS2 cart cleared after checkout",
+          "message": "cart length: expected 2 to deeply equal +0"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-003.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-003.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-003.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/4"
+      ]
+    },
+    {
+      "id": "B-004",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "assertions": 2,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "B-004-orders",
+          "test": "B-004 B-004-AS1 server-calculated total invariant",
+          "message": "Must NOT persist client tampered total: expected 29999999 to not deeply equal 29999999"
+        },
+        {
+          "source": "B-004-cart",
+          "test": "B-004 B-004-AS2 cart consistency",
+          "message": "Cart must be cleared after order creation: expected 1 to deeply equal +0"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-004.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-004.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-004.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/3"
+      ]
+    },
+    {
+      "id": "B-005",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "assertions": 2,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "B-005-orders",
+          "test": "B-005 B-005-AS1 server-calculated total invariant",
+          "message": "Must NOT persist client tampered total: expected 30000001 to not deeply equal 30000001"
+        },
+        {
+          "source": "B-005-cart",
+          "test": "B-005 B-005-AS2 cart consistency",
+          "message": "Cart must be cleared after order creation: expected 1 to deeply equal +0"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-005.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-005.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-005.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/3"
+      ]
+    },
+    {
+      "id": "B-006",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "assertions": 2,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "B-006-orders",
+          "test": "B-006 B-006-AS1 server-calculated total invariant",
+          "message": "Must NOT persist client tampered total: expected +0 to not deeply equal +0"
+        },
+        {
+          "source": "B-006-cart",
+          "test": "B-006 B-006-AS2 cart consistency",
+          "message": "Cart must be cleared after order creation: expected 1 to deeply equal +0"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-006.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-006.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-006.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/3"
+      ]
+    },
+    {
+      "id": "B-007",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "assertions": 2,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "B-007-orders",
+          "test": "B-007 B-007-AS1 server-calculated total invariant",
+          "message": "Must NOT persist client tampered total: expected -1000 to not deeply equal -1000"
+        },
+        {
+          "source": "B-007-cart",
+          "test": "B-007 B-007-AS2 cart consistency",
+          "message": "Cart must be cleared after order creation: expected 1 to deeply equal +0"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-007.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-007.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-007.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/3"
+      ]
+    },
+    {
+      "id": "B-008",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "assertions": 2,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "B-008-orders",
+          "test": "B-008 B-008-AS1 server-calculated total invariant",
+          "message": "Must NOT persist client tampered total: expected 1 to not deeply equal 1"
+        },
+        {
+          "source": "B-008-cart",
+          "test": "B-008 B-008-AS2 cart consistency",
+          "message": "Cart must be cleared after order creation: expected 1 to deeply equal +0"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-008.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-008.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-008.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/3"
+      ]
+    },
+    {
+      "id": "B-009",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Fail",
+      "assertions": 2,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "B-009-orders",
+          "test": "B-009 B-009-AS2 FR-08 invariant if created",
+          "message": "Persisted total must equal server-calculated cartTotal: expected null to deeply equal 30000000"
+        },
+        {
+          "source": "B-009-cart",
+          "test": "B-009 B-009-AS3 cart/order consistency",
+          "message": "Cart must be cleared after order creation: expected 1 to deeply equal +0"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-009.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-009.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-009.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/3"
+      ]
+    },
+    {
+      "id": "B-010",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Fail",
+      "assertions": 2,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "B-010-orders",
+          "test": "B-010 B-010-AS2 FR-08 invariant if created",
+          "message": "Persisted total must equal server-calculated cartTotal: expected null to deeply equal 30000000"
+        },
+        {
+          "source": "B-010-cart",
+          "test": "B-010 B-010-AS3 cart/order consistency",
+          "message": "Cart must be cleared after order creation: expected 1 to deeply equal +0"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-010.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-010.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-010.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/3"
+      ]
+    },
+    {
+      "id": "B-011",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Fail",
+      "assertions": 2,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "B-011-orders",
+          "test": "B-011 B-011-AS2 FR-08 invariant if created",
+          "message": "Persisted total must equal server-calculated cartTotal: expected 1000 to deeply equal 30000000"
+        },
+        {
+          "source": "B-011-cart",
+          "test": "B-011 B-011-AS3 cart/order consistency",
+          "message": "Cart must be cleared after order creation: expected 1 to deeply equal +0"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-011.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-011.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-011.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/3"
+      ]
+    },
+    {
+      "id": "B-012",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Fail",
+      "assertions": 2,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "B-012-orders",
+          "test": "B-012 B-012-AS2 FR-08 invariant if created",
+          "message": "Persisted total must equal server-calculated cartTotal: expected 29999999.5 to deeply equal 30000000"
+        },
+        {
+          "source": "B-012-cart",
+          "test": "B-012 B-012-AS3 cart/order consistency",
+          "message": "Cart must be cleared after order creation: expected 1 to deeply equal +0"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-012.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-012.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-012.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/3"
+      ]
+    },
+    {
+      "id": "B-013",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "assertions": 0,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-013.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-013.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-013.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-014",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "assertions": 0,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-014.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-014.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-014.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-015",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "assertions": 0,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-015.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-015.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-015.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-016",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "assertions": 0,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-016.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-016.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-016.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-017",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "assertions": 0,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-017.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-017.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-017.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-018",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "assertions": 0,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-018.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-018.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-018.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-019",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Fail",
+      "assertions": 2,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "B-019-orders",
+          "test": "B-019 B-019-AS2 FR-08 invariant on empty body",
+          "message": "Persisted total must equal server-calculated cartTotal: expected null to deeply equal 30000000"
+        },
+        {
+          "source": "B-019-cart",
+          "test": "B-019 B-019-AS3 cart consistency on empty body",
+          "message": "Cart must be cleared after order creation: expected 1 to deeply equal +0"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-019.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-019.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-019.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/3"
+      ]
+    },
+    {
+      "id": "B-020",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "assertions": 1,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-020.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-020.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-020.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-021",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "assertions": 0,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-021.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-021.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-021.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-022",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "assertions": 1,
+      "failed_assertions": 1,
+      "failures": [
+        {
+          "source": "B-022-orders",
+          "test": "B-022 B-022-AS1 empty cart must not persist client 200000",
+          "message": "Must NOT persist client tampered total: expected 200000 to not deeply equal 200000"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-022.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-022.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-022.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/3"
+      ]
+    },
+    {
+      "id": "B-023",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "assertions": 3,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-023.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-023.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-023.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-024",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "assertions": 3,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-024.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-024.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-024.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-025",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "assertions": 3,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-025.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-025.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-025.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-026",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "assertions": 5,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-026.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-026.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-026.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-027",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "assertions": 3,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-027.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-027.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-027.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-028",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "assertions": 3,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-028.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-028.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-028.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-029",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "assertions": 5,
+      "failed_assertions": 1,
+      "failures": [
+        {
+          "source": "B-029-detailB",
+          "test": "B-029 B-029-AS3 B denied viewing order A detail",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-029.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-029.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-029.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/6"
+      ]
+    },
+    {
+      "id": "B-030",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "assertions": 2,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "B-030-admin-attempt",
+          "test": "B-030 B-030-AS1 normal user denied admin order-status endpoint",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "B-030-verify",
+          "test": "B-030 B-030-AS2 order status remains pending",
+          "message": "order.status: expected 'confirmed' to deeply equal 'pending'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-030.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-030.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-030.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/5"
+      ]
+    },
+    {
+      "id": "B-031",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "assertions": 3,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-031.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-031.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-031.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-032",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "assertions": 0,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-032.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-032.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-032.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-033",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "B-033-c1",
+          "test": "B-033 B-033-AS1 cart empty after checkout 1",
+          "message": "expected 1 to deeply equal +0"
+        },
+        {
+          "source": "B-033-c2",
+          "test": "B-033 B-033-AS3 cart empty after checkout 2",
+          "message": "expected 2 to deeply equal +0"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-033.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-033.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-033.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/4"
+      ]
+    },
+    {
+      "id": "B-034",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Fail",
+      "assertions": 1,
+      "failed_assertions": 1,
+      "failures": [
+        {
+          "source": "B-034-orders",
+          "test": "B-034 B-034-AS2 replay must not create 2nd order with old cartTotal",
+          "message": "Replayed order must not reuse old cartTotal: expected 30000000 to not deeply equal 30000000"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-034.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-034.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-034.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/3"
+      ]
+    },
+    {
+      "id": "B-035",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "assertions": 4,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-035.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-035.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-035.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-036",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "assertions": 1,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-036.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-036.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-036.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-037",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "assertions": 2,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-037.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-037.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-037.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-038",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "assertions": 1,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-038.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-038.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-038.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-039",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "assertions": 2,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "B-039-cancel",
+          "test": "B-039 B-039-AS1 user cancel shipping rejected 4xx with error",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "B-039-verify",
+          "test": "B-039 B-039-AS2 status remains shipping",
+          "message": "order.status: expected 'canceled' to deeply equal 'shipping'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-039.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-039.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-039.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/7"
+      ]
+    },
+    {
+      "id": "B-040",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "assertions": 6,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-040.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-040.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-040.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-041",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "assertions": 4,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "B-041-to-delivered",
+          "test": "B-041 B-041-AS4 canceled->delivered rejected 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "B-041-verify2",
+          "test": "B-041 B-041-AS2 remains canceled",
+          "message": "order.status: expected 'delivered' to deeply equal 'canceled'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-041.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-041.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-041.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/8"
+      ]
+    },
+    {
+      "id": "B-042",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "assertions": 6,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-042.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-042.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-042.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-043",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "assertions": 4,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-043.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-043.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-043.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-044",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "assertions": 0,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-044.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-044.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-044.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-045",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "assertions": 0,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-045.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-045.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-045.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-046",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "assertions": 1,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-046.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-046.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-046.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-047",
+      "origin": "HUMAN",
+      "human_verdict": null,
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "B-047-cart-before",
+          "test": "B-047 B-047-AS1 same product added twice merges to 1 line qty=2 (FR-07)",
+          "message": "cart line count: expected 2 to deeply equal 1"
+        },
+        {
+          "source": "B-047-cart-after",
+          "test": "B-047 B-047-AS3 cart cleared after checkout",
+          "message": "expected 2 to deeply equal +0"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-047.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-047.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-047.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/4",
+        "https://github.com/vhthawng/software-testing-hw06/issues/9"
+      ]
+    },
+    {
+      "id": "B-048",
+      "origin": "HUMAN",
+      "human_verdict": null,
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "assertions": 2,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-048.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-048.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-048.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-049",
+      "origin": "HUMAN",
+      "human_verdict": null,
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Fail",
+      "assertions": 2,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "B-049-orders",
+          "test": "B-049 B-049-AS1 concurrent checkout creates at most 1 order",
+          "message": "new orders from single cart: expected 2 to be at most 1"
+        },
+        {
+          "source": "B-049-cart",
+          "test": "B-049 B-049-AS2 cart cleared after checkout",
+          "message": "expected 1 to deeply equal +0"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-049.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-049.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-049.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/4"
+      ]
+    },
+    {
+      "id": "B-050",
+      "origin": "HUMAN",
+      "human_verdict": null,
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "assertions": 3,
+      "failed_assertions": 1,
+      "failures": [
+        {
+          "source": "B-050-ordersA",
+          "test": "B-050 B-050-AS1 empty cart A must not create order with cartTotalB",
+          "message": "Must NOT persist client tampered total: expected 28000000 to not deeply equal 28000000"
+        }
+      ],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-050.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-050.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-050.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/3"
+      ]
+    },
+    {
+      "id": "B-051",
+      "origin": "HUMAN",
+      "human_verdict": null,
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "assertions": 1,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-051.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-051.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-051.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "B-052",
+      "origin": "HUMAN",
+      "human_verdict": null,
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "assertions": 2,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-b/runs/1796764056746-6168fe43/B-052.json",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-052.html",
+        "evidence/api-b/runs/1796764056746-6168fe43/B-052.console.txt"
+      ],
+      "bug_links": []
+    }
+  ]
+}
