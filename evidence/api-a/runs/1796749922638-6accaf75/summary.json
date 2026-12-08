@@ -1,0 +1,451 @@
+{
+  "runId": "1796749922638-6accaf75",
+  "baseUrl": "http://127.0.0.1:3000",
+  "studentId": "23120355",
+  "scope": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004",
+    "A-005",
+    "A-006",
+    "A-007",
+    "A-008",
+    "A-009",
+    "A-010",
+    "A-011",
+    "A-012",
+    "A-013",
+    "A-014",
+    "A-015",
+    "A-016",
+    "A-017",
+    "A-018",
+    "A-019",
+    "A-020",
+    "A-021",
+    "A-022",
+    "A-023",
+    "A-024",
+    "A-025",
+    "A-026",
+    "A-027",
+    "A-028",
+    "A-029",
+    "A-030",
+    "A-031",
+    "A-032",
+    "A-033",
+    "A-034",
+    "A-035",
+    "A-036",
+    "A-037",
+    "A-038",
+    "A-039",
+    "A-040",
+    "A-041",
+    "A-042",
+    "A-043",
+    "A-044",
+    "A-045",
+    "A-046",
+    "A-047",
+    "A-048"
+  ],
+  "counts": {
+    "Pass": 19,
+    "Fail": 14,
+    "Inconclusive": 15,
+    "Blocked": 0
+  },
+  "cases": [
+    {
+      "id": "A-001",
+      "status": "Pass",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 3,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-002",
+      "status": "Fail",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 3,
+      "failedAssertions": 1
+    },
+    {
+      "id": "A-003",
+      "status": "Pass",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 3,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-004",
+      "status": "Pass",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 3,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-005",
+      "status": "Fail",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 3,
+      "failedAssertions": 1
+    },
+    {
+      "id": "A-006",
+      "status": "Fail",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 3,
+      "failedAssertions": 1
+    },
+    {
+      "id": "A-007",
+      "status": "Fail",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 3,
+      "failedAssertions": 1
+    },
+    {
+      "id": "A-008",
+      "status": "Fail",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 3,
+      "failedAssertions": 1
+    },
+    {
+      "id": "A-009",
+      "status": "Fail",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 3,
+      "failedAssertions": 1
+    },
+    {
+      "id": "A-010",
+      "status": "Fail",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 3,
+      "failedAssertions": 1
+    },
+    {
+      "id": "A-011",
+      "status": "Fail",
+      "origin": "AI",
+      "humanVerdict": "INCOMPLETE",
+      "assertions": 3,
+      "failedAssertions": 1
+    },
+    {
+      "id": "A-012",
+      "status": "Inconclusive",
+      "origin": "AI",
+      "humanVerdict": "INCOMPLETE",
+      "assertions": 2,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-013",
+      "status": "Inconclusive",
+      "origin": "AI",
+      "humanVerdict": "INCOMPLETE",
+      "assertions": 2,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-014",
+      "status": "Inconclusive",
+      "origin": "AI",
+      "humanVerdict": "INCOMPLETE",
+      "assertions": 3,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-015",
+      "status": "Inconclusive",
+      "origin": "AI",
+      "humanVerdict": "INCOMPLETE",
+      "assertions": 2,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-016",
+      "status": "Inconclusive",
+      "origin": "AI",
+      "humanVerdict": "INCOMPLETE",
+      "assertions": 2,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-017",
+      "status": "Inconclusive",
+      "origin": "AI",
+      "humanVerdict": "INCOMPLETE",
+      "assertions": 2,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-018",
+      "status": "Inconclusive",
+      "origin": "AI",
+      "humanVerdict": "INCOMPLETE",
+      "assertions": 2,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-019",
+      "status": "Inconclusive",
+      "origin": "AI",
+      "humanVerdict": "INCOMPLETE",
+      "assertions": 2,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-020",
+      "status": "Inconclusive",
+      "origin": "AI",
+      "humanVerdict": "INCOMPLETE",
+      "assertions": 2,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-021",
+      "status": "Inconclusive",
+      "origin": "AI",
+      "humanVerdict": "INCOMPLETE",
+      "assertions": 2,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-022",
+      "status": "Inconclusive",
+      "origin": "AI",
+      "humanVerdict": "INCOMPLETE",
+      "assertions": 2,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-023",
+      "status": "Inconclusive",
+      "origin": "AI",
+      "humanVerdict": "INCOMPLETE",
+      "assertions": 2,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-024",
+      "status": "Pass",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 5,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-025",
+      "status": "Pass",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 5,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-026",
+      "status": "Pass",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 5,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-027",
+      "status": "Pass",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 5,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-028",
+      "status": "Pass",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 5,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-029",
+      "status": "Pass",
+      "origin": "AI",
+      "humanVerdict": "INCOMPLETE",
+      "assertions": 5,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-030",
+      "status": "Fail",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 4,
+      "failedAssertions": 1
+    },
+    {
+      "id": "A-031",
+      "status": "Fail",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 4,
+      "failedAssertions": 1
+    },
+    {
+      "id": "A-032",
+      "status": "Pass",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 4,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-033",
+      "status": "Pass",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 3,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-034",
+      "status": "Pass",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 3,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-035",
+      "status": "Pass",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 3,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-036",
+      "status": "Pass",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 3,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-037",
+      "status": "Pass",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 3,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-038",
+      "status": "Inconclusive",
+      "origin": "AI",
+      "humanVerdict": "INCOMPLETE",
+      "assertions": 3,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-039",
+      "status": "Pass",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 4,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-040",
+      "status": "Fail",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 4,
+      "failedAssertions": 1
+    },
+    {
+      "id": "A-041",
+      "status": "Inconclusive",
+      "origin": "AI",
+      "humanVerdict": "INCOMPLETE",
+      "assertions": 2,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-042",
+      "status": "Inconclusive",
+      "origin": "AI",
+      "humanVerdict": "INCOMPLETE",
+      "assertions": 2,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-043",
+      "status": "Pass",
+      "origin": "HUMAN",
+      "humanVerdict": null,
+      "assertions": 4,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-044",
+      "status": "Pass",
+      "origin": "HUMAN",
+      "humanVerdict": null,
+      "assertions": 4,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-045",
+      "status": "Fail",
+      "origin": "HUMAN",
+      "humanVerdict": null,
+      "assertions": 4,
+      "failedAssertions": 1
+    },
+    {
+      "id": "A-046",
+      "status": "Pass",
+      "origin": "HUMAN",
+      "humanVerdict": null,
+      "assertions": 4,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-047",
+      "status": "Fail",
+      "origin": "HUMAN",
+      "humanVerdict": null,
+      "assertions": 5,
+      "failedAssertions": 1
+    },
+    {
+      "id": "A-048",
+      "status": "Fail",
+      "origin": "HUMAN",
+      "humanVerdict": null,
+      "assertions": 5,
+      "failedAssertions": 2
+    }
+  ],
+  "sourceRevision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "caseCounting": "One canonical case ID, not request or assertion count.",
+  "isolation": "Fresh A/B per case; SUT unchanged.",
+  "credentialRedaction": true
+}

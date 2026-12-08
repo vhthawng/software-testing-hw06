@@ -1,14 +1,14 @@
 {
-  "runId": "1796749688863-ed2180f5",
-  "path": "evidence/api-a/runs/1796749688863-ed2180f5",
+  "runId": "1796750099615-d7cbc5b0",
+  "path": "evidence/api-a/runs/1796750099615-d7cbc5b0",
   "counts": {
-    "Pass": 2,
-    "Fail": 0,
+    "Pass": 1,
+    "Fail": 1,
     "Inconclusive": 0,
     "Blocked": 0
   },
   "scope": [
     "A-003",
-    "A-004"
+    "A-030"
   ]
 }

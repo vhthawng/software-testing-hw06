@@ -1,6 +1,6 @@
 # API-A — 48 case hiện tại, sau review lần hai
 
-42 AI + 6 HUMAN. Tất cả Not Run. Verdict 42 AI giữ 25 VALID/17 INCOMPLETE. [Review đã ghi](human-review.md) · [Coverage](coverage-matrix.md) · [Review lần hai](student-feedback-2.json).
+42 AI + 6 HUMAN. Đã chạy 48 case; actual/status bên dưới. JSON thiết kế giữ riêng; test-cases.executed.json là bản ghép actual. Verdict 42 AI giữ 25 VALID/17 INCOMPLETE. [Review đã ghi](human-review.md) · [Coverage](coverage-matrix.md) · [Review lần hai](student-feedback-2.json).
 
 <a id="a-001"></a>
 
@@ -40,7 +40,7 @@
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-001.json); **Execution: Pass**. Human verdict giữ nguyên.
 
 <a id="a-002"></a>
 
@@ -80,7 +80,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-002.json); **Execution: Fail**. Human verdict giữ nguyên.
 
 <a id="a-003"></a>
 
@@ -120,7 +120,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-003.json); **Execution: Pass**. Human verdict giữ nguyên.
 
 <a id="a-004"></a>
 
@@ -160,7 +160,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-004.json); **Execution: Pass**. Human verdict giữ nguyên.
 
 <a id="a-005"></a>
 
@@ -200,7 +200,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-005.json); **Execution: Fail**. Human verdict giữ nguyên.
 
 <a id="a-006"></a>
 
@@ -240,7 +240,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-006.json); **Execution: Fail**. Human verdict giữ nguyên.
 
 <a id="a-007"></a>
 
@@ -280,7 +280,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-007.json); **Execution: Fail**. Human verdict giữ nguyên.
 
 <a id="a-008"></a>
 
@@ -320,7 +320,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-008.json); **Execution: Fail**. Human verdict giữ nguyên.
 
 <a id="a-009"></a>
 
@@ -360,7 +360,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-009.json); **Execution: Fail**. Human verdict giữ nguyên.
 
 <a id="a-010"></a>
 
@@ -400,7 +400,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-010.json); **Execution: Fail**. Human verdict giữ nguyên.
 
 <a id="a-011"></a>
 
@@ -443,7 +443,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-011.json); **Execution: Fail**. Human verdict giữ nguyên.
 
 <a id="a-012"></a>
 
@@ -483,7 +483,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-012.json); **Execution: Inconclusive**. Human verdict giữ nguyên.
 
 <a id="a-013"></a>
 
@@ -522,7 +522,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-013.json); **Execution: Inconclusive**. Human verdict giữ nguyên.
 
 <a id="a-014"></a>
 
@@ -565,7 +565,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-014.json); **Execution: Inconclusive**. Human verdict giữ nguyên.
 
 <a id="a-015"></a>
 
@@ -605,7 +605,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-015.json); **Execution: Inconclusive**. Human verdict giữ nguyên.
 
 <a id="a-016"></a>
 
@@ -645,7 +645,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-016.json); **Execution: Inconclusive**. Human verdict giữ nguyên.
 
 <a id="a-017"></a>
 
@@ -684,7 +684,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-017.json); **Execution: Inconclusive**. Human verdict giữ nguyên.
 
 <a id="a-018"></a>
 
@@ -726,7 +726,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-018.json); **Execution: Inconclusive**. Human verdict giữ nguyên.
 
 <a id="a-019"></a>
 
@@ -766,7 +766,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-019.json); **Execution: Inconclusive**. Human verdict giữ nguyên.
 
 <a id="a-020"></a>
 
@@ -806,7 +806,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-020.json); **Execution: Inconclusive**. Human verdict giữ nguyên.
 
 <a id="a-021"></a>
 
@@ -846,7 +846,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-021.json); **Execution: Inconclusive**. Human verdict giữ nguyên.
 
 <a id="a-022"></a>
 
@@ -885,7 +885,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-022.json); **Execution: Inconclusive**. Human verdict giữ nguyên.
 
 <a id="a-023"></a>
 
@@ -921,7 +921,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-023.json); **Execution: Inconclusive**. Human verdict giữ nguyên.
 
 <a id="a-024"></a>
 
@@ -970,7 +970,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-024.json); **Execution: Pass**. Human verdict giữ nguyên.
 
 <a id="a-025"></a>
 
@@ -1019,7 +1019,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-025.json); **Execution: Pass**. Human verdict giữ nguyên.
 
 <a id="a-026"></a>
 
@@ -1068,7 +1068,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-026.json); **Execution: Pass**. Human verdict giữ nguyên.
 
 <a id="a-027"></a>
 
@@ -1117,7 +1117,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-027.json); **Execution: Pass**. Human verdict giữ nguyên.
 
 <a id="a-028"></a>
 
@@ -1166,7 +1166,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-028.json); **Execution: Pass**. Human verdict giữ nguyên.
 
 <a id="a-029"></a>
 
@@ -1209,7 +1209,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-029.json); **Execution: Pass**. Human verdict giữ nguyên.
 
 <a id="a-030"></a>
 
@@ -1258,7 +1258,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-030.json); **Execution: Fail**. Human verdict giữ nguyên.
 
 <a id="a-031"></a>
 
@@ -1307,7 +1307,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-031.json); **Execution: Fail**. Human verdict giữ nguyên.
 
 <a id="a-032"></a>
 
@@ -1356,7 +1356,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-032.json); **Execution: Pass**. Human verdict giữ nguyên.
 
 <a id="a-033"></a>
 
@@ -1403,7 +1403,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-033.json); **Execution: Pass**. Human verdict giữ nguyên.
 
 <a id="a-034"></a>
 
@@ -1450,7 +1450,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-034.json); **Execution: Pass**. Human verdict giữ nguyên.
 
 <a id="a-035"></a>
 
@@ -1496,7 +1496,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-035.json); **Execution: Pass**. Human verdict giữ nguyên.
 
 <a id="a-036"></a>
 
@@ -1544,7 +1544,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-036.json); **Execution: Pass**. Human verdict giữ nguyên.
 
 <a id="a-037"></a>
 
@@ -1592,7 +1592,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-037.json); **Execution: Pass**. Human verdict giữ nguyên.
 
 <a id="a-038"></a>
 
@@ -1636,7 +1636,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-038.json); **Execution: Inconclusive**. Human verdict giữ nguyên.
 
 <a id="a-039"></a>
 
@@ -1678,7 +1678,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-039.json); **Execution: Pass**. Human verdict giữ nguyên.
 
 <a id="a-040"></a>
 
@@ -1721,7 +1721,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-040.json); **Execution: Fail**. Human verdict giữ nguyên.
 
 <a id="a-041"></a>
 
@@ -1761,7 +1761,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-041.json); **Execution: Inconclusive**. Human verdict giữ nguyên.
 
 <a id="a-042"></a>
 
@@ -1801,7 +1801,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-042.json); **Execution: Inconclusive**. Human verdict giữ nguyên.
 
 <a id="a-043"></a>
 
@@ -1843,7 +1843,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-043.json); **Execution: Pass**. Human verdict giữ nguyên.
 
 <a id="a-044"></a>
 
@@ -1885,7 +1885,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-044.json); **Execution: Pass**. Human verdict giữ nguyên.
 
 <a id="a-045"></a>
 
@@ -1928,7 +1928,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-045.json); **Execution: Fail**. Human verdict giữ nguyên.
 
 <a id="a-046"></a>
 
@@ -1971,7 +1971,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-046.json); **Execution: Pass**. Human verdict giữ nguyên.
 
 <a id="a-047"></a>
 
@@ -2017,7 +2017,7 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-047.json); **Execution: Fail**. Human verdict giữ nguyên.
 
 <a id="a-048"></a>
 
@@ -2061,5 +2061,5 @@ Actual=null; Execution=Not Run; evidence/bugs trống.
 
 **Cleanup:** Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp
 
-Actual=null; Execution=Not Run; evidence/bugs trống.
+Actual: [response trace](../../evidence/api-a/runs/1796749922638-6accaf75/A-048.json); **Execution: Fail**. Human verdict giữ nguyên.
 

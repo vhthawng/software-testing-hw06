@@ -3176,7 +3176,7 @@ Xem [48 case đã cập nhật](D:/university/software-testing/HW06/api-tests/AP
 
 ## M002634 — user — chat
 
-Thời gian: 2026-12-08T23:59:26.684000+07:00; turn: `01a25698-85b4-7591-aa33-5df2218dfe2d`; artifacts: chưa ánh xạ.
+Thời gian: 2026-12-08T23:59:26.684000+07:00; turn: `01a25698-85b4-7591-aa33-5df2218dfe2d`; artifacts: A25.
 
 ````text
 commit, push rồi thực hiện các công việc còn lại
@@ -3187,7 +3187,7 @@ commit, push rồi thực hiện các công việc còn lại
 
 ## M002639 — assistant — commentary
 
-Thời gian: 2026-12-08T23:59:50.409000+07:00; turn: `01a25698-85b4-7591-aa33-5df2218dfe2d`; artifacts: chưa ánh xạ.
+Thời gian: 2026-12-08T23:59:50.409000+07:00; turn: `01a25698-85b4-7591-aa33-5df2218dfe2d`; artifacts: A25.
 
 ````text
 Mình sẽ commit/push bản sửa review lần hai trước, rồi triển khai phần thực thi API-A và lưu kết quả thật. Sau đó mình sẽ xử lý bug/CI theo plan; khi tới phần cần bạn human audit cho API tiếp theo, mình sẽ tổng hợp đúng nội dung cần bạn làm.
@@ -3198,7 +3198,7 @@ Mình sẽ commit/push bản sửa review lần hai trước, rồi triển khai
 
 ## M002683 — assistant — commentary
 
-Thời gian: 2026-12-09T00:03:18.917000+07:00; turn: `01a25698-85b4-7591-aa33-5df2218dfe2d`; artifacts: chưa ánh xạ.
+Thời gian: 2026-12-09T00:03:18.917000+07:00; turn: `01a25698-85b4-7591-aa33-5df2218dfe2d`; artifacts: A25.
 
 ````text
 Đã commit/push review lần hai ở `c6d6f08`. Mình đang dựng collection và runner cho API-A, với tài khoản riêng cho từng case để lỗi đổi role không làm nhiễu case sau. Báo cáo sẽ tách **Pass/Fail có oracle**, **Inconclusive cho phần chỉ quan sát**, và **Blocked do fixture**, đồng thời giữ nguyên verdict review của bạn.
@@ -3209,10 +3209,43 @@ Thời gian: 2026-12-09T00:03:18.917000+07:00; turn: `01a25698-85b4-7591-aa33-5d
 
 ## M002713 — assistant — commentary
 
-Thời gian: 2026-12-09T00:05:31.993000+07:00; turn: `01a25698-85b4-7591-aa33-5df2218dfe2d`; artifacts: chưa ánh xạ.
+Thời gian: 2026-12-09T00:05:31.993000+07:00; turn: `01a25698-85b4-7591-aa33-5df2218dfe2d`; artifacts: A25.
 
 ````text
 Ba case mẫu đã chạy thật: **A-003 và A-004 pass; A-002 fail đúng một assertion** vì hệ thống lưu số điện thoại 9 chữ số trái FR-04. Mình sẽ dùng hai case pass cho commit CI xanh, sau đó thêm A-002 cho commit CI có đúng một case fail. SUT được giữ nguyên.
+
+````
+
+<a id="m002808"></a>
+
+## M002808 — assistant — commentary
+
+Thời gian: 2026-12-09T00:11:10.809000+07:00; turn: `01a25698-85b4-7591-aa33-5df2218dfe2d`; artifacts: A25.
+
+````text
+**CI mẫu thứ nhất đã xanh**: run `48114952562` chạy đúng A-003/A-004, cả hai pass. Mình đã tải artifacts thật và tạo [issue #1](https://github.com/vhthawng/software-testing-hw06/issues/1) cho lỗi phone 9 chữ số, kèm ảnh report Newman. Tiếp theo là commit CI thứ hai chỉ thêm A-002.
+
+````
+
+<a id="m002837"></a>
+
+## M002837 — assistant — commentary
+
+Thời gian: 2026-12-09T00:13:03.798000+07:00; turn: `01a25698-85b4-7591-aa33-5df2218dfe2d`; artifacts: A25.
+
+````text
+**Hai mốc CI đã đúng phương án đã chốt:** run đầu 2 pass; run sau 2 pass và chỉ A-002 fail, không có case bị Blocked. Suite API-A đang chạy tiếp và đã ghi nhận thêm các vi phạm phone validation cùng lỗi đổi `role`; các probe thiếu đặc tả được giữ `Inconclusive`, không tính là Pass.
+
+````
+
+<a id="m002879"></a>
+
+## M002879 — assistant — commentary
+
+Thời gian: 2026-12-09T00:15:19.255000+07:00; turn: `01a25698-85b4-7591-aa33-5df2218dfe2d`; artifacts: A25.
+
+````text
+Suite 48 case đã chạy xong: **19 Pass, 14 Fail, 15 Inconclusive, 0 Blocked**. Các failure hiện quy về hai nhóm đã có bằng chứng: phone sai vẫn được lưu và client đổi được `role`. Mình đang hoàn thiện báo cáo/ảnh thật và issue cho nhóm role; không đổi expected hoặc sửa SUT để làm suite xanh.
 
 ````
 

@@ -1,6 +1,6 @@
 {
   "current_phase": "3",
-  "phase_status": "API_A_HUMAN_AUDIT_AND_EXTENSION_RECORDED_WITH_GAPS",
+  "phase_status": "API_A_EXECUTED_CONTINUING_API_B",
   "student": {
     "name": "Võ Hữu Thắng",
     "student_id": "23120355",
@@ -64,8 +64,8 @@
     "dependencies_installed": true,
     "sut_seeded_or_reset": true,
     "test_cases_generated": 42,
-    "test_cases_executed": 0,
-    "ci_runs": 0,
+    "test_cases_executed": 48,
+    "ci_runs": 2,
     "original_sut_seeded_or_reset": false,
     "runtime_only": true
   },
@@ -170,8 +170,8 @@
       "blocked": 0,
       "human_audit": "DONE_WITH_17_INCOMPLETE",
       "human_extension": "DONE_6_HUMAN_CASES",
-      "execution": "NOT_STARTED",
-      "bugs": "NOT_STARTED",
+      "execution": "DONE_48_CASES",
+      "bugs": "TWO_REPRODUCED_GROUPS",
       "handover": "docs/phase-03-api-a-handover.md",
       "commits": "REVIEW_2_CHANGES_NOT_COMMITTED",
       "human_audit_counts": {
@@ -187,7 +187,14 @@
       "human_replacements": [
         "A-047",
         "A-048"
-      ]
+      ],
+      "execution_counts": {
+        "Pass": 19,
+        "Fail": 14,
+        "Inconclusive": 15,
+        "Blocked": 0
+      },
+      "bug_report": "docs/API-A-EXECUTION-REPORT.md"
     },
     "API-B": {
       "status": "NOT_STARTED"
@@ -207,5 +214,13 @@
     "scope": "Commit and push API-A analysis, generation, human audit and human extension milestones",
     "history": "Commits created now from saved stage artifacts; no backdating",
     "verification": "Git history and origin/main checked after push"
+  },
+  "ci": {
+    "green_run": 48114952562,
+    "green_cases": 2,
+    "red_run": 48115249862,
+    "red_cases": 3,
+    "red_failing_case": "A-002",
+    "report": "docs/CI-REPORT.md"
   }
 }

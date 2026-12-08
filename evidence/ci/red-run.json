@@ -1,0 +1,136 @@
+{
+  "github": {
+    "conclusion": "failure",
+    "headSha": "bdae8c782c31528ac669ac0f698dbcf1fd0fb3f8",
+    "jobs": [
+      {
+        "completedAt": "2026-12-08T17:11:51Z",
+        "conclusion": "failure",
+        "databaseId": 147650782289,
+        "name": "api-a",
+        "startedAt": "2026-12-08T17:11:34Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-08T17:11:36Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-08T17:11:35Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T17:11:39Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v7",
+            "number": 2,
+            "startedAt": "2026-12-08T17:11:36Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T17:11:41Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@v7",
+            "number": 3,
+            "startedAt": "2026-12-08T17:11:39Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T17:11:43Z",
+            "conclusion": "success",
+            "name": "Run npm ci --ignore-scripts",
+            "number": 4,
+            "startedAt": "2026-12-08T17:11:41Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T17:11:44Z",
+            "conclusion": "success",
+            "name": "Run npm run env:prepare",
+            "number": 5,
+            "startedAt": "2026-12-08T17:11:43Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T17:11:45Z",
+            "conclusion": "success",
+            "name": "Run npm run env:install",
+            "number": 6,
+            "startedAt": "2026-12-08T17:11:44Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T17:11:45Z",
+            "conclusion": "success",
+            "name": "Run npm run env:start",
+            "number": 7,
+            "startedAt": "2026-12-08T17:11:45Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T17:11:47Z",
+            "conclusion": "failure",
+            "name": "Run two passing cases and one real bug case",
+            "number": 8,
+            "startedAt": "2026-12-08T17:11:45Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T17:11:48Z",
+            "conclusion": "success",
+            "name": "Preserve actual results even when tests fail",
+            "number": 9,
+            "startedAt": "2026-12-08T17:11:47Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T17:11:48Z",
+            "conclusion": "success",
+            "name": "Run npm run env:stop",
+            "number": 10,
+            "startedAt": "2026-12-08T17:11:48Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T17:11:48Z",
+            "conclusion": "skipped",
+            "name": "Post Run actions/setup-node@v7",
+            "number": 19,
+            "startedAt": "2026-12-08T17:11:48Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T17:11:49Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v7",
+            "number": 20,
+            "startedAt": "2026-12-08T17:11:48Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-08T17:11:49Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "startedAt": "2026-12-08T17:11:49Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/vhthawng/software-testing-hw06/actions/runs/48115249862/job/147650782289"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/vhthawng/software-testing-hw06/actions/runs/48115249862"
+  },
+  "counts": {
+    "Pass": 2,
+    "Fail": 1,
+    "Inconclusive": 0,
+    "Blocked": 0
+  },
+  "case_ids": [
+    "A-003",
+    "A-004",
+    "A-002"
+  ]
+}

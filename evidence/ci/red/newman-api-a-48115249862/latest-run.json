@@ -1,0 +1,15 @@
+{
+  "runId": "1796749906065-9c595914",
+  "path": "evidence/api-a/runs/1796749906065-9c595914",
+  "counts": {
+    "Pass": 2,
+    "Fail": 1,
+    "Inconclusive": 0,
+    "Blocked": 0
+  },
+  "scope": [
+    "A-003",
+    "A-004",
+    "A-002"
+  ]
+}

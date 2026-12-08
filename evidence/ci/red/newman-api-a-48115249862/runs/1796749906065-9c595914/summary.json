@@ -1,0 +1,46 @@
+{
+  "runId": "1796749906065-9c595914",
+  "baseUrl": "http://127.0.0.1:3000",
+  "studentId": "23120355",
+  "scope": [
+    "A-003",
+    "A-004",
+    "A-002"
+  ],
+  "counts": {
+    "Pass": 2,
+    "Fail": 1,
+    "Inconclusive": 0,
+    "Blocked": 0
+  },
+  "cases": [
+    {
+      "id": "A-003",
+      "status": "Pass",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 3,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-004",
+      "status": "Pass",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 3,
+      "failedAssertions": 0
+    },
+    {
+      "id": "A-002",
+      "status": "Fail",
+      "origin": "AI",
+      "humanVerdict": "VALID",
+      "assertions": 3,
+      "failedAssertions": 1
+    }
+  ],
+  "sourceRevision": "85af3ba875c88283615e22cb108f13e2fccaf0e9",
+  "caseCounting": "One canonical case ID, not request or assertion count.",
+  "isolation": "Fresh A/B per case; SUT unchanged.",
+  "credentialRedaction": true
+}

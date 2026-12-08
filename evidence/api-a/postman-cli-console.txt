@@ -1,0 +1,75 @@
+No authorization data found. Please use the `postman login` command.
+Refer:https://learning.postman.com/docs/postman-cli/postman-cli-options/#postman-login
+
+Running your collection...
+postman
+
+HW06 API-A A-003
+
+Root SETUP A-003 control PUT
+
+  -
+  | 'X-Student-Id:', '23120355'
+  -
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296 B, 931 ms]
+
+Root SETUP A-003 control GET
+
+  -
+  | 'X-Student-Id:', '23120355'
+  -
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 567 B, 19 ms]
+  Pass  SETUP A-003 control persists
+
+Root SETUP A-003 baseline PUT
+
+  -
+  | 'X-Student-Id:', '23120355'
+  -
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296 B, 511 ms]
+
+Root SETUP A-003 baseline GET
+
+  -
+  | 'X-Student-Id:', '23120355'
+  -
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 545 B, 9 ms]
+  Pass  SETUP A-003 baseline restored
+
+Root A-003-put
+
+  -
+  | 'X-Student-Id:', '23120355'
+  -
+  PUT http://127.0.0.1:3000/api/users/me [200 OK, 296 B, 445 ms]
+
+Root A-003-get
+
+  -
+  | 'X-Student-Id:', '23120355'
+  -
+  GET http://127.0.0.1:3000/api/users/me [200 OK, 567 B, 6 ms]
+  Pass  A-003 A-003-AS1
+
+------------------------------------------------------------------------
+|                         |             executed |              failed |
+--------------------------+----------------------+----------------------
+|              iterations |                    1 |                   0 |
+--------------------------+----------------------+----------------------
+|                requests |                    6 |                   0 |
+--------------------------+----------------------+----------------------
+|            test-scripts |                    3 |                   0 |
+--------------------------+----------------------+----------------------
+|      prerequest-scripts |                    6 |                   0 |
+--------------------------+----------------------+----------------------
+|              assertions |                    3 |                   0 |
+------------------------------------------------------------------------
+| total run duration: 2.4 s                                            |
+------------------------------------------------------------------------
+| total data received: 959 B (approx)                                  |
+------------------------------------------------------------------------
+| average response time: 320 ms [min: 6 ms, max: 931 ms, s.d.: 344 ms] |
+------------------------------------------------------------------------
+Postman credentials are required for publishing run details to Postman cloud.
+Please specify it by using the `postman login` command
+

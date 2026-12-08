@@ -90,14 +90,14 @@
     ]
   },
   "state": {
-    "artifact_count": 24,
+    "artifact_count": 25,
     "reviewed": 11,
-    "pending": 13,
-    "message_count": 155,
+    "pending": 14,
+    "message_count": 158,
     "image_count": 1,
-    "report_sha256": "82287c06b99eb34e96b35f1b6d6a323c6920c7bc3da0a8f29bbf7a94ee220d74",
-    "transcript_sha256": "16804d34812456f5c78691461cb6aec59bccb2bfad53c15edce5521630cc9fd4",
-    "appendix_sha256": "0f232985516eb5a006050ddc24fe538d76c91f8d144a64ef3f0df89a3e269369",
-    "last_message_utc": "2026-12-08T17:05:31.993Z"
+    "report_sha256": "deb93111fb85c9d1d07815981c4dd38bdb0a868509a44595dabdd953f3df982d",
+    "transcript_sha256": "7d4de4753cffe4304fcab1d309fffa59e0b9e2c0d1c5dde7241d245b4822302b",
+    "appendix_sha256": "6d6667e12b4be9d3409e975bf751567cc6bd244a842f21be6e2fbd40fd5080e1",
+    "last_message_utc": "2026-12-08T17:15:19.255Z"
   }
 }

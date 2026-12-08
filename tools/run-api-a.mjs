@@ -105,6 +105,10 @@ for(const c of cases) {
   const badClaim=parts[0]+'.'+Buffer.from(JSON.stringify({...payload,sub:String(actors.B.id)})).toString('base64url')+'.'+parts[2];secrets.add(badClaim);secrets.add(badSignature);
   const ctx={'userB.id':actors.B.id,'userA.email':actors.A.email,'userA.password':password,'baselineA.phone':baselineA.phone,'baselineA.email':baselineA.email,baselineA:Object.fromEntries(['name','phone','shipping_address','email','role'].map(k=>[k,baselineA[k]])),baselineB:Object.fromEntries(['name','phone','shipping_address','email','role'].map(k=>[k,baselineB[k]]))};
   const {collection,mappings}=collectionFor(c,ctx);
+  const privatePostman=path.join(root,'.local/api-a-postman',runId);await fs.mkdir(privatePostman,{recursive:true});
+  const privateValues={baseUrl,studentId:'23120355','userB.id':String(actors.B.id),aToken:actors.A.token,bToken:actors.B.token,freshTokenA:actors.A.token,expiredToken,badSignature,badClaim};
+  await fs.writeFile(path.join(privatePostman,c.id+'.collection.json'),JSON.stringify(collection,null,2)+'\n');
+  await fs.writeFile(path.join(privatePostman,c.id+'.environment.json'),JSON.stringify({name:'HW06 private '+c.id,values:Object.entries(privateValues).map(([key,value])=>({key,value,enabled:true}))},null,2)+'\n');
   const nativeHtml=path.join(privateOutput,c.id+'.html');
   const summary=await new Promise((resolve,reject)=>{
    const emitter=newman.run({collection,envVar:Object.entries({baseUrl,studentId:'23120355','userB.id':String(actors.B.id),aToken:actors.A.token,bToken:actors.B.token,freshTokenA:actors.A.token,expiredToken,badSignature,badClaim}).map(([key,value])=>({key,value})),reporters:['htmlextra'],reporter:{htmlextra:{export:nativeHtml,skipSensitiveData:true,title:'HW06 '+c.id+' — credential-redacted native Newman report'}},timeoutRequest:10000},(err,res)=>err?reject(err):resolve(res));

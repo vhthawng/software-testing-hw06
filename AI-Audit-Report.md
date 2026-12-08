@@ -5,7 +5,7 @@
 # AI Audit Report — HW06 API Testing
 
 <!-- BEGIN AUDIT STATUS -->
-**Trạng thái:** 11/24 artifact có verdict; VALID: 11, INVALID: 0, INCOMPLETE: 0, chờ đánh giá: 13. Verdict là review artifact, không xác nhận đã thực thi workflow/API.
+**Trạng thái:** 11/25 artifact có verdict; VALID: 11, INVALID: 0, INCOMPLETE: 0, chờ đánh giá: 14. Verdict là review artifact, không xác nhận đã thực thi workflow/API.
 <!-- END AUDIT STATUS -->
 
 ## 1. Thông tin Sinh viên
@@ -34,7 +34,7 @@ Báo cáo ghi nhận thiết kế/tạo skills và các artifacts thực hiện 
 Prompt không được viết lại cho trau chuốt. Thời gian được chuyển từ UTC trong bản ghi sang UTC+07:00. Lý do review A05–A09 được trích từ phát biểu của sinh viên lúc 17:35:14 07/12/2026 (UTC+07:00); ý kiến chấp nhận “oke” được ghi nhận thành VALID. Các căn cứ kỹ thuật bổ sung vẫn được phân biệt với lời review của sinh viên. A01–A04 đã được SV cập nhật VALID trực tiếp và xác nhận trong [bản ghi cập nhật verdict](audit-evidence/verdict-update.json).
 
 <!-- BEGIN AUDIT LIVE LOG -->
-[Nhật ký liên tục nguyên văn](audit-evidence/live-conversation.md): 155 message (44 từ người dùng, 111 từ AI), 40 lượt; 23 lượt chưa ánh xạ artifact. Message count không phải artifact count.
+[Nhật ký liên tục nguyên văn](audit-evidence/live-conversation.md): 158 message (44 từ người dùng, 114 từ AI), 40 lượt; 22 lượt chưa ánh xạ artifact. Message count không phải artifact count.
 <!-- END AUDIT LIVE LOG -->
 
 ## 3. Bảng Audit — Một hàng cho mỗi artifact
@@ -67,7 +67,7 @@ Prompt không được viết lại cho trau chuốt. Thời gian được chuy�
 
 | Codex; HUMAN cung cấp audit và 6 case bổ sung | A24 — [Áp dụng review/extension API-A](audit-evidence/api-a-human-review-applied.md), [bản sửa review lần hai](audit-evidence/api-a-review-2-outputs.md), [manifest](audit-evidence/api-a-human-review-manifest.json) | Chờ SV đánh giá | Giữ 25 VALID/0 INVALID/17 INCOMPLETE cho 42 case AI; 6 HUMAN A-043–048 kèm lý do bỏ sót. A-014 ASCII prefix, A-029 fixture kiểm tra offline. | Không tự nâng verdict; A-048 conditional probe; gaps còn mở; không thực thi HTTP. Đây là nhãn từng case, không tự suy thành verdict VALID của mọi artifact. |
 
-| Codex; SV giao commit/push rồi tiếp tục công việc | A25 — [API-A execution và CI](audit-evidence/api-a-execution-initial.md) | Chờ SV đánh giá | Newman chạy thật A-003/A-004 pass, A-002 fail vì persisted phone 9 chữ số. Fixtures tách actor, pre-request MSSV, native HTML và trace redacted. | Giữ bug/SUT gốc; CI đầu chỉ 2 case; kết quả CI/full suite cập nhật theo run thật, không giả lập. |
+| Codex; SV giao commit/push rồi tiếp tục công việc | A25 — [API-A execution ban đầu](audit-evidence/api-a-execution-initial.md), [48-case/CI actual results](audit-evidence/api-a-execution-final.json) | Chờ SV đánh giá | Newman chạy thật A-003/A-004 pass, A-002 fail vì persisted phone 9 chữ số. Fixtures tách actor, pre-request MSSV, native HTML và trace redacted. | Giữ bug/SUT gốc; CI đầu chỉ 2 case; kết quả CI/full suite cập nhật theo run thật, không giả lập. |
 
 
 Phản hồi review pseudocode mới: SV nhận xét phù hợp diagram và orchestration hợp lý, yêu cầu làm rõ kiểm tra coverage targets. [Nguyên văn và nguồn](audit-evidence/phase-02-coverage-feedback.json); [bản AI sửa A19/A21](audit-evidence/phase-02-coverage-update.md). Không tự gán verdict cho A20/A21 hoặc coi SV đã xác nhận bản sửa mới.
@@ -100,12 +100,12 @@ Các verdict được lấy từ bảng artifact do SV cập nhật. [Xác nhậ
 <!-- BEGIN AUDIT SUMMARY -->
 | Chỉ số | Số lượng | Tỉ lệ |
 |---|---|---|
-| Artifact đưa vào audit | 24 | 100% danh sách |
-| Artifact đã được SV gắn verdict | 11 | 45,83% danh sách |
+| Artifact đưa vào audit | 25 | 100% danh sách |
+| Artifact đã được SV gắn verdict | 11 | 44,00% danh sách |
 | VALID | 11 | 100,00% artifact đã review |
 | INVALID | 0 | 0,00% artifact đã review |
 | INCOMPLETE | 0 | 0,00% artifact đã review |
-| Artifact chờ verdict | 13 | 54,17% danh sách |
+| Artifact chờ verdict | 14 | 56,00% danh sách |
 <!-- END AUDIT SUMMARY -->
 
 Verdict phản ánh review artifact, không quy đổi thành kết quả thực thi workflow hoặc API.

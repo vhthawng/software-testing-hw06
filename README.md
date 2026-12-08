@@ -4,7 +4,7 @@ Sinh viên: **Võ Hữu Thắng — 23120355**. Lớp/khóa và deadline: sinh v
 
 ## Trạng thái thực hiện
 
-**Giai đoạn 3 — API-A đã ghi human audit (25 VALID/17 INCOMPLETE) và tích hợp 6 case HUMAN.** Tổng 48 case, chưa thực thi; gaps còn mở. API-B/C chưa bắt đầu.
+**Giai đoạn 3 — API-A đã chạy 48 case: 19 Pass, 14 Fail, 15 Inconclusive, 0 Blocked; hai nhóm bug đã tái hiện.** Hai CI mẫu đã có run xanh/đỏ thật, API-B/C chưa thực thi.
 
 | Pool | Tính năng | API mục tiêu |
 |---|---|---|
@@ -16,6 +16,8 @@ Sinh viên đã xác nhận bộ ba không trùng nhóm. Báo cáo HW02 chỉ đ
 
 ## Tài liệu điều hướng
 
+- [API-A: kết quả thực thi](docs/API-A-EXECUTION-REPORT.md).
+- [CI: hai run mẫu thật](docs/CI-REPORT.md).
 - [API-A: bàn giao và review 42 case](docs/phase-03-api-a-handover.md).
 - [Generator: bàn giao và việc review Giai đoạn 2](docs/phase-02-generator.md).
 - [Pseudocode generator](docs/generator-pseudocode.md).
@@ -36,17 +38,17 @@ Mỗi chặng: HUMAN hướng dẫn → AI thực hiện và tự kiểm tra →
 
 Giữ nguyên SUT. CI tăng dần: commit đầu có hai case thật đang pass; commit sau thêm một case tái hiện bug thật để có đúng một case fail; sau đó tiếp tục full suite và ghi toàn bộ kết quả. Báo cáo ghi đúng số case của từng run.
 
-## Test summary — chưa có kết quả thực thi
+## Test summary — kết quả hiện tại
 
 | Chỉ số | Hiện tại |
 |---|---|
 | API mục tiêu đã chọn | 3 |
 | Test case AI đã sinh cho HW06 | 42; human audit: 25 VALID / 0 INVALID / 17 INCOMPLETE |
 | Test case HUMAN tự bổ sung cho HW06 | 6 (API-A: A-043–A-048) |
-| Test case HW06 đã thực thi | 0 |
-| Pass / Fail từ thực thi HW06 | 0 / 0 |
-| Bug HW06 đã tái hiện/xác nhận | 0 |
-| Newman của bộ test nghiệp vụ / CI runs HW06 | Chưa chạy |
+| Test case HW06 đã thực thi | 48 (API-A) |
+| Pass / Fail từ thực thi HW06 | 19 / 14; Inconclusive 15, Blocked 0 |
+| Bug HW06 đã tái hiện/xác nhận | 2 nhóm lỗi API-A |
+| Newman của bộ test nghiệp vụ / CI runs HW06 | API-A 48 case; 2 run CI mẫu đã xác minh |
 | Newman smoke hạ tầng riêng | 1 request, 2 assertions, 0 failures; không tính vào số case bài tập |
 
 Các số 0 chỉ phản ánh chưa thực hiện, không phải hệ thống không có lỗi hoặc bài đã đạt yêu cầu. Các unit tests của audit logger không tính là test API HW06.
