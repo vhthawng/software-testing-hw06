@@ -18,3 +18,5 @@ Actual: PUT returns HTTP 200, fresh login/profile contains `role:"admin"`. A-030
 Screenshot captured from actual native Newman HTML in Chrome:
 
 ![Actual A-030 Newman report](../evidence/api-a/runs/1796750099615-d7cbc5b0/A-030-report.png)
+
+GitHub Issue: https://github.com/vhthawng/software-testing-hw06/issues/2

@@ -1,6 +1,6 @@
 {
   "current_phase": "3",
-  "phase_status": "API_A_EXECUTED_CONTINUING_API_B",
+  "phase_status": "API_A_COMPLETE_READY_FOR_API_B",
   "student": {
     "name": "Võ Hữu Thắng",
     "student_id": "23120355",
@@ -65,7 +65,7 @@
     "sut_seeded_or_reset": true,
     "test_cases_generated": 42,
     "test_cases_executed": 48,
-    "ci_runs": 2,
+    "ci_runs": 3,
     "original_sut_seeded_or_reset": false,
     "runtime_only": true
   },
@@ -73,7 +73,7 @@
     "0": "COMMITTED_ON_ORIGIN",
     "1": "COMPLETED",
     "2": "COMPLETED",
-    "3": "API_A_AUDIT_EXTENSION_RECORDED",
+    "3": "API_A_COMPLETE_READY_FOR_API_B",
     "4": "NOT_STARTED",
     "5": "NOT_STARTED",
     "final_submission": "NOT_STARTED"
@@ -171,9 +171,13 @@
       "human_audit": "DONE_WITH_17_INCOMPLETE",
       "human_extension": "DONE_6_HUMAN_CASES",
       "execution": "DONE_48_CASES",
-      "bugs": "TWO_REPRODUCED_GROUPS",
+      "bugs": "TWO_REPRODUCED_GROUPS_WITH_GITHUB_ISSUES",
+      "bug_issues": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/1",
+        "https://github.com/vhthawng/software-testing-hw06/issues/2"
+      ],
       "handover": "docs/phase-03-api-a-handover.md",
-      "commits": "REVIEW_2_CHANGES_NOT_COMMITTED",
+      "commits": "PUSHED_UP_TO_EXECUTION_AND_BUGS",
       "human_audit_counts": {
         "VALID": 25,
         "INVALID": 0,
@@ -181,7 +185,7 @@
       },
       "human_cases": 6,
       "total_cases": 48,
-      "expired_fixture": "OFFLINE_VERIFIED_NOT_EXECUTED",
+      "expired_fixture": "EXECUTED_A029_PASS_HUMAN_VERDICT_PRESERVED_INCOMPLETE",
       "execution_eligible_without_reaudit": 31,
       "review_revision": 2,
       "human_replacements": [
@@ -221,6 +225,8 @@
     "red_run": 48115249862,
     "red_cases": 3,
     "red_failing_case": "A-002",
+    "api_a_full_run": 48117255609,
+    "api_a_full_cases": 48,
     "report": "docs/CI-REPORT.md"
   }
 }

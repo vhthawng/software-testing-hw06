@@ -6,6 +6,7 @@ Repo: [vhthawng/software-testing-hw06](https://github.com/vhthawng/software-test
 |---|---|---|---|---|
 | 1 | `5bedead32e104478631f982330504f952496e28d` | A-003, A-004 | [48114952562](https://github.com/vhthawng/software-testing-hw06/actions/runs/48114952562) | 2 Pass, 0 Fail, pipeline success |
 | 2 | `bdae8c782c31528ac669ac0f698dbcf1fd0fb3f8` | Giữ hai case, thêm A-002 | [48115249862](https://github.com/vhthawng/software-testing-hw06/actions/runs/48115249862) | 2 Pass, chỉ A-002 Fail, 0 Blocked, pipeline failure |
+| Mở rộng API-A | `485d315fbbdfc508256390185486376503ee9854` | Toàn bộ 48 case API-A (A-001–A-048) | [48117255609](https://github.com/vhthawng/software-testing-hw06/actions/runs/48117255609) | 19 Pass, 14 Fail (2 nhóm bug [#1](https://github.com/vhthawng/software-testing-hw06/issues/1), [#2](https://github.com/vhthawng/software-testing-hw06/issues/2)), 15 Inconclusive, 0 Blocked, pipeline failure |
 
 Artifacts đã download để đối chiếu counts: [green metadata](../evidence/ci/green-run.json), [red metadata](../evidence/ci/red-run.json), thư mục evidence/ci/green và evidence/ci/red chứa HTML/trace/summary thực tế. Run đỏ thất bại ở step test, không phải dependency/fixture/startup.
 

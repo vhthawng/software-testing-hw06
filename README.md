@@ -47,8 +47,8 @@ Giữ nguyên SUT. CI tăng dần: commit đầu có hai case thật đang pass;
 | Test case HUMAN tự bổ sung cho HW06 | 6 (API-A: A-043–A-048) |
 | Test case HW06 đã thực thi | 48 (API-A) |
 | Pass / Fail từ thực thi HW06 | 19 / 14; Inconclusive 15, Blocked 0 |
-| Bug HW06 đã tái hiện/xác nhận | 2 nhóm lỗi API-A |
-| Newman của bộ test nghiệp vụ / CI runs HW06 | API-A 48 case; 2 run CI mẫu đã xác minh |
+| Bug HW06 đã tái hiện/xác nhận | 2 nhóm lỗi API-A ([GitHub #1](https://github.com/vhthawng/software-testing-hw06/issues/1), [GitHub #2](https://github.com/vhthawng/software-testing-hw06/issues/2)) |
+| Newman của bộ test nghiệp vụ / CI runs HW06 | API-A 48 case; 2 run CI mẫu + 1 run mở rộng 48 case API-A đã xác minh |
 | Newman smoke hạ tầng riêng | 1 request, 2 assertions, 0 failures; không tính vào số case bài tập |
 
 Các số 0 chỉ phản ánh chưa thực hiện, không phải hệ thống không có lỗi hoặc bài đã đạt yêu cầu. Các unit tests của audit logger không tính là test API HW06.
