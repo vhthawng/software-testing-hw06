@@ -1,0 +1,139 @@
+{
+  "initial": {
+    "errors": [],
+    "designed": {
+      "numerator": 41,
+      "denominator": 42,
+      "percent": 97.61904761904762
+    },
+    "requirementCoverage": [
+      {
+        "id": "B-AUTH",
+        "status": "FULL"
+      },
+      {
+        "id": "B-SERVER-TOTAL",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "B-CART-CLEAR",
+        "status": "FULL"
+      },
+      {
+        "id": "B-ORDER-INIT",
+        "status": "FULL"
+      },
+      {
+        "id": "B-STATE-VALID",
+        "status": "FULL"
+      },
+      {
+        "id": "B-STATE-GUARD",
+        "status": "FULL"
+      },
+      {
+        "id": "B-OWNERSHIP",
+        "status": "FULL"
+      },
+      {
+        "id": "B-SEC-JWT",
+        "status": "FULL"
+      },
+      {
+        "id": "B-SEC-ADMIN",
+        "status": "FULL"
+      },
+      {
+        "id": "B-SEC-SQL",
+        "status": "FULL"
+      },
+      {
+        "id": "B-SEC-XSS-BOUNDARY",
+        "status": "UNCOVERED"
+      }
+    ],
+    "clarification": [
+      "dom:total_presence_type_gap",
+      "dom:address_policy_gap",
+      "dom:empty_cart_gap",
+      "dom:cart_price_authority_gap",
+      "dt:r3_empty_match",
+      "sec:xss_api_boundary",
+      "st:cart_replay_empty_gap",
+      "st:ambig_admin_cancel_shipping",
+      "rs:success_contract_gap",
+      "rs:error_contract_gap"
+    ],
+    "executed": 0,
+    "verified": 0
+  },
+  "revised": {
+    "errors": [],
+    "designed": {
+      "numerator": 42,
+      "denominator": 42,
+      "percent": 100
+    },
+    "requirementCoverage": [
+      {
+        "id": "B-AUTH",
+        "status": "FULL"
+      },
+      {
+        "id": "B-SERVER-TOTAL",
+        "status": "FULL"
+      },
+      {
+        "id": "B-CART-CLEAR",
+        "status": "FULL"
+      },
+      {
+        "id": "B-ORDER-INIT",
+        "status": "FULL"
+      },
+      {
+        "id": "B-STATE-VALID",
+        "status": "FULL"
+      },
+      {
+        "id": "B-STATE-GUARD",
+        "status": "FULL"
+      },
+      {
+        "id": "B-OWNERSHIP",
+        "status": "FULL"
+      },
+      {
+        "id": "B-SEC-JWT",
+        "status": "FULL"
+      },
+      {
+        "id": "B-SEC-ADMIN",
+        "status": "FULL"
+      },
+      {
+        "id": "B-SEC-SQL",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "B-SEC-XSS-BOUNDARY",
+        "status": "UNCOVERED"
+      }
+    ],
+    "clarification": [
+      "dom:total_presence_type_gap",
+      "dom:address_policy_gap",
+      "dom:empty_cart_gap",
+      "dom:cart_price_authority_gap",
+      "dt:r3_empty_match",
+      "sec:xss_api_boundary",
+      "st:cart_replay_empty_gap",
+      "st:ambig_admin_cancel_shipping",
+      "rs:success_contract_gap",
+      "rs:error_contract_gap",
+      "sec:sql_parameterized_proof"
+    ],
+    "executed": 0,
+    "verified": 0
+  }
+}
