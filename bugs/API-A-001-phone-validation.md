@@ -21,3 +21,5 @@ Actual: PUT trả HTTP 200 `{"message":"Profile updated"}`; GET trả phone `099
 - Screenshot dưới đây được chụp bằng Chrome từ native HTML report thực tế, không dựng ảnh. Đây không phải screenshot UI Postman Console.
 
 ![Actual Newman A-002 report](../evidence/api-a/runs/1796749499791-b1bb8112/A-002-report.png)
+
+GitHub Issue: https://github.com/vhthawng/software-testing-hw06/issues/1

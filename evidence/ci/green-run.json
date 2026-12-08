@@ -1,0 +1,18 @@
+{
+  "github": {
+    "conclusion": "success",
+    "headSha": "5bedead32e104478631f982330504f952496e28d",
+    "status": "completed",
+    "url": "https://github.com/vhthawng/software-testing-hw06/actions/runs/48114952562"
+  },
+  "counts": {
+    "Pass": 2,
+    "Fail": 0,
+    "Inconclusive": 0,
+    "Blocked": 0
+  },
+  "case_ids": [
+    "A-003",
+    "A-004"
+  ]
+}

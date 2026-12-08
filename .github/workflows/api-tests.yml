@@ -21,9 +21,9 @@ jobs:
       - run: npm run env:prepare
       - run: npm run env:install
       - run: npm run env:start
-      - name: Run two verified passing cases
+      - name: Run two passing cases and one real bug case
         id: tests
-        run: node tools/run-api-a.mjs --ids A-003,A-004
+        run: node tools/run-api-a.mjs --ids A-003,A-004,A-002
       - name: Preserve actual results even when tests fail
         if: always()
         uses: actions/upload-artifact@v7
