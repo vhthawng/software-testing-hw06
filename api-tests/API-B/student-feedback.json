@@ -1,0 +1,166 @@
+{
+  "api": "API-B",
+  "source_ref": "audit-evidence/antigravity-conversation.md#AG-T07",
+  "timestamp_local": "2026-12-09T03:59:24+07:00",
+  "counts": {
+    "VALID": 20,
+    "INVALID": 0,
+    "INCOMPLETE": 26,
+    "total_ai_cases": 46
+  },
+  "valid_ids": [
+    "B-001",
+    "B-002",
+    "B-003",
+    "B-004",
+    "B-005",
+    "B-006",
+    "B-007",
+    "B-008",
+    "B-022",
+    "B-023",
+    "B-024",
+    "B-025",
+    "B-027",
+    "B-028",
+    "B-030",
+    "B-033",
+    "B-035",
+    "B-036",
+    "B-037",
+    "B-038"
+  ],
+  "valid_note": "Các case này có mục tiêu và assertions phù hợp với phạm vi kiểm thử. Đặc biệt, B-004–B-008 xử lý đúng FR-08 khi kiểm tra backend không sử dụng tổng tiền giả mạo từ client, thay vì tự áp đặt backend phải reject request. B-027 được đánh giá VALID về thiết kế, với điều kiện fixture expired JWT được chuẩn bị thành công.",
+  "invalid_note": "Không phát hiện expected result nào mâu thuẫn rõ ràng với specification.",
+  "incomplete_entries": [
+    {
+      "ids": [
+        "B-009",
+        "B-010",
+        "B-011",
+        "B-012"
+      ],
+      "reason": "Chưa rõ chính sách xử lý missing, null, string và decimal của total_amount. Tuy nhiên, đã có assertion về server-calculated total.",
+      "correction": "Giữ assertion FR-08, bổ sung kiểm tra tính nhất quán của đơn hàng và giỏ hàng; làm rõ input policy."
+    },
+    {
+      "ids": [
+        "B-013",
+        "B-014",
+        "B-015",
+        "B-016",
+        "B-017"
+      ],
+      "reason": "Thiếu oracle về empty, whitespace, null, missing và sai kiểu của shipping_address.",
+      "correction": "Xác nhận validation rules và bổ sung expected results."
+    },
+    {
+      "ids": [
+        "B-018"
+      ],
+      "reason": "Spec không quy định giới hạn độ dài địa chỉ.",
+      "correction": "Xác định max length trước khi áp dụng BVA."
+    },
+    {
+      "ids": [
+        "B-019"
+      ],
+      "reason": "Body rỗng chỉ được quan sát, bỏ qua bất biến FR-08.",
+      "correction": "Nếu đơn được tạo, kiểm tra tổng tiền do backend tính và giỏ hàng được xóa."
+    },
+    {
+      "ids": [
+        "B-020"
+      ],
+      "reason": "Chưa có quy định rõ về checkout giỏ hàng trống.",
+      "correction": "Làm rõ empty-cart policy; nếu tạo đơn thì tổng tiền phải phù hợp với giỏ hàng."
+    },
+    {
+      "ids": [
+        "B-021"
+      ],
+      "reason": "Chưa xác định backend phải lấy đơn giá từ cart hay catalog.",
+      "correction": "Làm rõ nguồn giá đáng tin cậy và xác minh giá trong cart trước checkout."
+    },
+    {
+      "ids": [
+        "B-026"
+      ],
+      "reason": "JWT bị sửa định danh sang B nhưng assertions chủ yếu kiểm tra A.",
+      "correction": "Chuẩn bị giỏ hàng B và xác minh cả đơn hàng lẫn giỏ hàng B không thay đổi."
+    },
+    {
+      "ids": [
+        "B-029"
+      ],
+      "reason": "Chỉ kiểm tra số dòng trong giỏ B, chưa chứng minh dữ liệu giỏ giữ nguyên.",
+      "correction": "So sánh product ID, quantity, price trước/sau; kiểm tra response hủy đơn trái phép."
+    },
+    {
+      "ids": [
+        "B-031"
+      ],
+      "reason": "Bước checkB chỉ gọi API lịch sử đơn hàng nhưng assertion kết luận cả giỏ hàng không đổi và không rò rỉ dữ liệu.",
+      "correction": "Bổ sung GET cart của B và kiểm tra response có làm lộ dữ liệu B hay không."
+    },
+    {
+      "ids": [
+        "B-032"
+      ],
+      "reason": "Quan sát HTML/script qua API không đủ chứng minh XSS.",
+      "correction": "Giữ dưới dạng security probe; xác minh SEC-04 qua UI riêng."
+    },
+    {
+      "ids": [
+        "B-034"
+      ],
+      "reason": "Replay checkout chỉ quan sát, chưa kiểm tra bất biến server-calculated total.",
+      "correction": "Xác minh không tạo đơn mang tổng tiền của giỏ cũ; làm rõ duplicate-order policy."
+    },
+    {
+      "ids": [
+        "B-039"
+      ],
+      "reason": "Assertion status_not_2xx chưa kiểm tra thông báo lỗi theo FR-10 và có thể chấp nhận cả HTTP 500.",
+      "correction": "Kiểm tra rejection hợp lệ, thông báo lỗi và trạng thái không đổi."
+    },
+    {
+      "ids": [
+        "B-040"
+      ],
+      "reason": "Tiêu đề có delivered → confirmed nhưng steps không kiểm tra transition này.",
+      "correction": "Bổ sung transition còn thiếu và error assertions."
+    },
+    {
+      "ids": [
+        "B-041",
+        "B-042",
+        "B-043"
+      ],
+      "reason": "Chỉ kiểm tra trạng thái không đổi, chưa kiểm tra response lỗi như FR-10 yêu cầu.",
+      "correction": "Bổ sung error assertions cho từng invalid transition."
+    },
+    {
+      "ids": [
+        "B-044"
+      ],
+      "reason": "Sơ đồ FR-10 không có shipping → canceled, nhưng phần mô tả cho phép Admin thao tác khi shipping.",
+      "correction": "Làm rõ Admin cancellation policy trước khi chốt oracle."
+    },
+    {
+      "ids": [
+        "B-045",
+        "B-046"
+      ],
+      "reason": "API §4.3 không cung cấp success/error response schema.",
+      "correction": "Bổ sung response contract; riêng B-046 vẫn có thể kiểm tra authentication rejection theo SEC-02."
+    }
+  ],
+  "coverage_feedback": [
+    "Domain: Chưa kiểm tra việc lưu chính xác shipping_address trong trường hợp checkout thành công.",
+    "State Transition: Bỏ sót transition confirmed → canceled do Admin thực hiện, mặc dù FR-10 quy định rõ.",
+    "Security: B-026, B-029 và B-031 chưa có đầy đủ assertions để chứng minh các nghĩa vụ liên quan.",
+    "Response Schema: Đánh dấu UNKNOWN là hợp lý vì specification thực sự thiếu response contract.",
+    "Cần tính lại kết quả 42/42 (100%) designed coverage và các requirement đang được đánh dấu FULL sau khi hoàn thiện assertions và bổ sung coverage obligations còn thiếu."
+  ]
+}

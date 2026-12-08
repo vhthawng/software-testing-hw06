@@ -1,0 +1,68 @@
+[
+  {
+    "revision": 1,
+    "finding_ids": [
+      "F-B-01",
+      "F-B-02",
+      "F-B-03"
+    ],
+    "summary": "Tách riêng skip/backward transitions (B-042, B-043) và thêm probe GAP-B-06 (B-044); bổ sung assertion bất biến FR-08 cho B-009–B-012; bổ sung B-022 phủ DT-R4 và nghĩa vụ UNKNOWN sec:sql_parameterized_proof để phản ánh đúng phạm vi SEC-05.",
+    "obligations_added": [
+      "sec:sql_parameterized_proof"
+    ],
+    "obligations_removed": [],
+    "cases_added": [
+      "B-022",
+      "B-043",
+      "B-044"
+    ],
+    "cases_revised": [
+      "B-009",
+      "B-010",
+      "B-011",
+      "B-012",
+      "B-042"
+    ]
+  },
+  {
+    "revision": 2,
+    "source_ref": "audit-evidence/antigravity-conversation.md#AG-T07",
+    "summary": "Áp dụng human audit 46 case AI (20 VALID / 0 INVALID / 26 INCOMPLETE, giữ nguyên nhãn lịch sử), sửa assertions/steps theo đề xuất SV trên B-009–B-012, B-019–B-021, B-026, B-029, B-031, B-034, B-039–B-043, B-046; bổ sung 6 nghĩa vụ bị thiếu/cần xác nhận và tích hợp 6 case HUMAN B-047–B-052.",
+    "obligations_added": [
+      "dom:cart_add_same_item_twice",
+      "dom:shipping_address_persistence",
+      "st:concurrent_checkout_risk",
+      "sec:empty_cart_cross_owner_tamper",
+      "st:tr_confirmed_canceled_admin",
+      "st:inv_backward_shipping_pending"
+    ],
+    "obligations_removed": [],
+    "cases_added": [
+      "B-047",
+      "B-048",
+      "B-049",
+      "B-050",
+      "B-051",
+      "B-052"
+    ],
+    "cases_revised": [
+      "B-009",
+      "B-010",
+      "B-011",
+      "B-012",
+      "B-019",
+      "B-020",
+      "B-021",
+      "B-026",
+      "B-029",
+      "B-031",
+      "B-034",
+      "B-039",
+      "B-040",
+      "B-041",
+      "B-042",
+      "B-043",
+      "B-046"
+    ]
+  }
+]

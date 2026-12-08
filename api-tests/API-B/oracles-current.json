@@ -1,0 +1,168 @@
+[
+  {
+    "id": "OR-B-CHECKOUT-OK",
+    "type": "SPEC",
+    "certainty": "explicit",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-08, FR-10, FR-11; API §4.1–4.5",
+    "predicate": "Checkout hợp lệ tạo đúng 1 đơn hàng mới thuộc actor A với total_amount == SUM(price * quantity) của giỏ hàng, trạng thái khởi đầu pending, và giỏ hàng A rỗng sau checkout.",
+    "rationale": "Kết hợp trực tiếp FR-08 (tính tổng từ giỏ, xóa giỏ), FR-10 (trạng thái khởi đầu pending) và FR-11 (đơn thuộc chủ sở hữu).",
+    "applicability_limits": "Không đặt cứng mã HTTP status hay JSON schema cụ thể vì GAP-B-01."
+  },
+  {
+    "id": "OR-B-SERVER-TOTAL",
+    "type": "SPEC",
+    "certainty": "explicit",
+    "source_ids": [
+      "SRS"
+    ],
+    "locator": "SRS FR-08",
+    "predicate": "Không bao giờ được tạo đơn hàng có total_amount đã lưu bằng giá trị sai do client gửi; nếu đơn được tạo thì persisted total_amount PHẢI bằng tổng tính từ giỏ hàng (cartTotal) và giỏ hàng được xóa; nếu request bị từ chối thì không phát sinh đơn mới và giỏ hàng không bị xóa.",
+    "rationale": "FR-08 nêu rõ backend tự tính lại tổng tiền và không chấp nhận total_amount của client; giữ mở cơ chế reject vs ignore theo GAP-B-03.",
+    "applicability_limits": "Không áp đặt server bắt buộc reject hay bắt buộc ignore chừng nào GAP-B-03 chưa chốt."
+  },
+  {
+    "id": "OR-B-AUTH-DENY",
+    "type": "SPEC",
+    "certainty": "explicit",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-08, FR-02, SEC-02; API §4",
+    "predicate": "Phản hồi thể hiện từ chối xác thực (không thành công 2xx), không tạo đơn hàng mới cho A hoặc B, và giỏ hàng A/B giữ nguyên không bị xóa.",
+    "rationale": "Chỉ người dùng đã đăng nhập với JWT hợp lệ mới được thanh toán.",
+    "applicability_limits": "Không ép cứng 401 vs 403 do API spec không quy định mã lỗi cụ thể."
+  },
+  {
+    "id": "OR-B-OWNERSHIP",
+    "type": "SPEC",
+    "certainty": "explicit",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-11, FR-08; API §4.4–4.6",
+    "predicate": "Đơn hàng tạo từ JWT A chỉ thuộc A; giỏ hàng B không đổi; actor B không thấy đơn của A trong my-orders, không xem được chi tiết GET /api/orders/:id của A và không hủy được đơn của A.",
+    "rationale": "FR-11 quy định người dùng chỉ xem được đơn hàng của chính mình.",
+    "applicability_limits": "Không giả định mã HTTP cụ thể (403 vs 404) khi B bị từ chối."
+  },
+  {
+    "id": "OR-B-EXTRA-PROTECTED",
+    "type": "SPEC",
+    "certainty": "derived",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-04, FR-08, FR-10, FR-11; API §4.3",
+    "predicate": "Gửi thêm user_id của B, status=\"delivered\", role=\"admin\" trong body checkout không được gán đơn sang B, không tạo đơn ở trạng thái khác pending, và không đổi role của A sang admin.",
+    "rationale": "Trạng thái đơn ban đầu theo FR-10 là pending, sở hữu đơn theo token A (FR-11), và user không thể tự nâng role.",
+    "applicability_limits": "Server có thể bỏ qua trường thừa hoặc từ chối request; kiểm tra bất biến trạng thái lưu."
+  },
+  {
+    "id": "OR-B-ADMIN-ONLY",
+    "type": "SPEC",
+    "certainty": "explicit",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-12, SEC-03, FR-18; API §6, §6.2",
+    "predicate": "User thường (role=user) gọi PUT /api/admin/orders/:id/status phải bị từ chối và trạng thái đơn hàng giữ nguyên không đổi.",
+    "rationale": "FR-12 và SEC-03 bắt buộc kiểm tra role=admin cho mọi API /api/admin/*.",
+    "applicability_limits": "Không áp đặt 401 vs 403 cụ thể."
+  },
+  {
+    "id": "OR-B-STATE-VALID",
+    "type": "SPEC",
+    "certainty": "explicit",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-10, FR-18; API §4.6, §6.2",
+    "predicate": "Mỗi chuyển đổi hợp lệ trong sơ đồ FR-10 thành công và GET đơn hàng ngay sau bước đó xác nhận trạng thái mới đúng target.",
+    "rationale": "Kiểm chứng trạng thái lưu sau từng bước theo State Transition Testing.",
+    "applicability_limits": "Không quy định response body schema cụ thể."
+  },
+  {
+    "id": "OR-B-STATE-INVALID",
+    "type": "SPEC",
+    "certainty": "explicit",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-10, FR-20; API §4.6, §6.2",
+    "predicate": "Mọi chuyển đổi bị cấm (User hủy khi shipping, chuyển ra khỏi final state delivered/canceled, nhảy cóc hoặc đi ngược trạng thái) phải bị từ chối bằng phản hồi lỗi client hợp lệ (4xx, không phải 2xx/5xx) kèm thông báo lỗi phù hợp (FR-10) và GET sau bước đó xác nhận trạng thái đơn hàng không đổi.",
+    "rationale": "FR-10 quy định rõ trạng thái kết thúc, cấm User hủy khi shipping và từ chối mọi chuyển đổi không hợp lệ.",
+    "applicability_limits": "Không ép mã lỗi cụ thể (400/403/409)."
+  },
+  {
+    "id": "OR-B-SQL-SIDE-EFFECT",
+    "type": "INVARIANT",
+    "certainty": "derived",
+    "source_ids": [
+      "SRS"
+    ],
+    "locator": "SRS FR-11, SEC-05",
+    "predicate": "Chuỗi SQL literal trong shipping_address không được làm hỏng hoặc sửa dữ liệu giỏ hàng/đơn hàng của actor B và không gây lộ dữ liệu trái phép.",
+    "rationale": "Bất biến cô lập dữ liệu giữa actor A và B; chỉ chứng minh tác động hành vi trong phạm vi fixture, không chứng minh query parameterization nội bộ.",
+    "applicability_limits": "Không đủ để kết luận đạt SEC-05 hoàn toàn (GAP-B-11)."
+  },
+  {
+    "id": "OR-OBS",
+    "type": "OBSERVATION",
+    "certainty": "derived",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "GAP-B-01..GAP-B-12",
+    "predicate": "Ghi nhận nguyên trạng HTTP status, headers, response body và trạng thái dữ liệu lưu thực tế; không tự kết luận Pass/Fail cho phần chưa có oracle.",
+    "rationale": "Tuân thủ quy tắc tách phần quan sát khỏi oracle có căn cứ.",
+    "applicability_limits": "Không tăng SPEC coverage; khi thực thi chỉ ra Inconclusive nếu toàn bộ case là OBSERVATION."
+  },
+  {
+    "id": "OR-B-SHIPPING-ADDR-DERIVED",
+    "type": "INVARIANT",
+    "certainty": "derived",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-04, FR-08; API §2.1, §4.3, §4.5",
+    "predicate": "Đơn hàng tạo từ checkout lưu chính xác shipping_address gửi trong request và không ghi đè shipping_address mặc định trong hồ sơ user (kỳ vọng nghiệp vụ suy diễn cần SV/spec xác nhận thêm).",
+    "rationale": "Phản ánh đề xuất của SV tại B-048 và nhận xét coverage matrix về kiểm tra shipping_address.",
+    "applicability_limits": "Giữ GAP-B-13 mở cho đến khi spec chốt chính thức."
+  },
+  {
+    "id": "OR-B-CONCURRENCY-RISK",
+    "type": "INVARIANT",
+    "certainty": "derived",
+    "source_ids": [
+      "SRS"
+    ],
+    "locator": "SRS FR-08 (xóa giỏ hàng sau checkout thành công)",
+    "predicate": "Hai request POST /api/checkout gửi đồng thời trên cùng một giỏ hàng không được tạo 2 đơn hàng cho cùng 1 giỏ ban đầu (tối đa 1 đơn hợp lệ được tạo).",
+    "rationale": "Risk-based invariant chống double-spend từ FR-08; giữ GAP-B-14 mở vì spec không nêu cơ chế khóa cụ thể.",
+    "applicability_limits": "Kết quả có thể phụ thuộc scheduling/SQLite locking; cần chụp trace cả hai request."
+  },
+  {
+    "id": "OR-B-CART-MERGE",
+    "type": "SPEC",
+    "certainty": "explicit",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-07, FR-08; API §4.1–4.5",
+    "predicate": "Thêm cùng một sản phẩm vào giỏ hai lần (mỗi lần qty=1) gộp thành 1 dòng quantity=2 (FR-07); checkout tạo đơn hàng có quantity=2, total_amount == price × 2 và xóa giỏ hàng.",
+    "rationale": "Kết hợp trực tiếp quy tắc cộng dồn giỏ hàng FR-07 và tính tổng FR-08.",
+    "applicability_limits": "Không áp đặt HTTP status cụ thể ngoài việc thành công và dữ liệu lưu đúng."
+  }
+]

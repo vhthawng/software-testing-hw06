@@ -1,0 +1,15 @@
+{
+  "ai_cases": 46,
+  "human_audit_counts": {
+    "VALID": 20,
+    "INVALID": 0,
+    "INCOMPLETE": 26
+  },
+  "human_extension_cases": 6,
+  "total_cases": 52,
+  "execution_eligible_without_reaudit": 24,
+  "ready_total": 32,
+  "needs_clarification_total": 20,
+  "blocked_total": 0,
+  "source_ref": "audit-evidence/antigravity-conversation.md#AG-T07"
+}
