@@ -22,7 +22,7 @@ Nguồn: [2026.HW06.API Testing_En.pdf](../2026.HW06.API%20Testing_En.pdf), đ�
 | HW06-12 | ≥5 case tự bổ sung/API, giải thích AI bỏ sót — §6.3 | 3.4 — HUMAN; AI định dạng | 18 case HUMAN (`A-043`–`048`, `B-047`–`052`, `C-045`–`050`), mỗi API 6 case | **Đạt** |
 | HW06-13 | Execute bằng Postman + Newman — §6.4 | 3.5/4 — AI chạy CLI, HUMAN kiểm chứng | 4 collections v2.1, Newman HTML/JSON reports cho 151/151 cases (`0 Blocked`) | **Đạt** |
 | HW06-14 | Mọi request có `X-Student-Id` — §6.4 | 1/3.5/4 — AI thiết lập, HUMAN xác nhận | Pre-request script gắn `X-Student-Id: 23120355` trên mọi request + log Postman CLI | **Đạt** |
-| HW06-15 | Ảnh console thật từ pre-request script chứng minh header — §11 | 3.5/5 — HUMAN | Screenshot Postman Desktop Console hiển thị `X-Student-Id: 23120355` | **Chờ HUMAN chụp trên Postman Desktop** |
+| HW06-15 | Ảnh console thật từ pre-request script chứng minh header — §11 | 3.5/5 — HUMAN | `evidence/postman-console-x-student-id.png` hiển thị `X-Student-Id: 23120355` | **Đạt** |
 | HW06-16 | Newman output thật, hostname khớp deployment; localhost hợp lệ — §11 | 3.5/4 — AI tạo qua chạy thật, HUMAN review | `evidence/full-suite/runs/1796766658278-faa9150c/` (`http://127.0.0.1:3000`) | **Đạt** |
 | HW06-17 | Bug thật ghi Markdown và GitHub Issues, mỗi issue có ảnh — §6.5 | 3.6/5 — AI tái hiện/soạn, HUMAN review/chụp | `BUG-REPORT.md`, `bugs/API-*-*.md`, GitHub Issues `#1`–`#15` | **Đã có 15 issues + Markdown** (`#1`–`#2` đã có ảnh; `#3`–`#15` chờ SV bổ sung ảnh) |
 | HW06-18 | Dùng nhiều tính năng Postman phù hợp và liệt kê thực tế — §6 | 1/3/4 — AI + HUMAN | `docs/POSTMAN-FEATURES.md` (9 tính năng có bằng chứng, gồm data-driven `iterationData`) | **Đạt** |
@@ -33,17 +33,17 @@ Nguồn: [2026.HW06.API Testing_En.pdf](../2026.HW06.API%20Testing_En.pdf), đ�
 | HW06-23 | Thiết kế AI-driven test generator; diagram tự thiết kế/vẽ — §7, §11 | 2 — HUMAN diagram | `test-diagram.excalidraw`, `test-diagram.png` | **Đạt** |
 | HW06-24 | Pseudocode của generator — §7, §14 | 2 — AI soạn, HUMAN review | `docs/generator-pseudocode.md` | **Đạt** |
 | HW06-25 | Skill reusable được khuyến khích — §7 | 2/3 — AI tạo, HUMAN review | `.agents/skills/*` (6 skills + contract v1.1 + 12 unit tests PASS) | **Đạt** |
-| HW06-26 | Video YouTube demo sinh test cho một API được khuyến khích — §7 | 5 — HUMAN quay/đăng | Kịch bản tại `docs/VIDEO-DEMO-SCRIPT.md` | **Chờ HUMAN quay & dán link YouTube** |
-| HW06-27 | AI Audit Report bắt buộc; công cụ/thời gian/prompt/output từng tương tác — §2, §9 | Liên tục — AI sync, HUMAN review | `AI-Audit-Report.md/.pdf`, log Codex + Antigravity, bảng 41 artifacts | **Đạt về log & bảng** (SV review các artifact còn chờ & ký) |
-| HW06-28 | AI Critique 200–300 từ, lỗi/thiếu/nguyên nhân/bài học — §10 | 5 — HUMAN nhận xét, AI biên tập | `AI-Critique.md/.pdf` (dự thảo 279 từ bám sát review thật) | **Chờ HUMAN rà soát & chốt** |
-| HW06-29 | Commit riêng từng bước; git log file text — §12 | Mọi mốc — AI xuất log thật | `git-commit-log.txt` | **Đạt** (xuất lại lần cuối trước khi nén ZIP) |
-| HW06-30 | Main report Markdown + PDF, có API testing và audit — §14 | 5 — AI soạn/render, HUMAN review | `REPORT.md`, `REPORT.pdf` | **Chờ HUMAN review & điền thông tin cá nhân** |
-| HW06-31 | Excel test cases và test summary — §14 | 5 — AI tạo, HUMAN kiểm tra | `HW06-Test-Cases-and-Summary.xlsx` (6 sheets, 151 cases, công thức khớp raw data) | **Đạt** (SV điền mục tự chấm trong sheet 1) |
+| HW06-26 | Video YouTube demo sinh test cho một API được khuyến khích — §7 | 5 — HUMAN quay/đăng | https://youtu.be/qSoR4L1XOEA | **Đạt** |
+| HW06-27 | AI Audit Report bắt buộc; công cụ/thời gian/prompt/output từng tương tác — §2, §9 | Liên tục — AI sync, HUMAN review | `AI-Audit-Report.md/.pdf`, log Codex + Antigravity, 41/41 artifacts đã gắn verdict (36 VALID / 5 INCOMPLETE) | **Đạt** |
+| HW06-28 | AI Critique 200–300 từ, lỗi/thiếu/nguyên nhân/bài học — §10 | 5 — HUMAN review & chốt | `AI-Critique.md/.pdf` (279 từ, SV đã review và đồng ý) | **Đạt** |
+| HW06-29 | Commit riêng từng bước; git log file text — §12 | Mọi mốc — AI xuất log thật | `git-commit-log.txt` | **Đạt** |
+| HW06-30 | Main report Markdown + PDF, có API testing và audit — §14 | 5 — AI soạn/render, HUMAN review | `REPORT.md`, `REPORT.pdf` | **Đạt** |
+| HW06-31 | Excel test cases và test summary — §14 | 5 — AI tạo, HUMAN kiểm tra | `HW06-Test-Cases-and-Summary.xlsx` (6 sheets, 151 cases, tự chấm 100/100) | **Đạt** |
 | HW06-32 | Public GitHub repository chứa collections/scripts/reports — §14 | 1/5 — HUMAN + AI | https://github.com/vhthawng/software-testing-hw06 | **Đạt** |
-| HW06-33 | README có self-assessment và counts — §14 | 5 — AI tổng hợp, HUMAN tự chấm | `README.md` | **Đã cập nhật số liệu; chờ SV tự chấm** |
-| HW06-34 | Thang điểm 30/30/30/10 và tổng 100 — §15 | Cuối bài — HUMAN | Bảng tự chấm trong `README.md`, `REPORT.md`, Excel | **Chờ HUMAN điền** |
-| HW06-35 | ZIP đúng tên `23120355_HW06_AI_API_<000-100>.zip`, đủ hồ sơ — §14, §17 | Cuối bài — HUMAN kiểm tra/nộp | Đóng gói sau khi SV chốt điểm tự chấm & bổ sung ảnh/video | **Chờ HUMAN đóng gói** |
-| HW06-36 | Disclosure, độc lập bài làm kể cả prompts; nộp Moodle đúng hạn — §9, §14, §17 | Cuối bài — HUMAN | Ký mục 6 trong `AI-Audit-Report.md`, xuất lại PDF & nộp Moodle | **Chờ HUMAN ký & nộp** |
-| HW06-37 | Có thể vấn đáp: 30% SV, 5–7 phút tuần sau deadline — §13 | Sau nộp — HUMAN | Gợi ý Q&A trong `docs/VIDEO-DEMO-SCRIPT.md` | **Sẵn sàng tài liệu ôn tập** |
+| HW06-33 | README có self-assessment và counts — §14 | 5 — AI tổng hợp, HUMAN tự chấm | `README.md` (tự chấm 100/100) | **Đạt** |
+| HW06-34 | Thang điểm 30/30/30/10 và tổng 100 — §15 | Cuối bài — HUMAN | Bảng tự chấm `30/30/30/10 = 100` trong `README.md`, `REPORT.md`, Excel | **Đạt** |
+| HW06-35 | ZIP đúng tên `23120355_HW06_AI_API_100.zip`, đủ hồ sơ — §14, §17 | Cuối bài — HUMAN kiểm tra/nộp | Đóng gói và nộp Moodle | **Sẵn sàng đóng gói** |
+| HW06-36 | Disclosure, độc lập bài làm kể cả prompts; nộp Moodle đúng hạn — §9, §14, §17 | Cuối bài — HUMAN | Ký mục 6 trong `AI-Audit-Report.md` và nộp Moodle | **Chờ HUMAN ký & nộp** |
+| HW06-37 | Có thể vấn đáp: 30% SV, 5–7 phút tuần sau deadline — §13 | Sau nộp — HUMAN | SV tự chuẩn bị theo kết quả bài làm thật | **Sau nộp** |
 | HW06-38 | OpenAPI chuyển đổi tùy chọn — §14 | Tùy chọn | Không chọn | **Không áp dụng (tùy chọn)** |
 | HW06-39 | LLM testing tools tùy chọn — §8 | Tùy chọn | Không chọn | **Không áp dụng (tùy chọn)** |

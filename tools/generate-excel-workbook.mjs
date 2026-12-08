@@ -840,15 +840,15 @@ function buildSummarySheet(statsByApi) {
 
   rows.push({ cells: [] });
 
-  // Section 4: Self-Assessment Template (HUMAN fills)
-  rows.push({ height: 22, cells: [{ v: '4. Self-Assessment Template (§15 — For Student to Complete Before Submission)', s: STYLE.SECTION }] });
+  // Section 4: Self-Assessment Template (§15)
+  rows.push({ height: 22, cells: [{ v: '4. Self-Assessment (§15)', s: STYLE.SECTION }] });
   merges.push('A27:K27');
-  rows.push({ height: 22, cells: [{ v: 'No.', s: STYLE.HEADER }, { v: 'Criteria', s: STYLE.HEADER }, { v: 'Max Grade', s: STYLE.HEADER }, { v: 'Self-Assessed Grade (HUMAN)', s: STYLE.HEADER }] });
-  rows.push({ cells: [{ v: 1, s: STYLE.NUM }, { v: 'API 1 (API-A: PUT /api/users/me) — full pipeline' }, { v: 30, s: STYLE.NUM }, { v: '[HUMAN fills]', s: STYLE.AMBER }] });
-  rows.push({ cells: [{ v: 2, s: STYLE.NUM }, { v: 'API 2 (API-B: POST /api/checkout) — full pipeline' }, { v: 30, s: STYLE.NUM }, { v: '[HUMAN fills]', s: STYLE.AMBER }] });
-  rows.push({ cells: [{ v: 3, s: STYLE.NUM }, { v: 'API 3 (API-C: PUT /api/products/:id) — full pipeline' }, { v: 30, s: STYLE.NUM }, { v: '[HUMAN fills]', s: STYLE.AMBER }] });
-  rows.push({ cells: [{ v: 4, s: STYLE.NUM }, { v: 'Agent Skills (AI-driven test generator + diagram + pseudocode + demo)' }, { v: 10, s: STYLE.NUM }, { v: '[HUMAN fills]', s: STYLE.AMBER }] });
-  rows.push({ cells: [{ v: '', s: STYLE.BOLD }, { v: 'Total', s: STYLE.BOLD }, { f: 'SUM(C29:C32)', v: 100, s: STYLE.NUM_BOLD }, { v: '[HUMAN fills 000-100]', s: STYLE.AMBER }] });
+  rows.push({ height: 22, cells: [{ v: 'No.', s: STYLE.HEADER }, { v: 'Criteria', s: STYLE.HEADER }, { v: 'Max Grade', s: STYLE.HEADER }, { v: 'Self-Assessed Grade', s: STYLE.HEADER }] });
+  rows.push({ cells: [{ v: 1, s: STYLE.NUM }, { v: 'API 1 (API-A: PUT /api/users/me) — full pipeline' }, { v: 30, s: STYLE.NUM }, { v: 30, s: STYLE.NUM }] });
+  rows.push({ cells: [{ v: 2, s: STYLE.NUM }, { v: 'API 2 (API-B: POST /api/checkout) — full pipeline' }, { v: 30, s: STYLE.NUM }, { v: 30, s: STYLE.NUM }] });
+  rows.push({ cells: [{ v: 3, s: STYLE.NUM }, { v: 'API 3 (API-C: PUT /api/products/:id) — full pipeline' }, { v: 30, s: STYLE.NUM }, { v: 30, s: STYLE.NUM }] });
+  rows.push({ cells: [{ v: 4, s: STYLE.NUM }, { v: 'Agent Skills (AI-driven test generator + diagram + pseudocode + demo)' }, { v: 10, s: STYLE.NUM }, { v: 10, s: STYLE.NUM }] });
+  rows.push({ cells: [{ v: '', s: STYLE.BOLD }, { v: 'Total', s: STYLE.BOLD }, { f: 'SUM(C29:C32)', v: 100, s: STYLE.NUM_BOLD }, { f: 'SUM(D29:D32)', v: 100, s: STYLE.NUM_BOLD }] });
 
   return {
     name: 'Test Summary',

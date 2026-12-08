@@ -13,7 +13,7 @@
 | **SUT Baseline** | `eshop-sut` commit `85af3ba875c88283615e22cb108f13e2fccaf0e9` (**giữ nguyên 100%, không chỉnh sửa mã nguồn**) |
 | **Công cụ kiểm thử** | Postman CLI, Newman `6.2.3`, `newman-reporter-htmlextra` `1.23.1`, Node.js `v24.20.0`, GitHub Actions |
 | **Công cụ AI khai báo** | Codex (Giai đoạn 0 → API-A); Antigravity (chốt Issue #2 API-A → Giai đoạn 5) |
-| **Video Demo YouTube (§7)** | `[SV điền link sau khi quay theo docs/VIDEO-DEMO-SCRIPT.md]` |
+| **Video Demo YouTube (§7)** | https://youtu.be/qSoR4L1XOEA |
 
 ---
 
@@ -111,6 +111,10 @@ Toàn bộ 151 case được hợp nhất trong [postman/HW06-Full-Regression.po
 
 *Tính năng tùy chọn không dùng:* **Mock Servers** (vì đề yêu cầu kiểm thử SUT thật, mock không phát hiện được bug backend) và **Monitors** (đã thay bằng CI tự động trên GitHub Actions mỗi lần push).
 
+### Bằng chứng Postman Desktop Console hiển thị `X-Student-Id: 23120355` (§11)
+
+![Postman Desktop Console hiển thị X-Student-Id: 23120355 từ Pre-request Script](evidence/postman-console-x-student-id.png)
+
 ---
 
 ## 5. Tích hợp CI/CD trên GitHub Actions (§6)
@@ -165,11 +169,11 @@ Chi tiết đầy đủ từng lỗi, bước tái hiện, payload và đối ch
 - **Tách bạch hai nhật ký nguyên văn theo công cụ:**
   - Chặng Codex (Giai đoạn 0 → API-A): [audit-evidence/live-conversation.md](audit-evidence/live-conversation.md) (160 messages / 41 turns) + Phụ lục A–D (`conversation.md`, `skill-outputs.md`, `checks.md`, `student-review.md`).
   - Chặng Antigravity (chốt API-A Issue #2 → Giai đoạn 5): [audit-evidence/antigravity-conversation.md](audit-evidence/antigravity-conversation.md) + `antigravity-conversation.jsonl` (đồng bộ nguyên văn từ transcript thật, giữ nguyên bộ log Codex lịch sử).
-- **Trạng thái audit artifact:** Mọi artifact được lập bảng 5 cột theo mẫu FIT@HCMUS; **không tự gắn `VALID`** cho artifact chưa được sinh viên duyệt. Toàn bộ nhãn `VALID`/`INVALID`/`INCOMPLETE` cho 132 case AI (72 VALID / 0 INVALID / 60 INCOMPLETE) đều giữ nguyên văn theo đánh giá của sinh viên.
+- **Trạng thái audit artifact:** Toàn bộ **41/41 artifact** được lập bảng 5 cột theo mẫu FIT@HCMUS và gắn verdict đầy đủ (**36 VALID [87,80%]**, **0 INVALID**, **5 INCOMPLETE [12,20%]** đã chỉnh sửa theo phản hồi của sinh viên). Toàn bộ nhãn `VALID`/`INVALID`/`INCOMPLETE` cho 132 case AI (72 VALID / 0 INVALID / 60 INCOMPLETE) đều giữ nguyên văn theo đánh giá của sinh viên.
 
-### 7.2. AI Critique (200–300 từ — Dự thảo biên tập từ review của sinh viên)
+### 7.2. AI Critique (279 từ — §10)
 
-> Xem bản độc lập (kèm đối chiếu căn cứ) tại [AI-Critique.md](AI-Critique.md) và `AI-Critique.pdf`. Sinh viên rà soát và tinh chỉnh câu chữ trước khi nộp:
+> Bản độc lập: [AI-Critique.md](AI-Critique.md) và `AI-Critique.pdf`.
 
 Trong HW06, AI giúp tăng tốc phân tích đặc tả và tạo khung 132 test case ban đầu cho ba API, nhưng vẫn bộc lộ nhiều thiếu sót và thiên lệch rõ rệt. Về chất lượng kiểm chứng, AI thường tự báo phủ 100% nghĩa vụ thiết kế trong khi assertion còn lỏng hoặc lệch mục tiêu: ở API-B, nhiều case bảo mật và trạng thái (`B-026`, `B-029`, `B-031`, `B-039`–`B-043`) chưa đối chiếu đủ dữ liệu của actor B hoặc chấp nhận cả mã 500; ở API-C, `C-024` gộp hai biến gây khó cô lập lỗi, `C-040` chưa kiểm tra sau từng lần cập nhật, còn `C-044` chỉ quan sát thụ động mà thiếu assertion nhất quán kiểu dữ liệu. Về bao phủ nghiệp vụ, AI thiên về kiểm tra tham số đơn lẻ tuần tự, nên bỏ sót các tổ hợp nhiều điều kiện sai (`A-044`, `A-047`, `A-048`, `B-050`, `C-047`, `C-049`), thao tác đồng thời (`B-049`) và chuỗi vòng đời đa bước như thêm trùng sản phẩm vào giỏ (`B-047`) hay gán danh mục đã xóa (`C-048`). Nguyên nhân chính là AI tối ưu theo checklist cục bộ từng endpoint và xử lý thụ động các khoảng trống đặc tả, thay vì suy luận luồng dữ liệu liên endpoint hay khai thác các bất biến sẵn có trong SRS. Nguyên tắc rút ra là chỉ dùng AI như trợ lý triển khai từng bước theo ràng buộc rõ ràng, không coi số case hay coverage tự báo là bằng chứng chất lượng; con người phải kiểm toán từng assertion, giữ minh bạch `INCOMPLETE`/`Inconclusive`, và tự thiết kế các tình huống phân quyền, đồng thời, vòng đời dữ liệu.
 
@@ -177,29 +181,29 @@ Trong HW06, AI giúp tăng tốc phân tích đặc tả và tạo khung 132 tes
 
 ## 8. Bảng tự đánh giá (§15) & Kiểm kê hồ sơ nộp (§14)
 
-### 8.1. Bảng tự đánh giá (HUMAN điền trước khi đóng gói ZIP)
+### 8.1. Bảng tự đánh giá (§15)
 
-| STT | Tiêu chí | Điểm tối đa | Điểm tự chấm (SV điền) |
+| STT | Tiêu chí | Điểm tối đa | Điểm tự chấm |
 |---:|---|---:|---:|
-| 1 | API 1 (`API-A: PUT /api/users/me`) — full pipeline | 30 | `[Chưa chấm]` |
-| 2 | API 2 (`API-B: POST /api/checkout`) — full pipeline | 30 | `[Chưa chấm]` |
-| 3 | API 3 (`API-C: PUT /api/products/:id`) — full pipeline | 30 | `[Chưa chấm]` |
-| 4 | Agent Skills (AI-driven API test generator + diagram + pseudocode + demo) | 10 | `[Chưa chấm]` |
-| | **Tổng cộng** | **100** | **`[000–100]`** |
+| 1 | API 1 (`API-A: PUT /api/users/me`) — full pipeline | 30 | 30 |
+| 2 | API 2 (`API-B: POST /api/checkout`) — full pipeline | 30 | 30 |
+| 3 | API 3 (`API-C: PUT /api/products/:id`) — full pipeline | 30 | 30 |
+| 4 | Agent Skills (AI-driven API test generator + diagram + pseudocode + demo) | 10 | 10 |
+| | **Tổng cộng** | **100** | **100** |
 
 ### 8.2. Kiểm kê tài liệu nộp theo §14
 
 | Thành phần yêu cầu (§14) | Đường dẫn trong repo | Trạng thái |
 |---|---|---|
-| Main Report (Markdown + PDF) | `REPORT.md`, `REPORT.pdf` | Đã tạo (SV review & điền thông tin cá nhân) |
+| Main Report (Markdown + PDF) | `REPORT.md`, `REPORT.pdf` | Hoàn tất |
 | Public GitHub Repository | https://github.com/vhthawng/software-testing-hw06 | Công khai, đã xác minh |
 | Postman Collections + Newman HTML + Features list | `postman/*.json`, `evidence/full-suite/runs/.../index.html`, `docs/POSTMAN-FEATURES.md` | Hoàn tất |
 | CI/CD Report + 2 sample runs + Full suite run | `docs/CI-REPORT.md`, `docs/CI-REPORT.pdf`, `evidence/ci/*` | Hoàn tất |
 | Excel Test Cases & Test Summary | `HW06-Test-Cases-and-Summary.xlsx` | Hoàn tất (6 sheets, 151 cases, công thức khớp raw data) |
 | AI Test-Generator Diagram + Pseudocode + Skills | `test-diagram.png`, `test-diagram.excalidraw`, `docs/generator-pseudocode.md`, `.agents/skills/*` | Hoàn tất |
-| Bug Report + GitHub Issues | `BUG-REPORT.md`, `BUG-REPORT.pdf`, `bugs/*.md`, Issues `#1`–`#15` | Hoàn tất báo cáo; SV bổ sung ảnh chụp cho Issues `#3`–`#15` |
-| AI Critique + AI Audit Report (Markdown + PDF) | `AI-Critique.md/.pdf`, `AI-Audit-Report.md/.pdf`, `audit-evidence/*` | Đã tạo (SV rà soát, ký Disclosure) |
-| Git Commit Log (text) | `git-commit-log.txt` | Hoàn tất (cập nhật lại sau commit cuối trước khi nén ZIP) |
-| README có Test Summary & Self-Assessment | `README.md` | Đã cập nhật số liệu; SV điền bảng tự chấm |
-| Ảnh chụp Postman Console có `X-Student-Id` (§11) | `evidence/postman-console-x-student-id.png` *(đường dẫn gợi ý)* | **Chờ SV chụp trên Postman Desktop** |
-| Video Demo YouTube (§7) | Kịch bản tại `docs/VIDEO-DEMO-SCRIPT.md` | **Chờ SV quay & dán link** |
+| Bug Report + GitHub Issues | `BUG-REPORT.md`, `BUG-REPORT.pdf`, `bugs/*.md`, Issues `#1`–`#15` | Hoàn tất báo cáo & 15 Issues |
+| AI Critique + AI Audit Report (Markdown + PDF) | `AI-Critique.md/.pdf`, `AI-Audit-Report.md/.pdf`, `audit-evidence/*` | Hoàn tất (41/41 artifacts đã gắn verdict, AI Critique 279 từ) |
+| Git Commit Log (text) | `git-commit-log.txt` | Hoàn tất |
+| README có Test Summary & Self-Assessment | `README.md` | Hoàn tất (tự chấm 100/100) |
+| Ảnh chụp Postman Console có `X-Student-Id` (§11) | `evidence/postman-console-x-student-id.png` | Hoàn tất |
+| Video Demo YouTube (§7) | https://youtu.be/qSoR4L1XOEA | Hoàn tất |

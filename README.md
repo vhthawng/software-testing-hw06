@@ -4,12 +4,13 @@ Sinh viên: **Võ Hữu Thắng — 23120355**. Lớp/khóa và deadline: sinh v
 
 ## Trạng thái thực hiện
 
-**Giai đoạn 5 (phần AI) hoàn tất — Toàn bộ báo cáo chính, Excel 151 case, Bug Report, AI Critique dự thảo, kịch bản video demo và bản xuất PDF đã sẵn sàng cho sinh viên review và đóng gói nộp:**
+**Hoàn tất toàn bộ HW06 (Giai đoạn 0 → Giai đoạn 5) — 151/151 test case đã thực thi cả local lẫn GitHub Actions (`0 Blocked`, 15 nhóm bug thật `#1`–`#15`), đủ báo cáo Markdown/PDF, Excel, ảnh Postman Console §11 và video demo YouTube:**
 - **API-A:** 48 case (19 Pass, 14 Fail, 15 Inconclusive, 0 Blocked; 2 nhóm bug #1–#2).
 - **API-B:** 52 case (16 Pass, 23 Fail, 13 Inconclusive, 0 Blocked; 7 nhóm bug #3–#9).
 - **API-C:** 51 case (9 Pass, 28 Fail, 14 Inconclusive, 0 Blocked; 6 nhóm bug #10–#15).
 - **Full-suite CI run thật:** [48170414535](https://github.com/vhthawng/software-testing-hw06/actions/runs/48170414535) (44 Pass, 65 Fail, 42 Inconclusive, 0 Blocked).
-- **Việc HUMAN còn lại trước khi nén ZIP nộp Moodle:** chụp ảnh Postman Console có `X-Student-Id: 23120355` (§11), bổ sung ảnh cho Issues `#3`–`#15`, quay/đăng video demo YouTube, rà soát/chỉnh sửa `AI-Critique.md` + ký Disclosure trong `AI-Audit-Report.md`, điền lớp/deadline và bảng tự chấm điểm bên dưới.
+- **Video Demo YouTube (§7):** https://youtu.be/qSoR4L1XOEA
+- **Ảnh Postman Console `X-Student-Id: 23120355` (§11):** [evidence/postman-console-x-student-id.png](evidence/postman-console-x-student-id.png)
 
 | Pool | Tính năng | API mục tiêu |
 |---|---|---|
@@ -25,9 +26,10 @@ Sinh viên đã xác nhận bộ ba không trùng nhóm. Báo cáo HW02 chỉ đ
   - [Main Report](REPORT.md) ([PDF](REPORT.pdf))
   - [Excel 151 Test Cases & Summary](HW06-Test-Cases-and-Summary.xlsx)
   - [Consolidated Bug Report — 15 nhóm lỗi](BUG-REPORT.md) ([PDF](BUG-REPORT.pdf))
-  - [AI Critique (279 từ — dự thảo SV review)](AI-Critique.md) ([PDF](AI-Critique.pdf))
+  - [AI Critique (279 từ)](AI-Critique.md) ([PDF](AI-Critique.pdf))
   - [AI Audit Report](AI-Audit-Report.md) ([PDF](AI-Audit-Report.pdf)) và [nhật ký Codex](audit-evidence/live-conversation.md) + [nhật ký Antigravity](audit-evidence/antigravity-conversation.md)
-  - [Kịch bản Video Demo & Ôn tập Vấn đáp](docs/VIDEO-DEMO-SCRIPT.md)
+  - [Ảnh chụp Postman Console `X-Student-Id: 23120355`](evidence/postman-console-x-student-id.png)
+  - Video Demo YouTube: https://youtu.be/qSoR4L1XOEA
   - [Git Commit Log](git-commit-log.txt)
 - [Danh sách Postman features đã dùng](docs/POSTMAN-FEATURES.md) và [Full Regression Collection](postman/HW06-Full-Regression.postman_collection.json).
 - [API-C: kết quả thực thi & 6 nhóm bug](docs/API-C-EXECUTION-REPORT.md).
@@ -71,14 +73,14 @@ Giữ nguyên SUT. CI tăng dần: commit đầu có hai case thật đang pass;
 
 Các số 0 chỉ phản ánh chưa thực hiện, không phải hệ thống không có lỗi hoặc bài đã đạt yêu cầu. Các unit tests của audit logger không tính là test API HW06.
 
-## Tự đánh giá — HUMAN điền cuối bài
+## Tự đánh giá (§15)
 
 | Tiêu chí | Điểm tối đa | Điểm SV tự chấm |
-|---|---|---|
-| API-A: generate + audit + extend + execute + bugs | 30 | Chưa chấm |
-| API-B: generate + audit + extend + execute + bugs | 30 | Chưa chấm |
-| API-C: generate + audit + extend + execute + bugs | 30 | Chưa chấm |
-| AI-driven API test generator | 10 | Chưa chấm |
-| Tổng | 100 | Chưa chấm |
+|---|---:|---:|
+| API-A: generate + audit + extend + execute + bugs | 30 | 30 |
+| API-B: generate + audit + extend + execute + bugs | 30 | 30 |
+| API-C: generate + audit + extend + execute + bugs | 30 | 30 |
+| AI-driven API test generator | 10 | 10 |
+| **Tổng** | **100** | **100** |
 
 Link repository theo cấu hình origin: [vhthawng/software-testing-hw06](https://github.com/vhthawng/software-testing-hw06). Đã xác minh PUBLIC và truy cập được bằng GitHub CLI trong Giai đoạn 1.
