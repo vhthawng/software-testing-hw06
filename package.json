@@ -19,7 +19,12 @@
     "env:reset": "node tools/api-environment.mjs reset",
     "env:verify-source": "node tools/api-environment.mjs verify-source",
     "generator:check": "node tools/validate-generator-design.mjs evidence/generator/synthetic-label-publish/bundle.json",
-    "generator:test": "node --test tools/test-generator-design.mjs"
+    "generator:test": "node --test tools/test-generator-design.mjs",
+    "test:api:a": "node tools/run-api-a.mjs",
+    "test:api:b": "node tools/run-api-b.mjs",
+    "test:api:c": "node tools/run-api-c.mjs",
+    "test:api:all": "node tools/run-full-suite.mjs",
+    "test:api:data-driven": "node tools/run-data-driven-demo.mjs"
   },
   "devDependencies": {
     "newman": "6.2.3",

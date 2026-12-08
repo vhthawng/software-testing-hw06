@@ -1,0 +1,46 @@
+{
+  "runId": "1796766658278-faa9150c",
+  "path": "evidence/full-suite/runs/1796766658278-faa9150c",
+  "totalCases": 151,
+  "counts": {
+    "Pass": 44,
+    "Fail": 65,
+    "Inconclusive": 42,
+    "Blocked": 0
+  },
+  "apis": [
+    {
+      "api": "API-A",
+      "runId": "1796766665557-2fec2366",
+      "reportPath": "evidence/api-a/runs/1796766665557-2fec2366",
+      "counts": {
+        "Pass": 19,
+        "Fail": 14,
+        "Inconclusive": 15,
+        "Blocked": 0
+      }
+    },
+    {
+      "api": "API-B",
+      "runId": "1796766720616-4d1f6af6",
+      "reportPath": "evidence/api-b/runs/1796766720616-4d1f6af6",
+      "counts": {
+        "Pass": 16,
+        "Fail": 23,
+        "Inconclusive": 13,
+        "Blocked": 0
+      }
+    },
+    {
+      "api": "API-C",
+      "runId": "1796766783200-1667b5dd",
+      "reportPath": "evidence/api-c/runs/1796766783200-1667b5dd",
+      "counts": {
+        "Pass": 9,
+        "Fail": 28,
+        "Inconclusive": 14,
+        "Blocked": 0
+      }
+    }
+  ]
+}

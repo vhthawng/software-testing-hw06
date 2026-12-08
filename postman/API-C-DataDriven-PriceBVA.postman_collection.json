@@ -1,0 +1,90 @@
+{
+  "info": {
+    "name": "HW06 Data-Driven Showcase — API-C Price BVA (C-011..C-014)",
+    "description": "Demonstrates Newman iterationData (-d postman/data/api-c-price-bva.json) and structural JSON sanity checks reusing canonical cases C-011..C-014 (not counted as additional test cases beyond the 151 suite).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({ key: 'X-Student-Id', value: pm.environment.get('studentId') });",
+          "console.log('X-Student-Id:', pm.request.headers.get('X-Student-Id'), 'Case:', pm.iterationData.get('caseId'));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "PUT /api/products/:id (data-driven price BVA)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "X-Student-Id", "value": "{{studentId}}" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/products/{{targetId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"DataDriven Price BVA\",\n  \"price\": {{price}},\n  \"description\": \"{{description}}\",\n  \"imageUrl\": \"https://example.test/dd.png\",\n  \"category_id\": 1\n}",
+          "options": { "raw": { "language": "json" } }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expectedValid = pm.iterationData.get('expectedValid');",
+              "const cid = pm.iterationData.get('caseId');",
+              "pm.test(cid + ' response is valid JSON object (observed sanity)', () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body).to.be.an('object');",
+              "});",
+              "if (expectedValid) {",
+              "  pm.test(cid + ' accepts positive price (2xx)', () => {",
+              "    pm.expect(pm.response.code).to.be.at.least(200);",
+              "    pm.expect(pm.response.code).to.be.below(300);",
+              "  });",
+              "} else {",
+              "  pm.test(cid + ' rejects non-positive price (4xx per FR-15)', () => {",
+              "    pm.expect(pm.response.code).to.be.at.least(400);",
+              "    pm.expect(pm.response.code).to.be.below(500);",
+              "  });",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/products/:id (read-back structural check)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "X-Student-Id", "value": "{{studentId}}" }
+        ],
+        "url": "{{baseUrl}}/api/products/{{targetId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const cid = pm.iterationData.get('caseId');",
+              "pm.test(cid + ' GET product contains core observed properties', () => {",
+              "  const p = pm.response.json();",
+              "  pm.expect(p).to.have.all.keys('id', 'name', 'price', 'description', 'imageUrl', 'category_id');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

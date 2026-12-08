@@ -1,0 +1,23 @@
+{
+  "purpose": "Data-driven Newman iterationData demonstration reusing canonical cases C-011..C-014 (not counted as extra cases beyond 151).",
+  "dataFile": "postman/data/api-c-price-bva.json",
+  "collection": "postman/API-C-DataDriven-PriceBVA.postman_collection.json",
+  "iterations": 4,
+  "requests": 8,
+  "assertions": 12,
+  "failedAssertions": 3,
+  "failures": [
+    {
+      "test": "C-011 rejects non-positive price (4xx per FR-15)",
+      "message": "expected 200 to be at least 400"
+    },
+    {
+      "test": "C-012 rejects non-positive price (4xx per FR-15)",
+      "message": "expected 200 to be at least 400"
+    },
+    {
+      "test": "C-013 rejects non-positive price (4xx per FR-15)",
+      "message": "expected 200 to be at least 400"
+    }
+  ]
+}

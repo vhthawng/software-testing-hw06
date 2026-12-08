@@ -6,9 +6,9 @@ on:
 permissions:
   contents: read
 jobs:
-  api-a:
+  full-regression-suite:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
         with:
@@ -20,18 +20,20 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run env:prepare
       - run: npm run env:install
-      - run: npm run env:start
-      - name: Run all 48 API-A cases including probes and known bugs
+      - name: Run full HW06 regression suite (API-A 48 + API-B 52 + API-C 51 = 151 cases)
         id: tests
-        run: node tools/run-api-a.mjs
-      - name: Preserve actual results even when tests fail
+        run: node tools/run-full-suite.mjs
+      - name: Preserve actual Newman HTML/JSON reports even when real SUT bugs fail
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: newman-api-a-${{ github.run_id }}
+          name: newman-full-suite-${{ github.run_id }}
           path: |
             ${{ steps.tests.outputs.report_path }}
-            evidence/api-a/latest-run.json
+            ${{ steps.tests.outputs.api_a_path }}
+            ${{ steps.tests.outputs.api_b_path }}
+            ${{ steps.tests.outputs.api_c_path }}
+            evidence/full-suite/latest-run.json
           if-no-files-found: warn
       - if: always()
         run: npm run env:stop

@@ -1,0 +1,26 @@
+[
+  {
+    "caseId": "C-011",
+    "price": 0,
+    "expectedValid": false,
+    "description": "Open boundary on-point: price = 0 (FR-15 requires > 0)"
+  },
+  {
+    "caseId": "C-012",
+    "price": -1,
+    "expectedValid": false,
+    "description": "3-point negative boundary: price = -1"
+  },
+  {
+    "caseId": "C-013",
+    "price": -100000,
+    "expectedValid": false,
+    "description": "Deep negative price: -100000"
+  },
+  {
+    "caseId": "C-014",
+    "price": 1,
+    "expectedValid": true,
+    "description": "Valid positive minimal integer: price = 1"
+  }
+]
