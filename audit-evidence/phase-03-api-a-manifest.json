@@ -1,0 +1,186 @@
+{
+  "source_message_id": "M002256",
+  "source_timestamp_utc": "2026-12-08T15:54:49.991Z",
+  "files": [
+    {
+      "artifact_id": "A22",
+      "path": "api-tests/API-A/analysis/decision-table.md",
+      "sha256": "e3216d1479f4864ab38e1fac237d5ceb7428b6716844db86dc78f70c7b9471c9",
+      "bytes": 1151
+    },
+    {
+      "artifact_id": "A22",
+      "path": "api-tests/API-A/analysis/domain.md",
+      "sha256": "51cdaadb23ac369cfa2d69ed72df3c2bd350512d77b700b0a952bc89aa172439",
+      "bytes": 1442
+    },
+    {
+      "artifact_id": "A22",
+      "path": "api-tests/API-A/analysis/response-schema.md",
+      "sha256": "7e1dfc767d437c74caed5b925fe80d24c96eeacf4b2366b14215880e7fea26df",
+      "bytes": 802
+    },
+    {
+      "artifact_id": "A22",
+      "path": "api-tests/API-A/analysis/security.md",
+      "sha256": "16393eef97141934afb30f658eb83da3516247a394f59f2786f8f836df934f04",
+      "bytes": 1333
+    },
+    {
+      "artifact_id": "A22",
+      "path": "api-tests/API-A/analysis/state-transition.md",
+      "sha256": "936b6638d8e82ae5cca7664024129f60cbc4741b4046d8b58617f80f0a7248e4",
+      "bytes": 942
+    },
+    {
+      "artifact_id": "A23",
+      "path": "api-tests/API-A/analysis.json",
+      "sha256": "17e2e0a5213bd73ad4ca2cd4c87c95c8a04bfda730af4899d7ed44dbe744d266",
+      "bytes": 277921
+    },
+    {
+      "artifact_id": "A22",
+      "path": "api-tests/API-A/analysis.md",
+      "sha256": "a8b2138205964e50a6c51a979451899e52265604653a4bc5947f7f32d0ef7c50",
+      "bytes": 2150
+    },
+    {
+      "artifact_id": "A23",
+      "path": "api-tests/API-A/audit-log.md",
+      "sha256": "45a098044fdf81ef7ff56761ffc7299cbd5db7d86bd1eb3a815e7d852cae4685",
+      "bytes": 359
+    },
+    {
+      "artifact_id": "A23",
+      "path": "api-tests/API-A/bundle.json",
+      "sha256": "eb02acf3116e3d5d01a67a17e2faa64aa72f16e7262deb56f2d56397d54e9822",
+      "bytes": 494538
+    },
+    {
+      "artifact_id": "A22",
+      "path": "api-tests/API-A/configuration.json",
+      "sha256": "756748ca2ea13497828c7c973b0746add839063fd3f14a2ca5a2cc07bc52ff6c",
+      "bytes": 471
+    },
+    {
+      "artifact_id": "A23",
+      "path": "api-tests/API-A/coverage-matrix.md",
+      "sha256": "f40d118c0c10fe435d310ff54e38503cdad9430dc1a225415929e3ccaa28fdaa",
+      "bytes": 6277
+    },
+    {
+      "artifact_id": "A23",
+      "path": "api-tests/API-A/design-checks.json",
+      "sha256": "291e82fd2bf6e04577b1b432b2b9a623c256b588b80c2a2d41c7a13054ce0f1f",
+      "bytes": 340
+    },
+    {
+      "artifact_id": "A22",
+      "path": "api-tests/API-A/fixtures.md",
+      "sha256": "03b0658b05bf1814f037f78b042a6a6fac7076b43c6a8922f4661d910a148a8a",
+      "bytes": 2528
+    },
+    {
+      "artifact_id": "A22",
+      "path": "api-tests/API-A/gaps.json",
+      "sha256": "fa683c1366be1ac40c0849e0053de717a0dc438f7594b2840541b04ef1a3eb58",
+      "bytes": 2983
+    },
+    {
+      "artifact_id": "A23",
+      "path": "api-tests/API-A/human-review.md",
+      "sha256": "aedaac5964bb108ff473656ceaa196e48f64e45a4b3eded50c6469e7eb3290b1",
+      "bytes": 4374
+    },
+    {
+      "artifact_id": "A23",
+      "path": "api-tests/API-A/manifest.json",
+      "sha256": "123bf599232b7a627dbd98dbcdc0f5c070dc78e639c97a255205bccd2f5117cc",
+      "bytes": 2657
+    },
+    {
+      "artifact_id": "A23",
+      "path": "api-tests/API-A/model-revisions.json",
+      "sha256": "aeefef44b1fb2f296433aed4839684a969482dab2ac90527f55c7f195e89b4e9",
+      "bytes": 350
+    },
+    {
+      "artifact_id": "A22",
+      "path": "api-tests/API-A/obligations-initial.json",
+      "sha256": "5389d779851c5f4ab4d63dbcbd354ee0cff43ba114034569557c705b9f080198",
+      "bytes": 12643
+    },
+    {
+      "artifact_id": "A22",
+      "path": "api-tests/API-A/requirements.json",
+      "sha256": "9d7cf945ff1d04883737e481c55422143d2545b4d3baa70c5d87cc145b199fc5",
+      "bytes": 1973
+    },
+    {
+      "artifact_id": "A23",
+      "path": "api-tests/API-A/review-report.md",
+      "sha256": "a4ecc06ffd17c682d8d6979ba44682941b2fe1befc946da4c7dfc2531cd00372",
+      "bytes": 1287
+    },
+    {
+      "artifact_id": "A23",
+      "path": "api-tests/API-A/revision-validation.json",
+      "sha256": "819e178bf7f344662301fa5a0bba2caca2e9ce24a6417eb753346f3dc9d79f1d",
+      "bytes": 672
+    },
+    {
+      "artifact_id": "A22",
+      "path": "api-tests/API-A/risks.json",
+      "sha256": "f1a5eb4c056921f5a2cd4adbf3a88f4b99ca2f842c82c53a182ce46616c44f86",
+      "bytes": 777
+    },
+    {
+      "artifact_id": "A22",
+      "path": "api-tests/API-A/snapshots/analysis-stage.json",
+      "sha256": "09407d3b24e9c2b05f176e849361e57a17988ab43de5476a328995dcd7e95fee",
+      "bytes": 20327
+    },
+    {
+      "artifact_id": "A23",
+      "path": "api-tests/API-A/snapshots/initial-test-cases.json",
+      "sha256": "aa5de3074082b56ddcae341b8a1a684673c38f3664ded9f20288641a848c20ff",
+      "bytes": 120286
+    },
+    {
+      "artifact_id": "A22",
+      "path": "api-tests/API-A/sources.json",
+      "sha256": "215a14bcdd0d1f11d79d2e932e22ed9f0fbd4fcfc7a97bf626051a1bb85e70cb",
+      "bytes": 636
+    },
+    {
+      "artifact_id": "A23",
+      "path": "api-tests/API-A/test-cases.json",
+      "sha256": "1fabc9cc0365c7bd885393515b424ca6f76353744598a7196cd160e3daf71e30",
+      "bytes": 161690
+    },
+    {
+      "artifact_id": "A23",
+      "path": "api-tests/API-A/test-cases.md",
+      "sha256": "6a041dc54c3ee925f77e0c56a777868ab27a1a9ccc2f2732bebdb21122e8a963",
+      "bytes": 79053
+    },
+    {
+      "artifact_id": "A23",
+      "path": "api-tests/API-A/unresolved-questions.md",
+      "sha256": "c781deb55f80a5789607c540043bfdce1c22c1506420614c6d04506cd9c551e3",
+      "bytes": 729
+    },
+    {
+      "artifact_id": "A23",
+      "path": "api-tests/API-A/validation.json",
+      "sha256": "724108b68d74856dc13dae2bb68773ec868351718ffd1ecb93b55a5859ac088e",
+      "bytes": 631
+    },
+    {
+      "artifact_id": "A23",
+      "path": "docs/phase-03-api-a-handover.md",
+      "sha256": "90feeba88d5da74e9fa5e23757ecb3f46369690f71ec2548bf28f262fe3692a2",
+      "bytes": 4640
+    }
+  ]
+}

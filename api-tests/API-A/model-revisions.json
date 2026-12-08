@@ -1,0 +1,10 @@
+[
+  {
+    "revision": 1,
+    "author": "AI",
+    "source": "AI review round 1",
+    "added_obligation": "security:parameterization-proof",
+    "reason": "AI review bổ sung nghĩa vụ chưa thể chứng minh bằng black-box; giữ G-SQL",
+    "denominator_change": "UNKNOWN thêm 1; không hạ target hoặc xóa obligation trước đó"
+  }
+]
