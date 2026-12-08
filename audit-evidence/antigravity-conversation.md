@@ -761,10 +761,138 @@ Thời gian: 2026-12-09T04:29:39+07:00; turn: `AG-T10`; artifacts: A34.
 
 <a id="ag0245"></a>
 
-## AG0245 — assistant — final_answer
+## AG0245 — assistant — commentary
 
 Thời gian: 2026-12-09T04:29:49+07:00; turn: `AG-T10`; artifacts: A34.
 
 ````text
 Đã áp dụng xong Human Audit (27 VALID / 0 INVALID / 17 INCOMPLETE), tách `C-024`/`C-024B`, sửa assertions trên 11 case AI và tích hợp 6 case HUMAN (`C-045`–`C-050`); `tools/validate-generator-design.mjs` đạt **0 lỗi** (tổng 51 case: 35 READY, 16 NEEDS_CLARIFICATION). Tiếp theo sẽ cập nhật [progress.json](file:///d:/university/software-testing/HW06/docs/progress.json) và đồng bộ nhật ký audit (`A34`).
+````
+
+<a id="ag0254"></a>
+
+## AG0254 — assistant — final_answer
+
+Thời gian: 2026-12-09T04:30:15+07:00; turn: `AG-T10`; artifacts: A34.
+
+````text
+Đã áp dụng trọn vẹn **Human Audit §6.2** (44 case AI gốc), tính lại **Coverage Matrix** trung thực và tích hợp **6 case HUMAN §6.3** (`C-045`–`C-050`) cho **API-C (`PUT /api/products/:id`)**:
+
+### 1. Những gì đã ghi nhận & chỉnh sửa
+- **Human Audit 44 case AI gốc:** **27 VALID, 0 INVALID, 17 INCOMPLETE** — lưu nguyên văn tại [student-feedback.json](file:///d:/university/software-testing/HW06/api-tests/API-C/student-feedback.json) và [human-review.md](file:///d:/university/software-testing/HW06/api-tests/API-C/human-review.md). Giữ nguyên `origin = AI`, append-only `revision_history`, và **không tự nâng `INCOMPLETE` sang `VALID`**.
+- **Áp dụng đề xuất sửa kỹ thuật trên các case AI:**
+  - `C-010`: bổ sung expected chấp nhận & lưu đúng 255 ký tự Unicode theo FR-15 (giữ `INCOMPLETE`).
+  - `C-015`: bỏ cụm "nhỏ nhất" ở tiêu đề và bổ sung oracle giá dương `0.01` (giữ `GAP-C-03` & `INCOMPLETE`).
+  - `C-019`: bổ sung kiểm tra lưu đúng giá trị số `150000` nếu coercion được chấp nhận.
+  - `C-024` & `C-024B`: tách `C-024` chỉ kiểm tra `description = ""` và `C-024B` (`origin = AI`, `INCOMPLETE`) chỉ kiểm tra `imageUrl = ""`.
+  - `C-025`: bổ sung kiểm tra 3 trường bắt buộc được cập nhật đúng khi partial payload thành công.
+  - `C-027`–`C-028`: bổ sung kiểm tra `GET /api/products` trước và sau để xác nhận ID không tồn tại và không phát sinh sản phẩm mới.
+  - `C-035`: bổ sung kiểm tra `target.id` không bị đổi sang `control.id` và chỉ target được cập nhật khi 2xx.
+  - `C-040`: bổ sung `GET /api/products/:id` ngay sau PUT lần 1 để chứng minh đầy đủ idempotency giữa 2 lần PUT.
+  - `C-041`: bổ sung bước `GET /api/products` xác minh `DELETE` thành công trước khi gọi PUT.
+  - `C-044`: bổ sung bất biến nhất quán kiểu dữ liệu (`typeof(odd.price) === typeof(even.price)`) và giá trị số `150000` (không tự áp đặt `number` hay `string` khi thiếu schema).
+- **Tích hợp 6 case HUMAN (`C-045`–`C-050`, `origin = HUMAN`, đều `READY`):** lưu tại [human-extension.json](file:///d:/university/software-testing/HW06/api-tests/API-C/human-extension.json) và [test-cases.md](file:///d:/university/software-testing/HW06/api-tests/API-C/test-cases.md).
+- **Tính lại Coverage Matrix ([coverage-matrix.md](file:///d:/university/software-testing/HW06/api-tests/API-C/coverage-matrix.md)):**
+  - Tập AI ban đầu đánh giá lại trên bộ nghĩa vụ đã bổ sung 6 nghĩa vụ khả thi còn thiếu thực tế chỉ đạt **33/39 (84,62%)**.
+  - Tổng sau tích hợp: **51 case duy nhất** (45 AI gồm bản tách `C-024B` + 6 HUMAN; `35 READY`, `16 NEEDS_CLARIFICATION`, `0 BLOCKED`), phủ **39/39** nghĩa vụ khả thi và giữ mở **11** nghĩa vụ `UNKNOWN`.
+- **Kiểm chứng & Audit:** `tools/validate-generator-design.mjs` đạt **0 lỗi** ([human-integration-validation.json](file:///d:/university/software-testing/HW06/api-tests/API-C/human-integration-validation.json)), đủ 36/36 file trong [manifest.json](file:///d:/university/software-testing/HW06/api-tests/API-C/manifest.json); đã cập nhật [phase-03-api-c-handover.md](file:///d:/university/software-testing/HW06/docs/phase-03-api-c-handover.md), [progress.json](file:///d:/university/software-testing/HW06/docs/progress.json), thêm `A34` vào [AI-Audit-Report.md](file:///d:/university/software-testing/HW06/AI-Audit-Report.md) (34 artifact) và đồng bộ [antigravity-conversation.md](file:///d:/university/software-testing/HW06/audit-evidence/antigravity-conversation.md).
+
+*(Chưa gọi HTTP, chưa sửa SUT và chưa commit.)*
+
+---
+
+### 2. Bước tiếp theo
+Bạn xác nhận để tôi thực hiện tiếp (giống quy trình API-B, không mở trình duyệt web):
+1. Tách và đẩy 4 commit thiết kế API-C (`analysis`, `generation`, `human-audit`, `human-extension`), **rồi**
+2. Dựng collection Postman v2.1 + runner cô lập cho 51 case API-C, chạy Newman thật trên SUT gốc `85af3ba`, lưu HTML/JSON traces, báo cáo các nhóm bug thật + tạo GitHub Issues, rồi commit/push 2 mốc `API-C execution` & `API-C bugs`.
+````
+
+<a id="ag0255"></a>
+
+## AG0255 — user — chat
+
+Thời gian: 2026-12-09T04:31:04+07:00; turn: `AG-T11`; artifacts: A35, A36.
+
+````text
+Thực hiện đi
+````
+
+<a id="ag0259"></a>
+
+## AG0259 — assistant — commentary
+
+Thời gian: 2026-12-09T04:31:35+07:00; turn: `AG-T11`; artifacts: A35, A36.
+
+````text
+Đã tách và commit 4 mốc thiết kế API-C (`analysis`, `generation`, `human-audit`, `human-extension`) và đang hoàn tất push lên `origin/main`. Tiếp theo sẽ xây dựng [run-api-c.mjs](file:///d:/university/software-testing/HW06/tools/run-api-c.mjs) và sinh collection Postman v2.1 `postman/API-C.postman_collection.json` cho đủ 51 case API-C.
+````
+
+<a id="ag0263"></a>
+
+## AG0263 — assistant — commentary
+
+Thời gian: 2026-12-09T04:32:49+07:00; turn: `AG-T11`; artifacts: A35, A36.
+
+````text
+Đã xây dựng [run-api-c.mjs](file:///d:/university/software-testing/HW06/tools/run-api-c.mjs) và sinh collection Postman v2.1 `postman/API-C.postman_collection.json`. Tiếp theo sẽ khởi động SUT cô lập (`85af3ba`), chạy toàn bộ **51 case API-C** bằng Newman và chạy kiểm tương thích Postman CLI cho `C-001`.
+````
+
+<a id="ag0266"></a>
+
+## AG0266 — assistant — commentary
+
+Thời gian: 2026-12-09T04:33:18+07:00; turn: `AG-T11`; artifacts: A35, A36.
+
+````text
+Đang thực thi toàn bộ **51 case API-C** bằng Newman và kiểm tương thích Postman CLI (`C-001`) trên SUT gốc cô lập (`127.0.0.1:3000`); hệ thống sẽ tự động tổng hợp ngay khi chạy xong.
+````
+
+<a id="ag0268"></a>
+
+## AG0268 — assistant — commentary
+
+Thời gian: 2026-12-09T04:34:03+07:00; turn: `AG-T11`; artifacts: A35, A36.
+
+````text
+Phát hiện một lỗi nghiêm trọng cực kỳ đáng giá khi chạy đến **`C-016` (thiếu trường `price`)**: `PUT /api/products/:id` không từ chối `price` thiếu/null nên lưu `NULL` vào DB, dẫn đến `GET /api/products/:id` (với ID chẵn) gọi `row.price.toString()` trên `null` và **làm crash sập luôn tiến trình backend**, kéo theo `C-017`–`C-050` bị `Blocked (ECONNREFUSED)`. Tiếp theo sẽ kiểm tra log crash thực tế của server và bổ sung cơ chế tự khởi động lại backend cô lập giữa các case khi phát hiện crash để chạy trọn vẹn đủ 51 case (giữ nguyên SUT gốc `85af3ba` và ghi nhận đúng lỗi crash).
+````
+
+<a id="ag0274"></a>
+
+## AG0274 — assistant — commentary
+
+Thời gian: 2026-12-09T04:35:07+07:00; turn: `AG-T11`; artifacts: A35, A36.
+
+````text
+Đang chạy lại trọn bộ **51 case API-C** với cơ chế tự khởi động lại backend cô lập khi gặp crash (và kiểm tương thích Postman CLI cho `C-001`)...
+````
+
+<a id="ag0278"></a>
+
+## AG0278 — assistant — commentary
+
+Thời gian: 2026-12-09T04:37:15+07:00; turn: `AG-T11`; artifacts: A35, A36.
+
+````text
+Đã chạy xong trọn bộ **51/51 case API-C** trên SUT gốc `85af3ba` (run `1796765725143-60ee21fb`, có tự phục hồi server khi 3 case `C-016`/`C-017`/`C-047` làm crash backend): **9 Pass, 28 Fail, 14 Inconclusive, 0 Blocked**; Postman CLI `C-001` đạt `exit 0`. Kiểm tra toàn bộ 28 case Fail xác nhận 100% lỗi thật của SUT (quy về **6 nhóm bug riêng biệt**, gồm lỗi crash backend DoS và lỗi kiểu `price` chẵn/lẻ). Tiếp theo sẽ xuất báo cáo thực thi, 6 bug report Markdown và tạo 6 GitHub Issues.
+````
+
+<a id="ag0283"></a>
+
+## AG0283 — assistant — commentary
+
+Thời gian: 2026-12-09T04:38:24+07:00; turn: `AG-T11`; artifacts: A35, A36.
+
+````text
+Đang tạo 6 GitHub Issues và xuất đầy đủ báo cáo thực thi/bug cho API-C...
+````
+
+<a id="ag0285"></a>
+
+## AG0285 — assistant — final_answer
+
+Thời gian: 2026-12-09T04:38:33+07:00; turn: `AG-T11`; artifacts: A35, A36.
+
+````text
+Đã tạo xong **6 GitHub Issues (`#10`–`#15`)**, 6 báo cáo bug Markdown và [API-C-EXECUTION-REPORT.md](file:///d:/university/software-testing/HW06/docs/API-C-EXECUTION-REPORT.md). Tiếp theo sẽ cập nhật [README.md](file:///d:/university/software-testing/HW06/README.md), đồng bộ [AI-Audit-Report.md](file:///d:/university/software-testing/HW06/AI-Audit-Report.md) (`A35`, `A36`), quét secret và tách 2 commit (`API-C execution`, `API-C bugs`) đẩy lên `origin/main`.
 ````

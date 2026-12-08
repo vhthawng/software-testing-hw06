@@ -1,6 +1,6 @@
 {
   "current_phase": "3",
-  "phase_status": "API_C_AUDIT_EXTENSION_RECORDED",
+  "phase_status": "PHASE_3_ALL_THREE_APIS_EXECUTED",
   "student": {
     "name": "Võ Hữu Thắng",
     "student_id": "23120355",
@@ -64,7 +64,7 @@
     "dependencies_installed": true,
     "sut_seeded_or_reset": true,
     "test_cases_generated": 133,
-    "test_cases_executed": 100,
+    "test_cases_executed": 151,
     "ci_runs": 3,
     "original_sut_seeded_or_reset": false,
     "runtime_only": true
@@ -73,7 +73,7 @@
     "0": "COMMITTED_ON_ORIGIN",
     "1": "COMPLETED",
     "2": "COMPLETED",
-    "3": "API_C_AUDIT_EXTENSION_RECORDED",
+    "3": "COMPLETED_ALL_THREE_APIS",
     "4": "NOT_STARTED",
     "5": "NOT_STARTED",
     "final_submission": "NOT_STARTED"
@@ -241,7 +241,7 @@
       "bug_report": "docs/API-B-EXECUTION-REPORT.md"
     },
     "API-C": {
-      "status": "AUDIT_EXTENSION_RECORDED",
+      "status": "EXECUTED_AND_BUGS_REPORTED",
       "analysis": "DONE",
       "generation": "DONE",
       "original_ai_cases": 44,
@@ -259,9 +259,26 @@
       },
       "human_extension": "DONE_6_HUMAN_CASES",
       "execution_eligible_without_reaudit": 33,
-      "execution": "NOT_STARTED",
-      "commits": "NOT_COMMITTED",
-      "handover": "docs/phase-03-api-c-handover.md"
+      "execution": "DONE_51_CASES",
+      "commits": "PUSHED_DESIGN_READY_FOR_EXECUTION_COMMIT",
+      "handover": "docs/phase-03-api-c-handover.md",
+      "execution_run_id": "1796765725143-60ee21fb",
+      "execution_counts": {
+        "Pass": 9,
+        "Fail": 28,
+        "Inconclusive": 14,
+        "Blocked": 0
+      },
+      "bugs": "SIX_REPRODUCED_GROUPS_WITH_GITHUB_ISSUES",
+      "bug_issues": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/10",
+        "https://github.com/vhthawng/software-testing-hw06/issues/11",
+        "https://github.com/vhthawng/software-testing-hw06/issues/12",
+        "https://github.com/vhthawng/software-testing-hw06/issues/13",
+        "https://github.com/vhthawng/software-testing-hw06/issues/14",
+        "https://github.com/vhthawng/software-testing-hw06/issues/15"
+      ],
+      "bug_report": "docs/API-C-EXECUTION-REPORT.md"
     }
   },
   "open_dependencies": [
