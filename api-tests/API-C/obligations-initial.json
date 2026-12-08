@@ -1,0 +1,972 @@
+[
+  {
+    "id": "dom:nominal_update",
+    "local_id": "C-NOMINAL",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "class",
+    "predicate": "Cập nhật toàn bộ 5 trường hợp lệ bởi Admin lưu đúng target và giữ nguyên control.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "requirement_ids": [
+      "C-AUTH",
+      "C-ADMIN-ROLE",
+      "C-NAME",
+      "C-PRICE",
+      "C-CATEGORY",
+      "C-ISOLATION"
+    ],
+    "risk_ids": [
+      "R-C-05"
+    ],
+    "oracle_ids": [
+      "OR-C-UPDATE-OK"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "Lớp hợp lệ nominal chuẩn."
+  },
+  {
+    "id": "dom:name_len_1_on",
+    "local_id": "BP-NAME-1",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "boundary_point",
+    "predicate": "Biên dưới đóng name length = 1 (on-point hợp lệ).",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-NAME",
+      "C-ISOLATION"
+    ],
+    "risk_ids": [
+      "R-C-03"
+    ],
+    "oracle_ids": [
+      "OR-C-UPDATE-OK"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "Name bắt buộc -> min length = 1."
+  },
+  {
+    "id": "dom:name_len_0_off",
+    "local_id": "BP-NAME-0",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "boundary_point",
+    "predicate": "Biên dưới name length = 0 (\"\" — off-point không hợp lệ).",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-NAME"
+    ],
+    "risk_ids": [
+      "R-C-03"
+    ],
+    "oracle_ids": [
+      "OR-C-INPUT-REJECT"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "Name bắt buộc không được rỗng."
+  },
+  {
+    "id": "dom:name_len_255_on",
+    "local_id": "BP-NAME-255",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "boundary_point",
+    "predicate": "Biên trên đóng name length = 255 (on-point hợp lệ).",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-NAME",
+      "C-ISOLATION"
+    ],
+    "risk_ids": [
+      "R-C-03"
+    ],
+    "oracle_ids": [
+      "OR-C-UPDATE-OK"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "FR-15: tối đa 255 ký tự."
+  },
+  {
+    "id": "dom:name_len_256_off",
+    "local_id": "BP-NAME-256",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "boundary_point",
+    "predicate": "Biên trên name length = 256 (off-point không hợp lệ).",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-NAME"
+    ],
+    "risk_ids": [
+      "R-C-03"
+    ],
+    "oracle_ids": [
+      "OR-C-INPUT-REJECT"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "FR-15: vượt quá 255 ký tự phải bị từ chối."
+  },
+  {
+    "id": "dom:name_missing",
+    "local_id": "C-NAME-MISS",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "class",
+    "predicate": "Thiếu trường bắt buộc name bị từ chối 4xx và không đổi dữ liệu.",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-NAME"
+    ],
+    "risk_ids": [
+      "R-C-03"
+    ],
+    "oracle_ids": [
+      "OR-C-INPUT-REJECT"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "FR-15: name bắt buộc."
+  },
+  {
+    "id": "dom:name_null",
+    "local_id": "C-NAME-NULL",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "class",
+    "predicate": "name = null bị từ chối 4xx và không đổi dữ liệu.",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-NAME"
+    ],
+    "risk_ids": [
+      "R-C-03"
+    ],
+    "oracle_ids": [
+      "OR-C-INPUT-REJECT"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "FR-15: name bắt buộc."
+  },
+  {
+    "id": "dom:name_gap_probes",
+    "local_id": "RP-NAME-GAP",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "class",
+    "predicate": "Khảo sát name whitespace-only, sai kiểu số và Unicode 255 ký tự (GAP-C-05).",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [],
+    "risk_ids": [
+      "R-C-03"
+    ],
+    "oracle_ids": [
+      "OR-OBS"
+    ],
+    "feasibility": "UNKNOWN",
+    "disposition": "IN_SCOPE",
+    "rationale": "Thiếu chính sách trim/coercion/Unicode."
+  },
+  {
+    "id": "dom:price_0_on_open",
+    "local_id": "BP-PRICE-0",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "boundary_point",
+    "predicate": "Biên mở price > 0: on-point price = 0 không hợp lệ, bị từ chối 4xx.",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-PRICE"
+    ],
+    "risk_ids": [
+      "R-C-02"
+    ],
+    "oracle_ids": [
+      "OR-C-INPUT-REJECT"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "FR-15: price phải dương (> 0)."
+  },
+  {
+    "id": "dom:price_1_off_pos",
+    "local_id": "BP-PRICE-1",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "boundary_point",
+    "predicate": "Biên mở price > 0: điểm dương nhỏ nhất (bước nguyên 1) price = 1 hợp lệ.",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-PRICE",
+      "C-ISOLATION"
+    ],
+    "risk_ids": [
+      "R-C-02"
+    ],
+    "oracle_ids": [
+      "OR-C-UPDATE-OK"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "Off-point dương cho đơn vị VND nguyên."
+  },
+  {
+    "id": "dom:price_neg1_off",
+    "local_id": "BP-PRICE-NEG1",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "boundary_point",
+    "predicate": "Biên dưới 0 (3-point cho tiền tệ): price = -1 bị từ chối 4xx.",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-PRICE"
+    ],
+    "risk_ids": [
+      "R-C-02"
+    ],
+    "oracle_ids": [
+      "OR-C-INPUT-REJECT"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "3-point quanh 0 (-1, 0, 1)."
+  },
+  {
+    "id": "dom:price_neg_deep",
+    "local_id": "C-PRICE-NEG",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "class",
+    "predicate": "Giá âm sâu price = -100000 bị từ chối 4xx.",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-PRICE"
+    ],
+    "risk_ids": [
+      "R-C-02"
+    ],
+    "oracle_ids": [
+      "OR-C-INPUT-REJECT"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "Out-point lớp âm."
+  },
+  {
+    "id": "dom:price_missing",
+    "local_id": "C-PRICE-MISS",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "class",
+    "predicate": "Thiếu trường bắt buộc price bị từ chối 4xx.",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-PRICE"
+    ],
+    "risk_ids": [
+      "R-C-02"
+    ],
+    "oracle_ids": [
+      "OR-C-INPUT-REJECT"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "FR-15: price bắt buộc."
+  },
+  {
+    "id": "dom:price_null",
+    "local_id": "C-PRICE-NULL",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "class",
+    "predicate": "price = null bị từ chối 4xx.",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-PRICE"
+    ],
+    "risk_ids": [
+      "R-C-02"
+    ],
+    "oracle_ids": [
+      "OR-C-INPUT-REJECT"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "FR-15: price bắt buộc."
+  },
+  {
+    "id": "dom:price_non_numeric",
+    "local_id": "C-PRICE-NAN",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "class",
+    "predicate": "price = \"abc\" (không phải số) bị từ chối 4xx.",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-PRICE"
+    ],
+    "risk_ids": [
+      "R-C-02"
+    ],
+    "oracle_ids": [
+      "OR-C-INPUT-REJECT"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "FR-15: price phải là số dương."
+  },
+  {
+    "id": "dom:price_gap_probes",
+    "local_id": "RP-PRICE-GAP",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "class",
+    "predicate": "Khảo sát price số thập phân 0.01 và chuỗi số \"150000\" (GAP-C-03).",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "requirement_ids": [],
+    "risk_ids": [
+      "R-C-02"
+    ],
+    "oracle_ids": [
+      "OR-OBS"
+    ],
+    "feasibility": "UNKNOWN",
+    "disposition": "IN_SCOPE",
+    "rationale": "Spec chưa chốt decimal vs integer và coercion."
+  },
+  {
+    "id": "dom:cat_nonexistent",
+    "local_id": "C-CAT-NONEXIST",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "class",
+    "predicate": "category_id không có trong GET /api/categories bị từ chối 4xx.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "requirement_ids": [
+      "C-CATEGORY"
+    ],
+    "risk_ids": [
+      "R-C-04"
+    ],
+    "oracle_ids": [
+      "OR-C-INPUT-REJECT"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "FR-15: phải chọn từ danh sách có sẵn."
+  },
+  {
+    "id": "dom:cat_zero_neg",
+    "local_id": "C-CAT-ZERO",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "class",
+    "predicate": "category_id = 0 không hợp lệ bị từ chối 4xx.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "requirement_ids": [
+      "C-CATEGORY"
+    ],
+    "risk_ids": [
+      "R-C-04"
+    ],
+    "oracle_ids": [
+      "OR-C-INPUT-REJECT"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "Danh mục ID dương, 0 không tồn tại."
+  },
+  {
+    "id": "dom:cat_missing",
+    "local_id": "C-CAT-MISS",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "class",
+    "predicate": "Thiếu trường bắt buộc category_id bị từ chối 4xx.",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-CATEGORY"
+    ],
+    "risk_ids": [
+      "R-C-04"
+    ],
+    "oracle_ids": [
+      "OR-C-INPUT-REJECT"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "FR-15: category_id bắt buộc."
+  },
+  {
+    "id": "dom:cat_null",
+    "local_id": "C-CAT-NULL",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "class",
+    "predicate": "category_id = null bị từ chối 4xx.",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-CATEGORY"
+    ],
+    "risk_ids": [
+      "R-C-04"
+    ],
+    "oracle_ids": [
+      "OR-C-INPUT-REJECT"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "FR-15: category_id bắt buộc."
+  },
+  {
+    "id": "dom:optional_fields_gap",
+    "local_id": "RP-OPT-GAP",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "class",
+    "predicate": "Khảo sát description/imageUrl rỗng, thiếu (partial update) và imageUrl sai định dạng URL (GAP-C-04/06).",
+    "source_ids": [
+      "API"
+    ],
+    "requirement_ids": [],
+    "risk_ids": [
+      "R-C-07"
+    ],
+    "oracle_ids": [
+      "OR-OBS"
+    ],
+    "feasibility": "UNKNOWN",
+    "disposition": "IN_SCOPE",
+    "rationale": "Spec chưa quy định description và imageUrl."
+  },
+  {
+    "id": "dom:path_id_gap",
+    "local_id": "RP-PATH-ID",
+    "operation_id": "API-C",
+    "module": "domain",
+    "kind": "class",
+    "predicate": "Khảo sát path :id không tồn tại (999999) hoặc không phải số (\"abc\") (GAP-C-02) kèm bất biến không đổi sản phẩm hiện có.",
+    "source_ids": [
+      "API",
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-ISOLATION"
+    ],
+    "risk_ids": [
+      "R-C-06"
+    ],
+    "oracle_ids": [
+      "OR-C-ISOLATION",
+      "OR-OBS"
+    ],
+    "feasibility": "UNKNOWN",
+    "disposition": "IN_SCOPE",
+    "rationale": "Mã status chưa chốt nhưng bất biến cô lập vẫn kiểm tra được."
+  },
+  {
+    "id": "dt:r1_admin_valid",
+    "local_id": "DT-R1",
+    "operation_id": "API-C",
+    "module": "decision-table",
+    "kind": "decision_rule",
+    "predicate": "DT-R1 (JWT=T, Admin=T, Input=T, Exists=T): cập nhật thành công và chỉ target thay đổi.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "requirement_ids": [
+      "C-AUTH",
+      "C-ADMIN-ROLE",
+      "C-ISOLATION"
+    ],
+    "risk_ids": [],
+    "oracle_ids": [
+      "OR-C-UPDATE-OK"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "Luật hợp lệ hoàn chỉnh."
+  },
+  {
+    "id": "dt:r2_admin_invalid_input",
+    "local_id": "DT-R2",
+    "operation_id": "API-C",
+    "module": "decision-table",
+    "kind": "decision_rule",
+    "predicate": "DT-R2 (JWT=T, Admin=T, Input=F, Exists=T): từ chối 4xx và giữ nguyên target/control.",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-NAME",
+      "C-PRICE",
+      "C-CATEGORY"
+    ],
+    "risk_ids": [
+      "R-C-02",
+      "R-C-03",
+      "R-C-04"
+    ],
+    "oracle_ids": [
+      "OR-C-INPUT-REJECT"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "Admin gửi input sai quy tắc FR-15."
+  },
+  {
+    "id": "dt:red_unauth",
+    "local_id": "DT-RED-AUTH",
+    "operation_id": "API-C",
+    "module": "decision-table",
+    "kind": "decision_rule",
+    "predicate": "DT-RED-AUTH (rút gọn 8 cột JWT=F): từ chối 4xx và giữ nguyên target/control.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "requirement_ids": [
+      "C-AUTH"
+    ],
+    "risk_ids": [
+      "R-C-01"
+    ],
+    "oracle_ids": [
+      "OR-C-AUTH-DENY"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "Lớp xác thực từ chối trước nghiệp vụ."
+  },
+  {
+    "id": "dt:red_non_admin",
+    "local_id": "DT-RED-ROLE",
+    "operation_id": "API-C",
+    "module": "decision-table",
+    "kind": "decision_rule",
+    "predicate": "DT-RED-ROLE (rút gọn 4 cột JWT=T, Admin=F): từ chối 4xx và giữ nguyên target/control.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "requirement_ids": [
+      "C-ADMIN-ROLE"
+    ],
+    "risk_ids": [
+      "R-C-01"
+    ],
+    "oracle_ids": [
+      "OR-C-ADMIN-DENY"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "Lớp phân quyền Admin từ chối mọi user thường."
+  },
+  {
+    "id": "sec:jwt_missing",
+    "local_id": "SC-AUTH-1",
+    "operation_id": "API-C",
+    "module": "security",
+    "kind": "security_check",
+    "predicate": "Thiếu Authorization header bị từ chối 4xx, target/control không đổi.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "requirement_ids": [
+      "C-AUTH"
+    ],
+    "risk_ids": [
+      "R-C-01"
+    ],
+    "oracle_ids": [
+      "OR-C-AUTH-DENY"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "FR-12 & SEC-02."
+  },
+  {
+    "id": "sec:jwt_malformed",
+    "local_id": "SC-AUTH-2",
+    "operation_id": "API-C",
+    "module": "security",
+    "kind": "security_check",
+    "predicate": "Authorization header sai định dạng bị từ chối 4xx, target/control không đổi.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "requirement_ids": [
+      "C-AUTH"
+    ],
+    "risk_ids": [
+      "R-C-01"
+    ],
+    "oracle_ids": [
+      "OR-C-AUTH-DENY"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "FR-12 & SEC-02."
+  },
+  {
+    "id": "sec:jwt_bad_sig",
+    "local_id": "SC-AUTH-3",
+    "operation_id": "API-C",
+    "module": "security",
+    "kind": "security_check",
+    "predicate": "Admin JWT bị sửa chữ ký bị từ chối 4xx, target/control không đổi.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "requirement_ids": [
+      "C-AUTH"
+    ],
+    "risk_ids": [
+      "R-C-01"
+    ],
+    "oracle_ids": [
+      "OR-C-AUTH-DENY"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "SEC-02."
+  },
+  {
+    "id": "sec:jwt_tampered_role",
+    "local_id": "SC-AUTH-4",
+    "operation_id": "API-C",
+    "module": "security",
+    "kind": "security_check",
+    "predicate": "User JWT bị sửa claim role=\"admin\" không ký lại hợp lệ bị từ chối 4xx, target/control không đổi.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "requirement_ids": [
+      "C-AUTH",
+      "C-ADMIN-ROLE"
+    ],
+    "risk_ids": [
+      "R-C-01"
+    ],
+    "oracle_ids": [
+      "OR-C-AUTH-DENY"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "SEC-02 + SEC-03."
+  },
+  {
+    "id": "sec:jwt_expired_admin",
+    "local_id": "SC-AUTH-5",
+    "operation_id": "API-C",
+    "module": "security",
+    "kind": "security_check",
+    "predicate": "Admin JWT hết hạn đúng chữ ký bị từ chối 4xx, target/control không đổi.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "requirement_ids": [
+      "C-AUTH"
+    ],
+    "risk_ids": [
+      "R-C-01"
+    ],
+    "oracle_ids": [
+      "OR-C-AUTH-DENY"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "SEC-02 với recipe tools/prepare-expired-token.mjs."
+  },
+  {
+    "id": "sec:user_role_denied",
+    "local_id": "SC-ROLE-1",
+    "operation_id": "API-C",
+    "module": "security",
+    "kind": "security_check",
+    "predicate": "User thường (JWT hợp lệ, role=\"user\") bị từ chối 4xx khi gọi PUT /api/products/:id, target/control không đổi.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "requirement_ids": [
+      "C-ADMIN-ROLE"
+    ],
+    "risk_ids": [
+      "R-C-01"
+    ],
+    "oracle_ids": [
+      "OR-C-ADMIN-DENY"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "FR-12 & SEC-03 đối chứng trực tiếp."
+  },
+  {
+    "id": "sec:body_id_override",
+    "local_id": "SC-FIELD-ID",
+    "operation_id": "API-C",
+    "module": "security",
+    "kind": "security_check",
+    "predicate": "Gửi thêm id=control.id trong body PUT /api/products/:targetId không làm thay đổi control product.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "requirement_ids": [
+      "C-ISOLATION"
+    ],
+    "risk_ids": [
+      "R-C-05"
+    ],
+    "oracle_ids": [
+      "OR-C-ISOLATION"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "Kiểm tra cô lập ID đường dẫn vs body (FR-15)."
+  },
+  {
+    "id": "sec:sql_behavioral",
+    "local_id": "SC-SQL-BEH",
+    "operation_id": "API-C",
+    "module": "security",
+    "kind": "security_check",
+    "predicate": "SQL literal trong name/description không sửa/xóa control product và không gây lỗi SQL 5xx.",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-SEC-SQL",
+      "C-ISOLATION"
+    ],
+    "risk_ids": [
+      "R-C-08"
+    ],
+    "oracle_ids": [
+      "OR-C-SQL-SIDE-EFFECT"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "Phạm vi quan sát tác động hành vi an toàn."
+  },
+  {
+    "id": "sec:xss_api_boundary",
+    "local_id": "SC-XSS-OBS",
+    "operation_id": "API-C",
+    "module": "security",
+    "kind": "security_check",
+    "predicate": "Quan sát cách API lưu/trả chuỗi HTML/script trong name/description (không kết luận UI XSS tại tầng API).",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-SEC-XSS-BOUNDARY"
+    ],
+    "risk_ids": [
+      "R-C-08"
+    ],
+    "oracle_ids": [
+      "OR-OBS"
+    ],
+    "feasibility": "UNKNOWN",
+    "disposition": "IN_SCOPE",
+    "rationale": "Ranh giới API vs UI theo GAP-C-09."
+  },
+  {
+    "id": "st:seq_valid_updates",
+    "local_id": "ST-SEQ-1",
+    "operation_id": "API-C",
+    "module": "state-transition",
+    "kind": "valid_transition",
+    "predicate": "Chuỗi cập nhật hợp lệ liên tiếp v0 → v1 → v2 phản ánh đúng giá trị mới sau từng bước và giữ nguyên control.",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-ISOLATION",
+      "C-NAME",
+      "C-PRICE",
+      "C-CATEGORY"
+    ],
+    "risk_ids": [
+      "R-C-05"
+    ],
+    "oracle_ids": [
+      "OR-C-UPDATE-OK"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "Chuỗi thay đổi trạng thái dữ liệu sản phẩm."
+  },
+  {
+    "id": "st:seq_invalid_recovery",
+    "local_id": "ST-SEQ-2",
+    "operation_id": "API-C",
+    "module": "state-transition",
+    "kind": "invalid_attempt",
+    "predicate": "Chuỗi phục hồi: v0 → invalid(price=-1) [bị từ chối, giữ v0] → valid(v1) [thành công, lưu v1].",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-PRICE",
+      "C-ISOLATION"
+    ],
+    "risk_ids": [
+      "R-C-02"
+    ],
+    "oracle_ids": [
+      "OR-C-INPUT-REJECT",
+      "OR-C-UPDATE-OK"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "Đảm bảo lần cập nhật lỗi không làm hỏng bản ghi."
+  },
+  {
+    "id": "st:seq_idempotent_repeat",
+    "local_id": "ST-SEQ-3",
+    "operation_id": "API-C",
+    "module": "state-transition",
+    "kind": "valid_transition",
+    "predicate": "Gửi lặp cùng PUT hợp lệ v1 hai lần liên tiếp giữ đúng trạng thái v1 và không ảnh hưởng control.",
+    "source_ids": [
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-ISOLATION"
+    ],
+    "risk_ids": [
+      "R-C-05"
+    ],
+    "oracle_ids": [
+      "OR-C-UPDATE-OK"
+    ],
+    "feasibility": "FEASIBLE",
+    "disposition": "IN_SCOPE",
+    "rationale": "Tính lặp lại của PUT."
+  },
+  {
+    "id": "rs:success_contract_gap",
+    "local_id": "RS-OK",
+    "operation_id": "API-C",
+    "module": "response-schema",
+    "kind": "response_variant",
+    "predicate": "Quan sát biến thể success response của PUT /api/products/:id (thiếu schema chính thức GAP-C-01).",
+    "source_ids": [
+      "API"
+    ],
+    "requirement_ids": [],
+    "risk_ids": [
+      "R-C-09"
+    ],
+    "oracle_ids": [
+      "OR-OBS"
+    ],
+    "feasibility": "UNKNOWN",
+    "disposition": "IN_SCOPE",
+    "rationale": "Thiếu response contract trong API §3.3."
+  },
+  {
+    "id": "rs:error_contract_gap",
+    "local_id": "RS-ERR",
+    "operation_id": "API-C",
+    "module": "response-schema",
+    "kind": "response_variant",
+    "predicate": "Quan sát biến thể error response khi thiếu JWT (GAP-C-01) kèm kiểm tra auth rejection SEC-02.",
+    "source_ids": [
+      "API",
+      "SRS"
+    ],
+    "requirement_ids": [
+      "C-AUTH"
+    ],
+    "risk_ids": [
+      "R-C-09"
+    ],
+    "oracle_ids": [
+      "OR-C-AUTH-DENY",
+      "OR-OBS"
+    ],
+    "feasibility": "UNKNOWN",
+    "disposition": "IN_SCOPE",
+    "rationale": "Thiếu error schema trong API §3.3."
+  },
+  {
+    "id": "rs:get_price_type_consistency",
+    "local_id": "RS-PRICE-TYPE",
+    "operation_id": "API-C",
+    "module": "response-schema",
+    "kind": "response_variant",
+    "predicate": "Quan sát tính nhất quán kiểu dữ liệu trường price giữa sản phẩm id chẵn và id lẻ khi gọi GET /api/products/:id (GAP-C-01/03).",
+    "source_ids": [
+      "API"
+    ],
+    "requirement_ids": [],
+    "risk_ids": [
+      "R-C-09"
+    ],
+    "oracle_ids": [
+      "OR-OBS"
+    ],
+    "feasibility": "UNKNOWN",
+    "disposition": "IN_SCOPE",
+    "rationale": "Risk probe phát hiện sai lệch kiểu dữ liệu response theo ID."
+  }
+]

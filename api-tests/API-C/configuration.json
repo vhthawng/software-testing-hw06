@@ -1,0 +1,28 @@
+{
+  "scope": [
+    "PUT /api/products/:id"
+  ],
+  "support": [
+    "POST /api/login",
+    "GET /api/categories",
+    "GET /api/products",
+    "GET /api/products/:id",
+    "POST /api/products",
+    "DELETE /api/products/:id"
+  ],
+  "required_headers": {
+    "X-Student-Id": "23120355"
+  },
+  "target_ai_cases": 35,
+  "max_revisions": 2,
+  "n_switch": 1,
+  "coverage_targets": {
+    "boundary_point": 1,
+    "class": 1,
+    "decision_rule": 1,
+    "valid_transition": 1,
+    "invalid_attempt": 1,
+    "security_check": 1
+  },
+  "execution": false
+}

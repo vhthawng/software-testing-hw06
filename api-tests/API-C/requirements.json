@@ -1,0 +1,95 @@
+[
+  {
+    "id": "C-AUTH",
+    "external_id": "FR-12",
+    "statement": "PUT /api/products/:id bắt buộc yêu cầu Token JWT hợp lệ qua header Authorization: Bearer <token>.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-12, SEC-02; API §3.3, §6",
+    "certainty": "explicit",
+    "rationale": "FR-12 liệt kê rõ POST/PUT/DELETE /api/products phải yêu cầu JWT hợp lệ."
+  },
+  {
+    "id": "C-ADMIN-ROLE",
+    "external_id": "FR-12",
+    "statement": "PUT /api/products/:id bắt buộc kiểm tra role = \"admin\" trong Token, không chỉ kiểm tra sự tồn tại của Token.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-12, SEC-03; API §3.3, §6",
+    "certainty": "explicit",
+    "rationale": "Phân quyền bắt buộc theo FR-12 và SEC-03."
+  },
+  {
+    "id": "C-NAME",
+    "external_id": "FR-15",
+    "statement": "Tên sản phẩm (name): bắt buộc, tối đa 255 ký tự.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-15; API §3.3",
+    "certainty": "explicit",
+    "rationale": "Ràng buộc đầu vào trực tiếp của FR-15."
+  },
+  {
+    "id": "C-PRICE",
+    "external_id": "FR-15",
+    "statement": "Giá sản phẩm (price): bắt buộc, phải là số dương (> 0).",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-15; API §3.3",
+    "certainty": "explicit",
+    "rationale": "Ràng buộc đầu vào trực tiếp của FR-15 (biên mở > 0)."
+  },
+  {
+    "id": "C-CATEGORY",
+    "external_id": "FR-15",
+    "statement": "Danh mục (category_id): bắt buộc, phải chọn từ danh sách danh mục có sẵn.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-15; API §3.3, §3.4",
+    "certainty": "explicit",
+    "rationale": "Ràng buộc khóa ngoại / danh mục tồn tại của FR-15."
+  },
+  {
+    "id": "C-ISOLATION",
+    "external_id": "FR-15",
+    "statement": "Khi sửa một sản phẩm, chỉ sản phẩm đó bị thay đổi — các sản phẩm khác giữ nguyên.",
+    "source_ids": [
+      "SRS"
+    ],
+    "locator": "SRS FR-15",
+    "certainty": "explicit",
+    "rationale": "Bất biến cô lập giữa target product và control product trong FR-15."
+  },
+  {
+    "id": "C-SEC-SQL",
+    "external_id": "SEC-05",
+    "statement": "Truy vấn CSDL xử lý cập nhật sản phẩm phải dùng Parameterized Query, không nối chuỗi trực tiếp.",
+    "source_ids": [
+      "SRS"
+    ],
+    "locator": "SRS SEC-05",
+    "certainty": "explicit",
+    "rationale": "Black-box API chỉ kiểm tra tác động hành vi an toàn; giữ nghĩa vụ UNKNOWN cho chứng minh nội bộ."
+  },
+  {
+    "id": "C-SEC-XSS-BOUNDARY",
+    "external_id": "SEC-04",
+    "statement": "Dữ liệu người dùng/admin nhập vào khi hiển thị trên UI phải được escape an toàn; ở tầng API chỉ quan sát giá trị lưu/trả về.",
+    "source_ids": [
+      "SRS"
+    ],
+    "locator": "SRS SEC-04",
+    "certainty": "explicit",
+    "rationale": "Ranh giới API vs UI theo security-testing."
+  }
+]

@@ -1,0 +1,143 @@
+[
+  {
+    "id": "GAP-C-01",
+    "type": "SPEC_GAP",
+    "description": "PUT /api/products/:id và GET /api/products/:id không có formal response schema, HTTP status code cụ thể hoặc cấu trúc error payload trong api_specification.md §3.2–3.3.",
+    "source_ids": [
+      "API"
+    ],
+    "affected_ids": [
+      "C-042",
+      "C-043",
+      "C-044"
+    ],
+    "question": "Status code chính xác, Content-Type và JSON schema cho success/error response của PUT/GET /api/products/:id là gì?",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "GAP-C-02",
+    "type": "SPEC_GAP",
+    "description": "api_specification.md §3.3 không nêu hành vi khi path :id không tồn tại (999999), đã bị xóa hoặc sai định dạng (abc).",
+    "source_ids": [
+      "API"
+    ],
+    "affected_ids": [
+      "C-027",
+      "C-028",
+      "C-041"
+    ],
+    "question": "PUT /api/products/:id với id không tồn tại, đã xóa hoặc không phải số phải trả mã lỗi gì (404 hay 400)?",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "GAP-C-03",
+    "type": "SPEC_GAP",
+    "description": "FR-15 yêu cầu price là số dương (> 0) nhưng không quy định số nguyên vs số thập phân (0.01), giới hạn trên (max price), hay chính sách ép kiểu chuỗi số (\"150000\").",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [
+      "C-015",
+      "C-019",
+      "C-044"
+    ],
+    "question": "price có chấp nhận số thập phân dương, giới hạn tối đa hay ép kiểu chuỗi số không?",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "GAP-C-04",
+    "type": "SPEC_GAP",
+    "description": "SRS FR-15 không nêu ràng buộc bắt buộc/tùy chọn, chuỗi rỗng, null, max length cho description và imageUrl, hoặc quy tắc định dạng URL của imageUrl.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [
+      "C-024",
+      "C-025",
+      "C-026"
+    ],
+    "question": "description và imageUrl có được phép rỗng/null/thiếu không, và imageUrl có cần validate định dạng URL không?",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "GAP-C-05",
+    "type": "SPEC_GAP",
+    "description": "SRS FR-15 không nêu quy tắc trim khoảng trắng cho name (\"   \"), ép kiểu số thành chuỗi (12345), hay cách đếm 255 ký tự với Unicode tổ hợp.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [
+      "C-006",
+      "C-009",
+      "C-010"
+    ],
+    "question": "name chỉ gồm khoảng trắng có bị coi là rỗng không; độ dài 255 đếm theo UTF-16 code units hay Unicode code points?",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "GAP-C-06",
+    "type": "SPEC_GAP",
+    "description": "Không nêu rõ hành vi partial update (PUT chỉ gửi 3 trường bắt buộc name/price/category_id có giữ nguyên hay ghi đè null lên description/imageUrl).",
+    "source_ids": [
+      "API"
+    ],
+    "affected_ids": [
+      "C-025"
+    ],
+    "question": "Khi thiếu description/imageUrl trong PUT body, server giữ giá trị cũ hay ghi đè rỗng/null?",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "GAP-C-07",
+    "type": "SPEC_GAP",
+    "description": "Không quy định server phải từ chối hay bỏ qua trường thừa ngoài contract trong PUT body (ví dụ truyền id khác path :id).",
+    "source_ids": [
+      "API"
+    ],
+    "affected_ids": [
+      "C-035"
+    ],
+    "question": "Gửi thêm trường id khác path :id trong body bị từ chối hay bị bỏ qua?",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "GAP-C-08",
+    "type": "SPEC_GAP",
+    "description": "SRS/API spec không nêu JWT TTL hoặc cơ chế thu hồi token; expired valid-signature Admin JWT dùng recipe offline tools/prepare-expired-token.mjs.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [
+      "C-033"
+    ],
+    "question": "JWT có thời hạn sống (TTL) và cơ chế thu hồi cụ thể không?",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "GAP-C-09",
+    "type": "METHOD_DECISION",
+    "description": "Kiểm thử black-box API không chứng minh nội bộ dùng Parameterized Query (SEC-05) và không chứng minh escape HTML ở tầng UI (SEC-04).",
+    "source_ids": [
+      "SRS"
+    ],
+    "affected_ids": [
+      "C-036",
+      "C-037"
+    ],
+    "question": "Cần đối chiếu tĩnh mã nguồn cho SEC-05 và kiểm thử UI cho SEC-04 ngoài phạm vi API-C.",
+    "status": "OPEN",
+    "resolution_source": null
+  }
+]

@@ -1,0 +1,135 @@
+[
+  {
+    "id": "R-C-01",
+    "failure_mode": "Thiếu xác thực JWT hoặc thiếu kiểm tra role=admin trên PUT /api/products/:id cho phép anonymous hoặc user thường sửa giá/tên sản phẩm.",
+    "impact": 3,
+    "likelihood": 3,
+    "rationale": "FR-12 và SEC-02/03 cảnh báo trực tiếp về phân quyền API sản phẩm.",
+    "priority": "HIGH",
+    "disposition": "SELECTED",
+    "requirement_ids": [
+      "C-AUTH",
+      "C-ADMIN-ROLE"
+    ],
+    "gap_ids": [
+      "GAP-C-08"
+    ]
+  },
+  {
+    "id": "R-C-02",
+    "failure_mode": "Chấp nhận price <= 0 (0, -1, -100000), null, thiếu hoặc chuỗi không phải số dẫn đến sai lệch giá bán nghiêm trọng.",
+    "impact": 3,
+    "likelihood": 3,
+    "rationale": "FR-15 quy định biên mở price > 0, dễ nhầm >= 0 hoặc thiếu validate.",
+    "priority": "HIGH",
+    "disposition": "SELECTED",
+    "requirement_ids": [
+      "C-PRICE"
+    ],
+    "gap_ids": [
+      "GAP-C-03"
+    ]
+  },
+  {
+    "id": "R-C-03",
+    "failure_mode": "Chấp nhận name rỗng, thiếu, null hoặc dài hơn 255 ký tự (off-by-one tại 255/256).",
+    "impact": 2,
+    "likelihood": 3,
+    "rationale": "FR-15 quy định rõ name bắt buộc và tối đa 255 ký tự.",
+    "priority": "HIGH",
+    "disposition": "SELECTED",
+    "requirement_ids": [
+      "C-NAME"
+    ],
+    "gap_ids": [
+      "GAP-C-05"
+    ]
+  },
+  {
+    "id": "R-C-04",
+    "failure_mode": "Chấp nhận category_id không tồn tại, <= 0, null hoặc thiếu, phá vỡ tính toàn vẹn danh mục.",
+    "impact": 2,
+    "likelihood": 3,
+    "rationale": "SQLite mặc định không bật foreign_keys nếu backend không kiểm tra tường minh.",
+    "priority": "HIGH",
+    "disposition": "SELECTED",
+    "requirement_ids": [
+      "C-CATEGORY"
+    ],
+    "gap_ids": []
+  },
+  {
+    "id": "R-C-05",
+    "failure_mode": "Cập nhật sản phẩm làm thay đổi nhầm sản phẩm khác (control) hoặc ghi đè sản phẩm khác qua trường id trong body.",
+    "impact": 3,
+    "likelihood": 2,
+    "rationale": "FR-15 yêu cầu rõ chỉ sản phẩm mục tiêu thay đổi.",
+    "priority": "HIGH",
+    "disposition": "SELECTED",
+    "requirement_ids": [
+      "C-ISOLATION"
+    ],
+    "gap_ids": [
+      "GAP-C-07"
+    ]
+  },
+  {
+    "id": "R-C-06",
+    "failure_mode": "Cập nhật trên :id không tồn tại, sai kiểu hoặc đã xóa gây lỗi 500, âm thầm trả 200 hoặc hồi sinh bản ghi.",
+    "impact": 2,
+    "likelihood": 2,
+    "rationale": "Thiếu kiểm tra tồn tại bản ghi trước/sau UPDATE.",
+    "priority": "MEDIUM",
+    "disposition": "SELECTED",
+    "requirement_ids": [
+      "C-ISOLATION"
+    ],
+    "gap_ids": [
+      "GAP-C-02"
+    ]
+  },
+  {
+    "id": "R-C-07",
+    "failure_mode": "Thiếu/rỗng/sai định dạng ở description, imageUrl hoặc partial payload gây mất dữ liệu cũ hoặc lỗi 500.",
+    "impact": 2,
+    "likelihood": 2,
+    "rationale": "API spec §3.3 thiếu mô tả required/optional cho description và imageUrl.",
+    "priority": "MEDIUM",
+    "disposition": "SELECTED",
+    "requirement_ids": [],
+    "gap_ids": [
+      "GAP-C-04",
+      "GAP-C-06"
+    ]
+  },
+  {
+    "id": "R-C-08",
+    "failure_mode": "SQL literal hoặc HTML/script trong name/description làm hỏng dữ liệu sản phẩm khác hoặc trả về dữ liệu chưa kiểm soát.",
+    "impact": 3,
+    "likelihood": "UNKNOWN",
+    "rationale": "SEC-04 và SEC-05.",
+    "priority": "HIGH",
+    "disposition": "SELECTED",
+    "requirement_ids": [
+      "C-SEC-SQL",
+      "C-SEC-XSS-BOUNDARY"
+    ],
+    "gap_ids": [
+      "GAP-C-09"
+    ]
+  },
+  {
+    "id": "R-C-09",
+    "failure_mode": "Response không nhất quán (ví dụ kiểu price đổi giữa number và string tùy product ID chẵn/lẻ) hoặc thiếu contract chuẩn.",
+    "impact": 2,
+    "likelihood": 2,
+    "rationale": "Rủi ro nhất quán kiểu dữ liệu giữa các sản phẩm khi đọc lại.",
+    "priority": "MEDIUM",
+    "disposition": "SELECTED",
+    "requirement_ids": [],
+    "gap_ids": [
+      "GAP-C-01",
+      "GAP-C-03"
+    ]
+  }
+]

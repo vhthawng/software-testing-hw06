@@ -1,0 +1,526 @@
+{
+  "run_id": "HW06-API-C-design-v1",
+  "contract_version": "1.1",
+  "mode": "analysis_only",
+  "operation_ids": [
+    "API-C"
+  ],
+  "routes": [
+    {
+      "module": "domain",
+      "status": "SELECTED",
+      "reason": "Phân vùng và BVA tường minh cho name (0/1/255/256), biên mở 3-point cho price (-1/0/1, âm, missing/null/NaN), category_id (tồn tại/không tồn tại/0/missing/null) và RISK probes.",
+      "mode": "analysis_only"
+    },
+    {
+      "module": "decision-table",
+      "status": "SELECTED",
+      "reason": "Tổ hợp 4 điều kiện (JWT × Admin × InputValid × ProductExists = 16 cột), rút gọn có chứng minh 8 cột JWT=F và 4 cột Role=user.",
+      "mode": "analysis_only"
+    },
+    {
+      "module": "state-transition",
+      "status": "SELECTED",
+      "reason": "Chuỗi trạng thái dữ liệu & vòng đời CRUD sản phẩm (v0→v1→v2, phục hồi sau lỗi, lặp lại idempotent, xóa rồi PUT); không dựng state machine đơn hàng giả.",
+      "mode": "analysis_only"
+    },
+    {
+      "module": "security",
+      "status": "SELECTED",
+      "reason": "Xác thực JWT 5 biến thể (SEC-02), phân quyền Admin (FR-12/SEC-03), cô lập ID body vs path (FR-15), SQL behavioral (SEC-05) và ranh giới HTML/XSS (SEC-04).",
+      "mode": "analysis_only"
+    },
+    {
+      "module": "response-schema",
+      "status": "SELECTED",
+      "reason": "Có áp dụng nhưng API §3.2–3.3 thiếu response contract; giữ nghĩa vụ UNKNOWN và 3 probe (success, error, tính nhất quán kiểu price ID chẵn/lẻ).",
+      "mode": "analysis_only"
+    }
+  ],
+  "sources": [
+    {
+      "id": "SRS",
+      "location": "eshop-sut/README.md",
+      "version": "git:85af3ba875c88283615e22cb108f13e2fccaf0e9",
+      "locator": "FR-12; FR-15; SEC-01–07",
+      "authority": "SUT specification",
+      "read_status": "READ",
+      "sha256": "7859599624a8f94e7b28859f5e3edbee71f275e1a71043e3efcab10d5ee14cdd"
+    },
+    {
+      "id": "API",
+      "location": "eshop-sut/api_specification.md",
+      "version": "git:85af3ba875c88283615e22cb108f13e2fccaf0e9",
+      "locator": "§1.2; §3.1–3.4; §6",
+      "authority": "SUT specification",
+      "read_status": "READ",
+      "sha256": "488cbcb790099ba9cbb34c7c80ba04c6aec9e9ebb598f031ffa575737547b139"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "C-AUTH",
+      "external_id": "FR-12",
+      "statement": "PUT /api/products/:id bắt buộc yêu cầu Token JWT hợp lệ qua header Authorization: Bearer <token>.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-12, SEC-02; API §3.3, §6",
+      "certainty": "explicit",
+      "rationale": "FR-12 liệt kê rõ POST/PUT/DELETE /api/products phải yêu cầu JWT hợp lệ."
+    },
+    {
+      "id": "C-ADMIN-ROLE",
+      "external_id": "FR-12",
+      "statement": "PUT /api/products/:id bắt buộc kiểm tra role = \"admin\" trong Token, không chỉ kiểm tra sự tồn tại của Token.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-12, SEC-03; API §3.3, §6",
+      "certainty": "explicit",
+      "rationale": "Phân quyền bắt buộc theo FR-12 và SEC-03."
+    },
+    {
+      "id": "C-NAME",
+      "external_id": "FR-15",
+      "statement": "Tên sản phẩm (name): bắt buộc, tối đa 255 ký tự.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-15; API §3.3",
+      "certainty": "explicit",
+      "rationale": "Ràng buộc đầu vào trực tiếp của FR-15."
+    },
+    {
+      "id": "C-PRICE",
+      "external_id": "FR-15",
+      "statement": "Giá sản phẩm (price): bắt buộc, phải là số dương (> 0).",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-15; API §3.3",
+      "certainty": "explicit",
+      "rationale": "Ràng buộc đầu vào trực tiếp của FR-15 (biên mở > 0)."
+    },
+    {
+      "id": "C-CATEGORY",
+      "external_id": "FR-15",
+      "statement": "Danh mục (category_id): bắt buộc, phải chọn từ danh sách danh mục có sẵn.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-15; API §3.3, §3.4",
+      "certainty": "explicit",
+      "rationale": "Ràng buộc khóa ngoại / danh mục tồn tại của FR-15."
+    },
+    {
+      "id": "C-ISOLATION",
+      "external_id": "FR-15",
+      "statement": "Khi sửa một sản phẩm, chỉ sản phẩm đó bị thay đổi — các sản phẩm khác giữ nguyên.",
+      "source_ids": [
+        "SRS"
+      ],
+      "locator": "SRS FR-15",
+      "certainty": "explicit",
+      "rationale": "Bất biến cô lập giữa target product và control product trong FR-15."
+    },
+    {
+      "id": "C-SEC-SQL",
+      "external_id": "SEC-05",
+      "statement": "Truy vấn CSDL xử lý cập nhật sản phẩm phải dùng Parameterized Query, không nối chuỗi trực tiếp.",
+      "source_ids": [
+        "SRS"
+      ],
+      "locator": "SRS SEC-05",
+      "certainty": "explicit",
+      "rationale": "Black-box API chỉ kiểm tra tác động hành vi an toàn; giữ nghĩa vụ UNKNOWN cho chứng minh nội bộ."
+    },
+    {
+      "id": "C-SEC-XSS-BOUNDARY",
+      "external_id": "SEC-04",
+      "statement": "Dữ liệu người dùng/admin nhập vào khi hiển thị trên UI phải được escape an toàn; ở tầng API chỉ quan sát giá trị lưu/trả về.",
+      "source_ids": [
+        "SRS"
+      ],
+      "locator": "SRS SEC-04",
+      "certainty": "explicit",
+      "rationale": "Ranh giới API vs UI theo security-testing."
+    }
+  ],
+  "risks": [
+    {
+      "id": "R-C-01",
+      "failure_mode": "Thiếu xác thực JWT hoặc thiếu kiểm tra role=admin trên PUT /api/products/:id cho phép anonymous hoặc user thường sửa giá/tên sản phẩm.",
+      "impact": 3,
+      "likelihood": 3,
+      "rationale": "FR-12 và SEC-02/03 cảnh báo trực tiếp về phân quyền API sản phẩm.",
+      "priority": "HIGH",
+      "disposition": "SELECTED",
+      "requirement_ids": [
+        "C-AUTH",
+        "C-ADMIN-ROLE"
+      ],
+      "gap_ids": [
+        "GAP-C-08"
+      ]
+    },
+    {
+      "id": "R-C-02",
+      "failure_mode": "Chấp nhận price <= 0 (0, -1, -100000), null, thiếu hoặc chuỗi không phải số dẫn đến sai lệch giá bán nghiêm trọng.",
+      "impact": 3,
+      "likelihood": 3,
+      "rationale": "FR-15 quy định biên mở price > 0, dễ nhầm >= 0 hoặc thiếu validate.",
+      "priority": "HIGH",
+      "disposition": "SELECTED",
+      "requirement_ids": [
+        "C-PRICE"
+      ],
+      "gap_ids": [
+        "GAP-C-03"
+      ]
+    },
+    {
+      "id": "R-C-03",
+      "failure_mode": "Chấp nhận name rỗng, thiếu, null hoặc dài hơn 255 ký tự (off-by-one tại 255/256).",
+      "impact": 2,
+      "likelihood": 3,
+      "rationale": "FR-15 quy định rõ name bắt buộc và tối đa 255 ký tự.",
+      "priority": "HIGH",
+      "disposition": "SELECTED",
+      "requirement_ids": [
+        "C-NAME"
+      ],
+      "gap_ids": [
+        "GAP-C-05"
+      ]
+    },
+    {
+      "id": "R-C-04",
+      "failure_mode": "Chấp nhận category_id không tồn tại, <= 0, null hoặc thiếu, phá vỡ tính toàn vẹn danh mục.",
+      "impact": 2,
+      "likelihood": 3,
+      "rationale": "SQLite mặc định không bật foreign_keys nếu backend không kiểm tra tường minh.",
+      "priority": "HIGH",
+      "disposition": "SELECTED",
+      "requirement_ids": [
+        "C-CATEGORY"
+      ],
+      "gap_ids": []
+    },
+    {
+      "id": "R-C-05",
+      "failure_mode": "Cập nhật sản phẩm làm thay đổi nhầm sản phẩm khác (control) hoặc ghi đè sản phẩm khác qua trường id trong body.",
+      "impact": 3,
+      "likelihood": 2,
+      "rationale": "FR-15 yêu cầu rõ chỉ sản phẩm mục tiêu thay đổi.",
+      "priority": "HIGH",
+      "disposition": "SELECTED",
+      "requirement_ids": [
+        "C-ISOLATION"
+      ],
+      "gap_ids": [
+        "GAP-C-07"
+      ]
+    },
+    {
+      "id": "R-C-06",
+      "failure_mode": "Cập nhật trên :id không tồn tại, sai kiểu hoặc đã xóa gây lỗi 500, âm thầm trả 200 hoặc hồi sinh bản ghi.",
+      "impact": 2,
+      "likelihood": 2,
+      "rationale": "Thiếu kiểm tra tồn tại bản ghi trước/sau UPDATE.",
+      "priority": "MEDIUM",
+      "disposition": "SELECTED",
+      "requirement_ids": [
+        "C-ISOLATION"
+      ],
+      "gap_ids": [
+        "GAP-C-02"
+      ]
+    },
+    {
+      "id": "R-C-07",
+      "failure_mode": "Thiếu/rỗng/sai định dạng ở description, imageUrl hoặc partial payload gây mất dữ liệu cũ hoặc lỗi 500.",
+      "impact": 2,
+      "likelihood": 2,
+      "rationale": "API spec §3.3 thiếu mô tả required/optional cho description và imageUrl.",
+      "priority": "MEDIUM",
+      "disposition": "SELECTED",
+      "requirement_ids": [],
+      "gap_ids": [
+        "GAP-C-04",
+        "GAP-C-06"
+      ]
+    },
+    {
+      "id": "R-C-08",
+      "failure_mode": "SQL literal hoặc HTML/script trong name/description làm hỏng dữ liệu sản phẩm khác hoặc trả về dữ liệu chưa kiểm soát.",
+      "impact": 3,
+      "likelihood": "UNKNOWN",
+      "rationale": "SEC-04 và SEC-05.",
+      "priority": "HIGH",
+      "disposition": "SELECTED",
+      "requirement_ids": [
+        "C-SEC-SQL",
+        "C-SEC-XSS-BOUNDARY"
+      ],
+      "gap_ids": [
+        "GAP-C-09"
+      ]
+    },
+    {
+      "id": "R-C-09",
+      "failure_mode": "Response không nhất quán (ví dụ kiểu price đổi giữa number và string tùy product ID chẵn/lẻ) hoặc thiếu contract chuẩn.",
+      "impact": 2,
+      "likelihood": 2,
+      "rationale": "Rủi ro nhất quán kiểu dữ liệu giữa các sản phẩm khi đọc lại.",
+      "priority": "MEDIUM",
+      "disposition": "SELECTED",
+      "requirement_ids": [],
+      "gap_ids": [
+        "GAP-C-01",
+        "GAP-C-03"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "GAP-C-01",
+      "type": "SPEC_GAP",
+      "description": "PUT /api/products/:id và GET /api/products/:id không có formal response schema, HTTP status code cụ thể hoặc cấu trúc error payload trong api_specification.md §3.2–3.3.",
+      "source_ids": [
+        "API"
+      ],
+      "affected_ids": [
+        "C-042",
+        "C-043",
+        "C-044"
+      ],
+      "question": "Status code chính xác, Content-Type và JSON schema cho success/error response của PUT/GET /api/products/:id là gì?",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "GAP-C-02",
+      "type": "SPEC_GAP",
+      "description": "api_specification.md §3.3 không nêu hành vi khi path :id không tồn tại (999999), đã bị xóa hoặc sai định dạng (abc).",
+      "source_ids": [
+        "API"
+      ],
+      "affected_ids": [
+        "C-027",
+        "C-028",
+        "C-041"
+      ],
+      "question": "PUT /api/products/:id với id không tồn tại, đã xóa hoặc không phải số phải trả mã lỗi gì (404 hay 400)?",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "GAP-C-03",
+      "type": "SPEC_GAP",
+      "description": "FR-15 yêu cầu price là số dương (> 0) nhưng không quy định số nguyên vs số thập phân (0.01), giới hạn trên (max price), hay chính sách ép kiểu chuỗi số (\"150000\").",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [
+        "C-015",
+        "C-019",
+        "C-044"
+      ],
+      "question": "price có chấp nhận số thập phân dương, giới hạn tối đa hay ép kiểu chuỗi số không?",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "GAP-C-04",
+      "type": "SPEC_GAP",
+      "description": "SRS FR-15 không nêu ràng buộc bắt buộc/tùy chọn, chuỗi rỗng, null, max length cho description và imageUrl, hoặc quy tắc định dạng URL của imageUrl.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [
+        "C-024",
+        "C-025",
+        "C-026"
+      ],
+      "question": "description và imageUrl có được phép rỗng/null/thiếu không, và imageUrl có cần validate định dạng URL không?",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "GAP-C-05",
+      "type": "SPEC_GAP",
+      "description": "SRS FR-15 không nêu quy tắc trim khoảng trắng cho name (\"   \"), ép kiểu số thành chuỗi (12345), hay cách đếm 255 ký tự với Unicode tổ hợp.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [
+        "C-006",
+        "C-009",
+        "C-010"
+      ],
+      "question": "name chỉ gồm khoảng trắng có bị coi là rỗng không; độ dài 255 đếm theo UTF-16 code units hay Unicode code points?",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "GAP-C-06",
+      "type": "SPEC_GAP",
+      "description": "Không nêu rõ hành vi partial update (PUT chỉ gửi 3 trường bắt buộc name/price/category_id có giữ nguyên hay ghi đè null lên description/imageUrl).",
+      "source_ids": [
+        "API"
+      ],
+      "affected_ids": [
+        "C-025"
+      ],
+      "question": "Khi thiếu description/imageUrl trong PUT body, server giữ giá trị cũ hay ghi đè rỗng/null?",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "GAP-C-07",
+      "type": "SPEC_GAP",
+      "description": "Không quy định server phải từ chối hay bỏ qua trường thừa ngoài contract trong PUT body (ví dụ truyền id khác path :id).",
+      "source_ids": [
+        "API"
+      ],
+      "affected_ids": [
+        "C-035"
+      ],
+      "question": "Gửi thêm trường id khác path :id trong body bị từ chối hay bị bỏ qua?",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "GAP-C-08",
+      "type": "SPEC_GAP",
+      "description": "SRS/API spec không nêu JWT TTL hoặc cơ chế thu hồi token; expired valid-signature Admin JWT dùng recipe offline tools/prepare-expired-token.mjs.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [
+        "C-033"
+      ],
+      "question": "JWT có thời hạn sống (TTL) và cơ chế thu hồi cụ thể không?",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "GAP-C-09",
+      "type": "METHOD_DECISION",
+      "description": "Kiểm thử black-box API không chứng minh nội bộ dùng Parameterized Query (SEC-05) và không chứng minh escape HTML ở tầng UI (SEC-04).",
+      "source_ids": [
+        "SRS"
+      ],
+      "affected_ids": [
+        "C-036",
+        "C-037"
+      ],
+      "question": "Cần đối chiếu tĩnh mã nguồn cho SEC-05 và kiểm thử UI cho SEC-04 ngoài phạm vi API-C.",
+      "status": "OPEN",
+      "resolution_source": null
+    }
+  ],
+  "oracles": [
+    {
+      "id": "OR-C-UPDATE-OK",
+      "type": "SPEC",
+      "certainty": "explicit",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-15; API §3.2–3.3",
+      "predicate": "PUT /api/products/:id hợp lệ bởi Admin thành công (2xx), GET target product trả đúng 5 trường đã cập nhật (giá trị số của price khớp), và GET control product xác nhận toàn bộ 5 trường của sản phẩm khác giữ nguyên.",
+      "rationale": "Kiểm chứng đồng thời cập nhật đúng dữ liệu và bất biến cô lập của FR-15.",
+      "applicability_limits": "Không áp đặt exact response body schema của PUT do GAP-C-01."
+    },
+    {
+      "id": "OR-C-INPUT-REJECT",
+      "type": "SPEC",
+      "certainty": "explicit",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-15; API §3.3",
+      "predicate": "Input vi phạm FR-15 (name rỗng/thiếu/null/>255; price <=0/thiếu/null/không phải số; category_id không tồn tại/<=0/thiếu/null) phải bị từ chối bằng lỗi client 4xx (không 2xx/5xx) và GET xác nhận cả target lẫn control giữ nguyên baseline.",
+      "rationale": "FR-15 quy định rõ 3 ràng buộc bắt buộc của name, price và category_id.",
+      "applicability_limits": "Không ép cứng 400 vs 422 do GAP-C-01."
+    },
+    {
+      "id": "OR-C-AUTH-DENY",
+      "type": "SPEC",
+      "certainty": "explicit",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-12, SEC-02; API §3.3, §6",
+      "predicate": "Request thiếu hoặc sai JWT bị từ chối 4xx (không 2xx/5xx), và GET xác nhận cả target lẫn control product giữ nguyên baseline.",
+      "rationale": "FR-12 và SEC-02 yêu cầu JWT hợp lệ.",
+      "applicability_limits": "Không ép cứng 401 vs 403."
+    },
+    {
+      "id": "OR-C-ADMIN-DENY",
+      "type": "SPEC",
+      "certainty": "explicit",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-12, SEC-03; API §3.3, §6",
+      "predicate": "User thường (JWT hợp lệ, role=\"user\") gọi PUT /api/products/:id bị từ chối 4xx (không 2xx/5xx), và GET xác nhận cả target lẫn control product giữ nguyên baseline.",
+      "rationale": "FR-12 và SEC-03 bắt buộc role=\"admin\".",
+      "applicability_limits": "Không ép cứng 401 vs 403."
+    },
+    {
+      "id": "OR-C-ISOLATION",
+      "type": "SPEC",
+      "certainty": "explicit",
+      "source_ids": [
+        "SRS"
+      ],
+      "locator": "SRS FR-15",
+      "predicate": "Cập nhật target product (kể cả khi gửi thêm trường id=control.id hoặc path không tồn tại/đã xóa) không bao giờ làm thay đổi bất kỳ trường nào của control product và không hồi sinh sản phẩm đã xóa.",
+      "rationale": "Mệnh đề cô lập trực tiếp của FR-15.",
+      "applicability_limits": "Với path :id không tồn tại/đã xóa, mã status cụ thể vẫn giữ mở theo GAP-C-02."
+    },
+    {
+      "id": "OR-C-SQL-SIDE-EFFECT",
+      "type": "INVARIANT",
+      "certainty": "derived",
+      "source_ids": [
+        "SRS"
+      ],
+      "locator": "SRS FR-15, SEC-05",
+      "predicate": "Chuỗi SQL literal trong name/description không được sửa/xóa control product và không gây lỗi SQL syntax 5xx.",
+      "rationale": "Bất biến cô lập hành vi; không đủ chứng minh query parameterization nội bộ (GAP-C-09).",
+      "applicability_limits": "Giữ SEC-05 ở trạng thái PARTIAL."
+    },
+    {
+      "id": "OR-OBS",
+      "type": "OBSERVATION",
+      "certainty": "derived",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "GAP-C-01..GAP-C-09",
+      "predicate": "Ghi nhận nguyên trạng HTTP status, headers, body và dữ liệu đọc lại; không tự kết luận Pass/Fail cho phần chưa có oracle.",
+      "rationale": "Tách rõ phần quan sát khỏi oracle SPEC.",
+      "applicability_limits": "Không tăng SPEC coverage."
+    }
+  ],
+  "obligations_initial_count": 41,
+  "obligations_current_count": 43
+}
