@@ -1,0 +1,103 @@
+{
+  "run_id": "HW06-API-C-design-v1",
+  "contract_version": "1.1",
+  "completion": "PARTIAL",
+  "scope": [
+    "PUT /api/products/:id"
+  ],
+  "routes": [
+    {
+      "module": "domain",
+      "status": "SELECTED",
+      "reason": "Phân vùng và BVA tường minh cho name (0/1/255/256), biên mở 3-point cho price (-1/0/1, âm, missing/null/NaN), category_id (tồn tại/không tồn tại/0/missing/null) và RISK probes.",
+      "mode": "analysis_only"
+    },
+    {
+      "module": "decision-table",
+      "status": "SELECTED",
+      "reason": "Tổ hợp 4 điều kiện (JWT × Admin × InputValid × ProductExists = 16 cột), rút gọn có chứng minh 8 cột JWT=F và 4 cột Role=user.",
+      "mode": "analysis_only"
+    },
+    {
+      "module": "state-transition",
+      "status": "SELECTED",
+      "reason": "Chuỗi trạng thái dữ liệu & vòng đời CRUD sản phẩm (v0→v1→v2, phục hồi sau lỗi, lặp lại idempotent, xóa rồi PUT); không dựng state machine đơn hàng giả.",
+      "mode": "analysis_only"
+    },
+    {
+      "module": "security",
+      "status": "SELECTED",
+      "reason": "Xác thực JWT 5 biến thể (SEC-02), phân quyền Admin (FR-12/SEC-03), cô lập ID body vs path (FR-15), SQL behavioral (SEC-05) và ranh giới HTML/XSS (SEC-04).",
+      "mode": "analysis_only"
+    },
+    {
+      "module": "response-schema",
+      "status": "SELECTED",
+      "reason": "Có áp dụng nhưng API §3.2–3.3 thiếu response contract; giữ nghĩa vụ UNKNOWN và 3 probe (success, error, tính nhất quán kiểu price ID chẵn/lẻ).",
+      "mode": "analysis_only"
+    }
+  ],
+  "ai_cases": 45,
+  "ready": 35,
+  "clarification": 16,
+  "blocked": 0,
+  "human_cases": 6,
+  "total_cases": 51,
+  "executed": 0,
+  "human_audit": {
+    "VALID": 27,
+    "INVALID": 0,
+    "INCOMPLETE": 17
+  },
+  "limitations": [
+    "GAP-C-01: PUT /api/products/:id và GET /api/products/:id không có formal response schema, HTTP status code cụ thể hoặc cấu trúc error payload trong api_specification.md §3.2–3.3.",
+    "GAP-C-02: api_specification.md §3.3 không nêu hành vi khi path :id không tồn tại (999999), đã bị xóa hoặc sai định dạng (abc).",
+    "GAP-C-03: FR-15 yêu cầu price là số dương (> 0) nhưng không quy định số nguyên vs số thập phân (0.01), giới hạn trên (max price), hay chính sách ép kiểu chuỗi số (\"150000\").",
+    "GAP-C-04: SRS FR-15 không nêu ràng buộc bắt buộc/tùy chọn, chuỗi rỗng, null, max length cho description và imageUrl, hoặc quy tắc định dạng URL của imageUrl.",
+    "GAP-C-05: SRS FR-15 không nêu quy tắc trim khoảng trắng cho name (\"   \"), ép kiểu số thành chuỗi (12345), hay cách đếm 255 ký tự với Unicode tổ hợp.",
+    "GAP-C-06: Không nêu rõ hành vi partial update (PUT chỉ gửi 3 trường bắt buộc name/price/category_id có giữ nguyên hay ghi đè null lên description/imageUrl).",
+    "GAP-C-07: Không quy định server phải từ chối hay bỏ qua trường thừa ngoài contract trong PUT body (ví dụ truyền id khác path :id).",
+    "GAP-C-08: SRS/API spec không nêu JWT TTL hoặc cơ chế thu hồi token; expired valid-signature Admin JWT dùng recipe offline tools/prepare-expired-token.mjs.",
+    "GAP-C-09: Kiểm thử black-box API không chứng minh nội bộ dùng Parameterized Query (SEC-05) và không chứng minh escape HTML ở tầng UI (SEC-04)."
+  ],
+  "files": [
+    "analysis.json",
+    "analysis.md",
+    "analysis/decision-table.md",
+    "analysis/domain.md",
+    "analysis/response-schema.md",
+    "analysis/security.md",
+    "analysis/state-transition.md",
+    "audit-log.md",
+    "bundle.json",
+    "configuration.json",
+    "coverage-matrix.md",
+    "fixtures.md",
+    "gaps.json",
+    "human-audit-summary.json",
+    "human-extension.json",
+    "human-integration-validation.json",
+    "human-review.md",
+    "manifest.json",
+    "model-revisions.json",
+    "obligations-current.json",
+    "obligations-initial.json",
+    "oracles-current.json",
+    "requirements.json",
+    "review-report.md",
+    "risks.json",
+    "snapshots/after-human-audit-ai-cases.json",
+    "snapshots/analysis-stage.json",
+    "snapshots/before-human-audit-bundle.json",
+    "snapshots/human-extension-cases.json",
+    "snapshots/initial-test-cases.json",
+    "sources.json",
+    "student-feedback.json",
+    "test-cases.json",
+    "test-cases.md",
+    "unresolved-questions.md",
+    "validation.json"
+  ],
+  "original_ai_cases": 44,
+  "execution_eligible_without_reaudit": 33
+}

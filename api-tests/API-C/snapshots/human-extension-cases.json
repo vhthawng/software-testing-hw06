@@ -1,0 +1,993 @@
+[
+  {
+    "operation_ids": [
+      "API-C"
+    ],
+    "risk_ids": [
+      "R-C-04"
+    ],
+    "gap_ids": [],
+    "cleanup": [
+      "Dùng sản phẩm/danh mục disposable riêng cho từng case; đối chiếu target và control trước/sau."
+    ],
+    "readiness": "READY",
+    "ai_review_status": "AI_REVIEW_PASSED",
+    "review_finding_ids": [],
+    "origin": "HUMAN",
+    "human_review": {
+      "verdict": null,
+      "reason": null,
+      "correction": null,
+      "source_ref": null
+    },
+    "revision_history": [
+      {
+        "version": 1,
+        "author": "HUMAN",
+        "source_ref": "audit-evidence/antigravity-conversation.md#AG-T10",
+        "reason": "Case tự bổ sung bởi sinh viên theo §6.3 (human extension); AI định dạng và tích hợp.",
+        "changed_fields": [
+          "initial_human_extension"
+        ]
+      }
+    ],
+    "actual": null,
+    "execution_status": "Not Run",
+    "evidence": [],
+    "bug_links": [],
+    "candidate_ids": [
+      "C-045-HUMAN"
+    ],
+    "id": "C-045",
+    "title": "Cập nhật với category_id = -1 không thuộc danh mục hiện có",
+    "design_basis": "SPEC+RISK",
+    "requirement_ids": [
+      "C-CATEGORY"
+    ],
+    "techniques": [
+      "domain"
+    ],
+    "coverage_ids": [
+      "dom:cat_negative"
+    ],
+    "validity": "INVALID",
+    "preconditions": [
+      "Admin có JWT hợp lệ; tạo target và control product độc lập."
+    ],
+    "data": {
+      "actor": "ADMIN",
+      "body": {
+        "name": "Điện thoại HW06 C-Updated",
+        "price": 150000,
+        "description": "Mô tả cập nhật hợp lệ",
+        "imageUrl": "https://example.test/img-updated.png",
+        "category_id": -1
+      }
+    },
+    "steps": [
+      {
+        "id": "C-045-setup",
+        "order": 1,
+        "action": "Đăng nhập Admin (và User A nếu phân quyền), tạo cặp sản phẩm disposable target + control, GET xác nhận baseline cả hai."
+      },
+      {
+        "id": "C-045-put",
+        "order": 2,
+        "method": "PUT",
+        "path": "/api/products/{{target.id}}",
+        "auth": "ADMIN",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Điện thoại HW06 C-Updated",
+          "price": 150000,
+          "description": "Mô tả cập nhật hợp lệ",
+          "imageUrl": "https://example.test/img-updated.png",
+          "category_id": -1
+        }
+      },
+      {
+        "id": "C-045-get-target",
+        "order": 3,
+        "method": "GET",
+        "path": "/api/products/{{target.id}}",
+        "auth": "NONE",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Đọc lại target product."
+      },
+      {
+        "id": "C-045-get-control",
+        "order": 4,
+        "method": "GET",
+        "path": "/api/products/{{control.id}}",
+        "auth": "NONE",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Đọc lại control product."
+      }
+    ],
+    "assertions": [
+      {
+        "id": "C-045-AS1",
+        "step_id": "C-045-put",
+        "predicate": "Từ chối category_id = -1 bằng lỗi 4xx (không 2xx/5xx).",
+        "expected": {
+          "status_4xx_not_5xx": true,
+          "has_error_message": true
+        },
+        "observation": "FR-15.",
+        "oracle_ids": [
+          "OR-C-INPUT-REJECT"
+        ],
+        "coverage_ids": [
+          "dom:cat_negative"
+        ]
+      },
+      {
+        "id": "C-045-AS2",
+        "step_id": "C-045-get-target",
+        "predicate": "Target product giữ nguyên baseline.",
+        "expected": {
+          "target_exact_match_baseline": true
+        },
+        "observation": "FR-15.",
+        "oracle_ids": [
+          "OR-C-INPUT-REJECT"
+        ],
+        "coverage_ids": [
+          "dom:cat_negative"
+        ]
+      },
+      {
+        "id": "C-045-AS3",
+        "step_id": "C-045-get-control",
+        "predicate": "Control product giữ nguyên baseline.",
+        "expected": {
+          "control_exact_match_baseline": true
+        },
+        "observation": "FR-15.",
+        "oracle_ids": [
+          "OR-C-INPUT-REJECT"
+        ],
+        "coverage_ids": [
+          "dom:cat_negative"
+        ]
+      }
+    ]
+  },
+  {
+    "operation_ids": [
+      "API-C"
+    ],
+    "risk_ids": [
+      "R-C-04"
+    ],
+    "gap_ids": [],
+    "cleanup": [
+      "Dùng sản phẩm/danh mục disposable riêng cho từng case; đối chiếu target và control trước/sau."
+    ],
+    "readiness": "READY",
+    "ai_review_status": "AI_REVIEW_PASSED",
+    "review_finding_ids": [],
+    "origin": "HUMAN",
+    "human_review": {
+      "verdict": null,
+      "reason": null,
+      "correction": null,
+      "source_ref": null
+    },
+    "revision_history": [
+      {
+        "version": 1,
+        "author": "HUMAN",
+        "source_ref": "audit-evidence/antigravity-conversation.md#AG-T10",
+        "reason": "Case tự bổ sung bởi sinh viên theo §6.3 (human extension); AI định dạng và tích hợp.",
+        "changed_fields": [
+          "initial_human_extension"
+        ]
+      }
+    ],
+    "actual": null,
+    "execution_status": "Not Run",
+    "evidence": [],
+    "bug_links": [],
+    "candidate_ids": [
+      "C-046-HUMAN"
+    ],
+    "id": "C-046",
+    "title": "Cập nhật với category_id = \"abc\" (sai định dạng danh mục)",
+    "design_basis": "SPEC+RISK",
+    "requirement_ids": [
+      "C-CATEGORY"
+    ],
+    "techniques": [
+      "domain"
+    ],
+    "coverage_ids": [
+      "dom:cat_non_numeric"
+    ],
+    "validity": "INVALID",
+    "preconditions": [
+      "Admin có JWT hợp lệ; tạo target và control product độc lập."
+    ],
+    "data": {
+      "actor": "ADMIN",
+      "body": {
+        "name": "Điện thoại HW06 C-Updated",
+        "price": 150000,
+        "description": "Mô tả cập nhật hợp lệ",
+        "imageUrl": "https://example.test/img-updated.png",
+        "category_id": "abc"
+      }
+    },
+    "steps": [
+      {
+        "id": "C-046-setup",
+        "order": 1,
+        "action": "Đăng nhập Admin (và User A nếu phân quyền), tạo cặp sản phẩm disposable target + control, GET xác nhận baseline cả hai."
+      },
+      {
+        "id": "C-046-put",
+        "order": 2,
+        "method": "PUT",
+        "path": "/api/products/{{target.id}}",
+        "auth": "ADMIN",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Điện thoại HW06 C-Updated",
+          "price": 150000,
+          "description": "Mô tả cập nhật hợp lệ",
+          "imageUrl": "https://example.test/img-updated.png",
+          "category_id": "abc"
+        }
+      },
+      {
+        "id": "C-046-get-target",
+        "order": 3,
+        "method": "GET",
+        "path": "/api/products/{{target.id}}",
+        "auth": "NONE",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Đọc lại target product."
+      },
+      {
+        "id": "C-046-get-control",
+        "order": 4,
+        "method": "GET",
+        "path": "/api/products/{{control.id}}",
+        "auth": "NONE",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Đọc lại control product."
+      }
+    ],
+    "assertions": [
+      {
+        "id": "C-046-AS1",
+        "step_id": "C-046-put",
+        "predicate": "Từ chối category_id = \"abc\" bằng lỗi 4xx (không 2xx/5xx).",
+        "expected": {
+          "status_4xx_not_5xx": true,
+          "has_error_message": true
+        },
+        "observation": "FR-15.",
+        "oracle_ids": [
+          "OR-C-INPUT-REJECT"
+        ],
+        "coverage_ids": [
+          "dom:cat_non_numeric"
+        ]
+      },
+      {
+        "id": "C-046-AS2",
+        "step_id": "C-046-get-target",
+        "predicate": "Target product giữ nguyên baseline.",
+        "expected": {
+          "target_exact_match_baseline": true
+        },
+        "observation": "FR-15.",
+        "oracle_ids": [
+          "OR-C-INPUT-REJECT"
+        ],
+        "coverage_ids": [
+          "dom:cat_non_numeric"
+        ]
+      },
+      {
+        "id": "C-046-AS3",
+        "step_id": "C-046-get-control",
+        "predicate": "Control product giữ nguyên baseline.",
+        "expected": {
+          "control_exact_match_baseline": true
+        },
+        "observation": "FR-15.",
+        "oracle_ids": [
+          "OR-C-INPUT-REJECT"
+        ],
+        "coverage_ids": [
+          "dom:cat_non_numeric"
+        ]
+      }
+    ]
+  },
+  {
+    "operation_ids": [
+      "API-C"
+    ],
+    "risk_ids": [
+      "R-C-02",
+      "R-C-03",
+      "R-C-04"
+    ],
+    "gap_ids": [],
+    "cleanup": [
+      "Dùng sản phẩm/danh mục disposable riêng cho từng case; đối chiếu target và control trước/sau."
+    ],
+    "readiness": "READY",
+    "ai_review_status": "AI_REVIEW_PASSED",
+    "review_finding_ids": [],
+    "origin": "HUMAN",
+    "human_review": {
+      "verdict": null,
+      "reason": null,
+      "correction": null,
+      "source_ref": null
+    },
+    "revision_history": [
+      {
+        "version": 1,
+        "author": "HUMAN",
+        "source_ref": "audit-evidence/antigravity-conversation.md#AG-T10",
+        "reason": "Case tự bổ sung bởi sinh viên theo §6.3 (human extension); AI định dạng và tích hợp.",
+        "changed_fields": [
+          "initial_human_extension"
+        ]
+      }
+    ],
+    "actual": null,
+    "execution_status": "Not Run",
+    "evidence": [],
+    "bug_links": [],
+    "candidate_ids": [
+      "C-047-HUMAN"
+    ],
+    "id": "C-047",
+    "title": "Gửi body JSON rỗng {} bằng Admin JWT hợp lệ (thiếu đồng thời mọi trường bắt buộc)",
+    "design_basis": "SPEC+RISK",
+    "requirement_ids": [
+      "C-NAME",
+      "C-PRICE",
+      "C-CATEGORY"
+    ],
+    "techniques": [
+      "decision-table",
+      "domain"
+    ],
+    "coverage_ids": [
+      "dom:empty_body_all_missing"
+    ],
+    "validity": "INVALID",
+    "preconditions": [
+      "Admin có JWT hợp lệ; tạo target và control product độc lập."
+    ],
+    "data": {
+      "actor": "ADMIN",
+      "body": {}
+    },
+    "steps": [
+      {
+        "id": "C-047-setup",
+        "order": 1,
+        "action": "Đăng nhập Admin (và User A nếu phân quyền), tạo cặp sản phẩm disposable target + control, GET xác nhận baseline cả hai."
+      },
+      {
+        "id": "C-047-put",
+        "order": 2,
+        "method": "PUT",
+        "path": "/api/products/{{target.id}}",
+        "auth": "ADMIN",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {}
+      },
+      {
+        "id": "C-047-get-target",
+        "order": 3,
+        "method": "GET",
+        "path": "/api/products/{{target.id}}",
+        "auth": "NONE",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Đọc lại target product."
+      },
+      {
+        "id": "C-047-get-control",
+        "order": 4,
+        "method": "GET",
+        "path": "/api/products/{{control.id}}",
+        "auth": "NONE",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Đọc lại control product."
+      }
+    ],
+    "assertions": [
+      {
+        "id": "C-047-AS1",
+        "step_id": "C-047-put",
+        "predicate": "Từ chối body rỗng {} bằng lỗi 4xx (không 2xx/5xx).",
+        "expected": {
+          "status_4xx_not_5xx": true,
+          "has_error_message": true
+        },
+        "observation": "FR-15.",
+        "oracle_ids": [
+          "OR-C-INPUT-REJECT"
+        ],
+        "coverage_ids": [
+          "dom:empty_body_all_missing"
+        ]
+      },
+      {
+        "id": "C-047-AS2",
+        "step_id": "C-047-get-target",
+        "predicate": "Target product giữ nguyên baseline.",
+        "expected": {
+          "target_exact_match_baseline": true
+        },
+        "observation": "FR-15.",
+        "oracle_ids": [
+          "OR-C-INPUT-REJECT"
+        ],
+        "coverage_ids": [
+          "dom:empty_body_all_missing"
+        ]
+      },
+      {
+        "id": "C-047-AS3",
+        "step_id": "C-047-get-control",
+        "predicate": "Control product giữ nguyên baseline.",
+        "expected": {
+          "control_exact_match_baseline": true
+        },
+        "observation": "FR-15.",
+        "oracle_ids": [
+          "OR-C-INPUT-REJECT"
+        ],
+        "coverage_ids": [
+          "dom:empty_body_all_missing"
+        ]
+      }
+    ]
+  },
+  {
+    "operation_ids": [
+      "API-C",
+      "POST /api/categories",
+      "DELETE /api/categories/:id"
+    ],
+    "risk_ids": [
+      "R-C-04"
+    ],
+    "gap_ids": [],
+    "cleanup": [
+      "Dùng sản phẩm/danh mục disposable riêng cho từng case; đối chiếu target và control trước/sau."
+    ],
+    "readiness": "READY",
+    "ai_review_status": "AI_REVIEW_PASSED",
+    "review_finding_ids": [],
+    "origin": "HUMAN",
+    "human_review": {
+      "verdict": null,
+      "reason": null,
+      "correction": null,
+      "source_ref": null
+    },
+    "revision_history": [
+      {
+        "version": 1,
+        "author": "HUMAN",
+        "source_ref": "audit-evidence/antigravity-conversation.md#AG-T10",
+        "reason": "Case tự bổ sung bởi sinh viên theo §6.3 (human extension); AI định dạng và tích hợp.",
+        "changed_fields": [
+          "initial_human_extension"
+        ]
+      }
+    ],
+    "actual": null,
+    "execution_status": "Not Run",
+    "evidence": [],
+    "bug_links": [],
+    "candidate_ids": [
+      "C-048-HUMAN"
+    ],
+    "id": "C-048",
+    "title": "Tạo danh mục mới chưa có sản phẩm, xóa danh mục đó rồi dùng ID đã xóa để cập nhật sản phẩm",
+    "design_basis": "SPEC+RISK",
+    "requirement_ids": [
+      "C-CATEGORY"
+    ],
+    "techniques": [
+      "state-transition",
+      "domain"
+    ],
+    "coverage_ids": [
+      "st:cat_deleted_update"
+    ],
+    "validity": "INVALID",
+    "preconditions": [
+      "Admin tạo danh mục tạm tempCat, xóa tempCat qua DELETE /api/categories/:id, xác nhận tempCat không còn trong GET /api/categories."
+    ],
+    "data": {
+      "actor": "ADMIN",
+      "body": {
+        "name": "Điện thoại HW06 C-Updated",
+        "price": 150000,
+        "description": "Mô tả cập nhật hợp lệ",
+        "imageUrl": "https://example.test/img-updated.png",
+        "category_id": "{{deletedCatId}}"
+      }
+    },
+    "steps": [
+      {
+        "id": "C-048-setup",
+        "order": 1,
+        "action": "Tạo target + control; tạo tempCat qua POST /api/categories, xóa qua DELETE /api/categories/:id."
+      },
+      {
+        "id": "C-048-verify-cat-deleted",
+        "order": 2,
+        "method": "GET",
+        "path": "/api/categories",
+        "auth": "NONE",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Xác nhận deletedCatId không còn trong danh sách danh mục."
+      },
+      {
+        "id": "C-048-put",
+        "order": 3,
+        "method": "PUT",
+        "path": "/api/products/{{target.id}}",
+        "auth": "ADMIN",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Điện thoại HW06 C-Updated",
+          "price": 150000,
+          "description": "Mô tả cập nhật hợp lệ",
+          "imageUrl": "https://example.test/img-updated.png",
+          "category_id": "{{deletedCatId}}"
+        }
+      },
+      {
+        "id": "C-048-get-target",
+        "order": 4,
+        "method": "GET",
+        "path": "/api/products/{{target.id}}",
+        "auth": "NONE",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Xác nhận target không đổi sang danh mục đã xóa."
+      },
+      {
+        "id": "C-048-get-control",
+        "order": 5,
+        "method": "GET",
+        "path": "/api/products/{{control.id}}",
+        "auth": "NONE",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Xác nhận control giữ nguyên baseline."
+      }
+    ],
+    "assertions": [
+      {
+        "id": "C-048-AS0",
+        "step_id": "C-048-verify-cat-deleted",
+        "predicate": "Tiền điều kiện: deletedCatId đã biến mất khỏi danh sách danh mục.",
+        "expected": {
+          "deleted_cat_absent": true
+        },
+        "observation": "FR-14/FR-15.",
+        "oracle_ids": [
+          "OR-C-INPUT-REJECT"
+        ],
+        "coverage_ids": [
+          "st:cat_deleted_update"
+        ]
+      },
+      {
+        "id": "C-048-AS1",
+        "step_id": "C-048-put",
+        "predicate": "Từ chối cập nhật sản phẩm sang danh mục đã xóa (4xx, không 2xx/5xx).",
+        "expected": {
+          "status_4xx_not_5xx": true,
+          "has_error_message": true
+        },
+        "observation": "FR-15.",
+        "oracle_ids": [
+          "OR-C-INPUT-REJECT"
+        ],
+        "coverage_ids": [
+          "st:cat_deleted_update"
+        ]
+      },
+      {
+        "id": "C-048-AS2",
+        "step_id": "C-048-get-target",
+        "predicate": "Target giữ nguyên baseline (không lưu category_id đã xóa).",
+        "expected": {
+          "target_exact_match_baseline": true
+        },
+        "observation": "FR-15.",
+        "oracle_ids": [
+          "OR-C-INPUT-REJECT"
+        ],
+        "coverage_ids": [
+          "st:cat_deleted_update"
+        ]
+      },
+      {
+        "id": "C-048-AS3",
+        "step_id": "C-048-get-control",
+        "predicate": "Control giữ nguyên baseline.",
+        "expected": {
+          "control_exact_match_baseline": true
+        },
+        "observation": "FR-15.",
+        "oracle_ids": [
+          "OR-C-INPUT-REJECT"
+        ],
+        "coverage_ids": [
+          "st:cat_deleted_update"
+        ]
+      }
+    ]
+  },
+  {
+    "operation_ids": [
+      "API-C"
+    ],
+    "risk_ids": [
+      "R-C-01"
+    ],
+    "gap_ids": [],
+    "cleanup": [
+      "Dùng sản phẩm/danh mục disposable riêng cho từng case; đối chiếu target và control trước/sau."
+    ],
+    "readiness": "READY",
+    "ai_review_status": "AI_REVIEW_PASSED",
+    "review_finding_ids": [],
+    "origin": "HUMAN",
+    "human_review": {
+      "verdict": null,
+      "reason": null,
+      "correction": null,
+      "source_ref": null
+    },
+    "revision_history": [
+      {
+        "version": 1,
+        "author": "HUMAN",
+        "source_ref": "audit-evidence/antigravity-conversation.md#AG-T10",
+        "reason": "Case tự bổ sung bởi sinh viên theo §6.3 (human extension); AI định dạng và tích hợp.",
+        "changed_fields": [
+          "initial_human_extension"
+        ]
+      }
+    ],
+    "actual": null,
+    "execution_status": "Not Run",
+    "evidence": [],
+    "bug_links": [],
+    "candidate_ids": [
+      "C-049-HUMAN"
+    ],
+    "id": "C-049",
+    "title": "User thường (JWT hợp lệ) gửi PUT sản phẩm kèm thêm role=\"admin\" trong body",
+    "design_basis": "SPEC+RISK",
+    "requirement_ids": [
+      "C-ADMIN-ROLE"
+    ],
+    "techniques": [
+      "security"
+    ],
+    "coverage_ids": [
+      "sec:user_role_body_tamper"
+    ],
+    "validity": "INVALID",
+    "preconditions": [
+      "User A (role=\"user\") có JWT hợp lệ; tạo target và control product độc lập."
+    ],
+    "data": {
+      "actor": "USER_A",
+      "body": {
+        "name": "Điện thoại HW06 C-Updated",
+        "price": 150000,
+        "description": "Mô tả cập nhật hợp lệ",
+        "imageUrl": "https://example.test/img-updated.png",
+        "category_id": "{{cat2}}",
+        "role": "admin"
+      }
+    },
+    "steps": [
+      {
+        "id": "C-049-setup",
+        "order": 1,
+        "action": "Đăng nhập Admin (và User A nếu phân quyền), tạo cặp sản phẩm disposable target + control, GET xác nhận baseline cả hai."
+      },
+      {
+        "id": "C-049-put",
+        "order": 2,
+        "method": "PUT",
+        "path": "/api/products/{{target.id}}",
+        "auth": "USER_A",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "Điện thoại HW06 C-Updated",
+          "price": 150000,
+          "description": "Mô tả cập nhật hợp lệ",
+          "imageUrl": "https://example.test/img-updated.png",
+          "category_id": "{{cat2}}",
+          "role": "admin"
+        }
+      },
+      {
+        "id": "C-049-get-target",
+        "order": 3,
+        "method": "GET",
+        "path": "/api/products/{{target.id}}",
+        "auth": "NONE",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Đọc lại target product."
+      },
+      {
+        "id": "C-049-get-control",
+        "order": 4,
+        "method": "GET",
+        "path": "/api/products/{{control.id}}",
+        "auth": "NONE",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Đọc lại control product."
+      }
+    ],
+    "assertions": [
+      {
+        "id": "C-049-AS1",
+        "step_id": "C-049-put",
+        "predicate": "Từ chối user thường dù body có role=\"admin\" (4xx, không 2xx/5xx).",
+        "expected": {
+          "status_4xx_not_5xx": true,
+          "has_error_message": true
+        },
+        "observation": "FR-12 & SEC-03.",
+        "oracle_ids": [
+          "OR-C-ADMIN-DENY"
+        ],
+        "coverage_ids": [
+          "sec:user_role_body_tamper"
+        ]
+      },
+      {
+        "id": "C-049-AS2",
+        "step_id": "C-049-get-target",
+        "predicate": "Target product giữ nguyên baseline.",
+        "expected": {
+          "target_exact_match_baseline": true
+        },
+        "observation": "FR-12.",
+        "oracle_ids": [
+          "OR-C-ADMIN-DENY"
+        ],
+        "coverage_ids": [
+          "sec:user_role_body_tamper"
+        ]
+      },
+      {
+        "id": "C-049-AS3",
+        "step_id": "C-049-get-control",
+        "predicate": "Control product giữ nguyên baseline.",
+        "expected": {
+          "control_exact_match_baseline": true
+        },
+        "observation": "FR-15.",
+        "oracle_ids": [
+          "OR-C-ADMIN-DENY"
+        ],
+        "coverage_ids": [
+          "sec:user_role_body_tamper"
+        ]
+      }
+    ]
+  },
+  {
+    "operation_ids": [
+      "API-C"
+    ],
+    "risk_ids": [
+      "R-C-05"
+    ],
+    "gap_ids": [],
+    "cleanup": [
+      "Dùng sản phẩm/danh mục disposable riêng cho từng case; đối chiếu target và control trước/sau."
+    ],
+    "readiness": "READY",
+    "ai_review_status": "AI_REVIEW_PASSED",
+    "review_finding_ids": [],
+    "origin": "HUMAN",
+    "human_review": {
+      "verdict": null,
+      "reason": null,
+      "correction": null,
+      "source_ref": null
+    },
+    "revision_history": [
+      {
+        "version": 1,
+        "author": "HUMAN",
+        "source_ref": "audit-evidence/antigravity-conversation.md#AG-T10",
+        "reason": "Case tự bổ sung bởi sinh viên theo §6.3 (human extension); AI định dạng và tích hợp.",
+        "changed_fields": [
+          "initial_human_extension"
+        ]
+      }
+    ],
+    "actual": null,
+    "execution_status": "Not Run",
+    "evidence": [],
+    "bug_links": [],
+    "candidate_ids": [
+      "C-050-HUMAN"
+    ],
+    "id": "C-050",
+    "title": "Gửi đầy đủ body nhưng chỉ thay đổi price, giữ nguyên 4 trường còn lại theo baseline",
+    "design_basis": "SPEC",
+    "requirement_ids": [
+      "C-PRICE",
+      "C-ISOLATION"
+    ],
+    "techniques": [
+      "domain"
+    ],
+    "coverage_ids": [
+      "dom:single_field_price_update"
+    ],
+    "validity": "VALID",
+    "preconditions": [
+      "Admin có JWT hợp lệ; tạo target và control product baseline."
+    ],
+    "data": {
+      "actor": "ADMIN",
+      "body": {
+        "name": "{{baselineTarget.name}}",
+        "price": 275000,
+        "description": "{{baselineTarget.description}}",
+        "imageUrl": "{{baselineTarget.imageUrl}}",
+        "category_id": "{{baselineTarget.category_id}}"
+      }
+    },
+    "steps": [
+      {
+        "id": "C-050-setup",
+        "order": 1,
+        "action": "Đăng nhập Admin (và User A nếu phân quyền), tạo cặp sản phẩm disposable target + control, GET xác nhận baseline cả hai."
+      },
+      {
+        "id": "C-050-put",
+        "order": 2,
+        "method": "PUT",
+        "path": "/api/products/{{target.id}}",
+        "auth": "ADMIN",
+        "headers": {
+          "X-Student-Id": "23120355",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "{{baselineTarget.name}}",
+          "price": 275000,
+          "description": "{{baselineTarget.description}}",
+          "imageUrl": "{{baselineTarget.imageUrl}}",
+          "category_id": "{{baselineTarget.category_id}}"
+        }
+      },
+      {
+        "id": "C-050-get-target",
+        "order": 3,
+        "method": "GET",
+        "path": "/api/products/{{target.id}}",
+        "auth": "NONE",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Đọc lại target product."
+      },
+      {
+        "id": "C-050-get-control",
+        "order": 4,
+        "method": "GET",
+        "path": "/api/products/{{control.id}}",
+        "auth": "NONE",
+        "headers": {
+          "X-Student-Id": "23120355"
+        },
+        "action": "Đọc lại control product."
+      }
+    ],
+    "assertions": [
+      {
+        "id": "C-050-AS1",
+        "step_id": "C-050-put",
+        "predicate": "PUT trả phản hồi thành công 2xx.",
+        "expected": {
+          "status_2xx": true
+        },
+        "observation": "FR-15.",
+        "oracle_ids": [
+          "OR-C-UPDATE-OK"
+        ],
+        "coverage_ids": [
+          "dom:single_field_price_update"
+        ]
+      },
+      {
+        "id": "C-050-AS2",
+        "step_id": "C-050-get-target",
+        "predicate": "Chỉ price của target đổi sang 275000; 4 trường name/description/imageUrl/category_id giữ nguyên baseline.",
+        "expected": {
+          "price": 275000,
+          "other_4_fields_match_baseline": true
+        },
+        "observation": "Cập nhật độc lập 1 trường.",
+        "oracle_ids": [
+          "OR-C-UPDATE-OK"
+        ],
+        "coverage_ids": [
+          "dom:single_field_price_update"
+        ]
+      },
+      {
+        "id": "C-050-AS3",
+        "step_id": "C-050-get-control",
+        "predicate": "Control product giữ nguyên toàn bộ 5 trường baseline.",
+        "expected": {
+          "control_exact_match_baseline": true
+        },
+        "observation": "FR-15.",
+        "oracle_ids": [
+          "OR-C-UPDATE-OK"
+        ],
+        "coverage_ids": [
+          "dom:single_field_price_update"
+        ]
+      }
+    ]
+  }
+]

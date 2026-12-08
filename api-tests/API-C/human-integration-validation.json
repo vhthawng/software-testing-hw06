@@ -1,0 +1,101 @@
+{
+  "after_human_audit_and_extension": {
+    "errors": [],
+    "designed": {
+      "numerator": 39,
+      "denominator": 39,
+      "percent": 100
+    },
+    "requirementCoverage": [
+      {
+        "id": "C-AUTH",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "C-ADMIN-ROLE",
+        "status": "FULL"
+      },
+      {
+        "id": "C-NAME",
+        "status": "FULL"
+      },
+      {
+        "id": "C-PRICE",
+        "status": "FULL"
+      },
+      {
+        "id": "C-CATEGORY",
+        "status": "FULL"
+      },
+      {
+        "id": "C-ISOLATION",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "C-SEC-SQL",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "C-SEC-XSS-BOUNDARY",
+        "status": "UNCOVERED"
+      }
+    ],
+    "clarification": [
+      "dom:name_gap_probes",
+      "dom:price_gap_probes",
+      "dom:optional_fields_gap",
+      "dom:path_id_gap",
+      "sec:xss_api_boundary",
+      "rs:success_contract_gap",
+      "rs:error_contract_gap",
+      "rs:get_price_type_consistency",
+      "sec:sql_parameterized_proof",
+      "st:update_after_delete",
+      "dom:image_empty_gap"
+    ],
+    "executed": 0,
+    "verified": 0
+  },
+  "ai_only_recalculated_against_expanded_obligations": {
+    "designed": {
+      "numerator": 33,
+      "denominator": 39,
+      "percent": 84.61538461538461
+    },
+    "requirementCoverage": [
+      {
+        "id": "C-AUTH",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "C-ADMIN-ROLE",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "C-NAME",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "C-PRICE",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "C-CATEGORY",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "C-ISOLATION",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "C-SEC-SQL",
+        "status": "PARTIAL"
+      },
+      {
+        "id": "C-SEC-XSS-BOUNDARY",
+        "status": "UNCOVERED"
+      }
+    ],
+    "note": "Tập AI ban đầu đánh giá lại trên bộ nghĩa vụ đã bổ sung theo nhận xét SV chỉ đạt 33/39 (84,62%) nghĩa vụ khả thi (bỏ sót category_id=-1, \"abc\", body {}, danh mục đã xóa, user+role body và single-field update)."
+  }
+}

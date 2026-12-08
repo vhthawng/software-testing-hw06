@@ -1,0 +1,43 @@
+{
+  "api": "API-C",
+  "source_ref": "audit-evidence/antigravity-conversation.md#AG-T10",
+  "timestamp_local": "2026-12-09T04:27:44+07:00",
+  "cases": [
+    {
+      "id": "C-045",
+      "scenario": "Cập nhật với category_id = -1 không thuộc danh mục hiện có.",
+      "expected_result": "Từ chối cập nhật; target và control không đổi.",
+      "why_ai_missed": "Gộp giá trị 0 và số âm vào cùng coverage obligation nhưng chỉ sinh case cho 0."
+    },
+    {
+      "id": "C-046",
+      "scenario": "Cập nhật với category_id = \"abc\".",
+      "expected_result": "Không chấp nhận danh mục không tồn tại; dữ liệu sản phẩm không đổi.",
+      "why_ai_missed": "Chỉ kiểm tra sự tồn tại của ID dạng số, bỏ qua sai định dạng."
+    },
+    {
+      "id": "C-047",
+      "scenario": "Gửi body JSON rỗng {} bằng Admin JWT hợp lệ.",
+      "expected_result": "Từ chối cập nhật do thiếu các trường bắt buộc; sản phẩm không đổi.",
+      "why_ai_missed": "Chỉ kiểm tra từng trường bắt buộc bị thiếu riêng lẻ."
+    },
+    {
+      "id": "C-048",
+      "scenario": "Tạo một danh mục chưa có sản phẩm, xóa danh mục đó rồi dùng ID đã xóa để cập nhật sản phẩm.",
+      "expected_result": "Không cập nhật sản phẩm sang danh mục đã bị xóa.",
+      "why_ai_missed": "Chỉ xét ID không tồn tại tĩnh, chưa xét sự thay đổi trạng thái của danh mục."
+    },
+    {
+      "id": "C-049",
+      "scenario": "User thường có JWT hợp lệ gửi request cập nhật sản phẩm kèm role=\"admin\" trong body.",
+      "expected_result": "Request bị từ chối; sản phẩm không đổi.",
+      "why_ai_missed": "Tập trung vào JWT tampering, bỏ qua kết hợp authorization và body manipulation."
+    },
+    {
+      "id": "C-050",
+      "scenario": "Gửi đầy đủ body nhưng chỉ thay đổi giá, giữ nguyên bốn trường còn lại theo baseline.",
+      "expected_result": "Chỉ giá của target thay đổi; các field còn lại và control product giữ nguyên.",
+      "why_ai_missed": "Các positive cases chủ yếu thay đổi đồng thời nhiều field, chưa kiểm tra cập nhật độc lập."
+    }
+  ]
+}

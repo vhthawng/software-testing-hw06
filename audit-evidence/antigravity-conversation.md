@@ -543,10 +543,228 @@ Thời gian: 2026-12-09T04:10:22+07:00; turn: `AG-T08`; artifacts: A30, A31.
 
 <a id="ag0207"></a>
 
-## AG0207 — assistant — final_answer
+## AG0207 — assistant — commentary
 
 Thời gian: 2026-12-09T04:10:29+07:00; turn: `AG-T08`; artifacts: A30, A31.
 
 ````text
 Đã hoàn tất tạo **7 GitHub Issues (`#3`–`#9`)**, 7 báo cáo bug Markdown và [API-B-EXECUTION-REPORT.md](file:///d:/university/software-testing/HW06/docs/API-B-EXECUTION-REPORT.md). Tiếp theo sẽ cập nhật [README.md](file:///d:/university/software-testing/HW06/README.md), đồng bộ [AI-Audit-Report.md](file:///d:/university/software-testing/HW06/AI-Audit-Report.md) (`A30`, `A31`) và tách 2 commit (`API-B execution`, `API-B bugs`) đẩy lên `origin/main`.
+````
+
+<a id="ag0216"></a>
+
+## AG0216 — assistant — commentary
+
+Thời gian: 2026-12-09T04:11:20+07:00; turn: `AG-T08`; artifacts: A30, A31.
+
+````text
+Đã tạo xong 2 commit (`API-B execution` và `API-B bugs`), đang hoàn tất đẩy lên `origin/main`...
+````
+
+<a id="ag0220"></a>
+
+## AG0220 — assistant — final_answer
+
+Thời gian: 2026-12-09T04:11:34+07:00; turn: `AG-T08`; artifacts: A30, A31.
+
+````text
+Đã hoàn tất trọn vẹn chu kỳ **API-B (`POST /api/checkout`)** từ commit 4 mốc thiết kế → thực thi đủ 52 case trên SUT gốc `85af3ba` → báo cáo bug + tạo 7 GitHub Issues → đẩy đủ 6 mốc commit riêng lên `origin/main` (không mở trình duyệt web, giữ nguyên SUT gốc và đã quét sạch secret/JWT).
+
+---
+
+### 1. Kết quả thực thi Newman (52/52 case, run `1796764056746-6168fe43`)
+
+| Trạng thái | Số case | Ghi chú |
+|---|---:|---|
+| **Pass** | **16** | Auth JWT (`B-023`–`B-027`), mass-assignment (`B-028`), SQL behavioral (`B-031`), FR-10 valid transitions (`B-035`–`B-038`, `B-051`), final `delivered` (`B-040`), skip/backward (`B-042`, `B-043`, `B-052`). |
+| **Fail** | **23** | 100% là lỗi thật của SUT, quy về **7 nhóm bug riêng biệt** (không có lỗi script/fixture). |
+| **Inconclusive** | **13** | Các probe thiếu spec (`B-013`–`B-018`, `B-020`, `B-021`, `B-032`, `B-044`–`B-046`, `B-048`), không giả mạo Pass. |
+| **Blocked** | **0** | Tất cả fixture A/B, Admin, sản phẩm và token hết hạn chạy ổn định. |
+
+- Báo cáo thực thi: [API-B-EXECUTION-REPORT.md](file:///d:/university/software-testing/HW06/docs/API-B-EXECUTION-REPORT.md), [api-b-execution.md](file:///d:/university/software-testing/HW06/docs/api-b-execution.md)
+- Kết quả & bằng chứng: [index.html](file:///d:/university/software-testing/HW06/evidence/api-b/runs/1796764056746-6168fe43/index.html), [summary.json](file:///d:/university/software-testing/HW06/evidence/api-b/runs/1796764056746-6168fe43/summary.json), [postman-cli-console.txt](file:///d:/university/software-testing/HW06/evidence/api-b/postman-cli-console.txt) (`B-035`, exit 0, có `X-Student-Id: 23120355`)
+- Collection & runner: [API-B.postman_collection.json](file:///d:/university/software-testing/HW06/postman/API-B.postman_collection.json), [run-api-b.mjs](file:///d:/university/software-testing/HW06/tools/run-api-b.mjs)
+
+---
+
+### 2. 7 nhóm bug thật đã tái hiện & GitHub Issues (`#3`–`#9`)
+
+| Bug ID | Mức độ | Case đại diện | GitHub Issue | Tóm tắt lỗi |
+|---|---|---|---|---|
+| [API-B-001](file:///d:/university/software-testing/HW06/bugs/API-B-001-client-total-amount-trusted.md) | Critical | `B-004` (13 case) | [#3](https://github.com/vhthawng/software-testing-hw06/issues/3) | `POST /api/checkout` lưu thẳng `total_amount` giả mạo từ client (`0`, `-1000`, `1`, `null`, tổng giỏ khác) thay vì tự tính từ giỏ (FR-08) |
+| [API-B-002](file:///d:/university/software-testing/HW06/bugs/API-B-002-cart-not-cleared-after-checkout.md) | High | `B-001` (6 case, gồm HUMAN `B-049`) | [#4](https://github.com/vhthawng/software-testing-hw06/issues/4) | `POST /api/checkout` không xóa giỏ hàng sau khi đặt thành công và cho phép 2 request đồng thời tạo 2 đơn trùng từ cùng 1 giỏ (FR-08) |
+| [API-B-003](file:///d:/university/software-testing/HW06/bugs/API-B-003-admin-order-status-missing-role-check.md) | High | `B-030` | [#5](https://github.com/vhthawng/software-testing-hw06/issues/5) | `PUT /api/admin/orders/:id/status` thiếu kiểm tra `role = 'admin'`, user thường tự xác nhận đơn thành `confirmed` (FR-12, SEC-03) |
+| [API-B-004](file:///d:/university/software-testing/HW06/bugs/API-B-004-order-detail-idor-missing-ownership.md) | High | `B-029` | [#6](https://github.com/vhthawng/software-testing-hw06/issues/6) | `GET /api/orders/:id` thiếu xác thực và kiểm tra ownership — Actor B đọc được chi tiết đơn của Actor A (FR-11, IDOR) |
+| [API-B-005](file:///d:/university/software-testing/HW06/bugs/API-B-005-user-can-cancel-shipping-order.md) | Medium | `B-039` | [#7](https://github.com/vhthawng/software-testing-hw06/issues/7) | `PUT /api/orders/:id/cancel` cho phép User tự hủy đơn đang ở trạng thái `shipping` (FR-10, FR-20) |
+| [API-B-006](file:///d:/university/software-testing/HW06/bugs/API-B-006-canceled-order-can-transition-to-delivered.md) | Medium | `B-041` | [#8](https://github.com/vhthawng/software-testing-hw06/issues/8) | `PUT /api/admin/orders/:id/status` cho phép chuyển từ trạng thái kết thúc `canceled` sang `delivered` (FR-10) |
+| [API-B-007](file:///d:/university/software-testing/HW06/bugs/API-B-007-cart-duplicate-item-not-merged.md) | Medium | `B-047` (HUMAN) | [#9](https://github.com/vhthawng/software-testing-hw06/issues/9) | `POST /api/cart` thêm 2 dòng trùng thay vì tăng `quantity` khi thêm cùng 1 sản phẩm 2 lần (FR-07) |
+
+---
+
+### 3. Lịch sử 6 commit API-B đã đẩy lên `origin/main` & Audit
+
+- `2d2b817` — `docs(api-b): analyze checkout requirements and 5-branch obligations`
+- `9279cc0` — `test(api-b): generate 46 AI checkout cases with initial snapshots and self-review`
+- `ac32790` — `test(api-b): record human audit verdicts and apply requested revisions`
+- `db75142` — `test(api-b): integrate six human checkout cases and recalculate coverage`
+- `57b2fbf` — `test(api-b): execute all 52 checkout cases via Newman and save redacted evidence`
+- `965563b` — `docs(api-b): report 7 reproduced API-B bug groups with GitHub issues #3-#9`
+- Đã cập nhật [progress.json](file:///d:/university/software-testing/HW06/docs/progress.json), [README.md](file:///d:/university/software-testing/HW06/README.md), thêm `A30`, `A31` vào [AI-Audit-Report.md](file:///d:/university/software-testing/HW06/AI-Audit-Report.md) (31 artifact) và đồng bộ [antigravity-conversation.md](file:///d:/university/software-testing/HW06/audit-evidence/antigravity-conversation.md).
+
+Khi bạn sẵn sàng, chỉ cần nhắn để bắt đầu **API-C (`PUT /api/products/:id` — Pool C, FR-15) — chặng Phân tích & Generate** bằng đầy đủ 6 skills.
+````
+
+<a id="ag0221"></a>
+
+## AG0221 — user — chat
+
+Thời gian: 2026-12-09T04:15:11+07:00; turn: `AG-T09`; artifacts: A32, A33.
+
+````text
+Thực hiện chi API-C đi
+````
+
+<a id="ag0225"></a>
+
+## AG0225 — assistant — commentary
+
+Thời gian: 2026-12-09T04:19:28+07:00; turn: `AG-T09`; artifacts: A32, A33.
+
+````text
+Đã hoàn thành mô hình phân tích 5 nhánh cho **API-C (`PUT /api/products/:id`)**. Tiếp theo sẽ sinh trọn bộ 44 case AI (`C-001`–`C-044`), chạy vòng AI self-review và kiểm chứng bằng `tools/validate-generator-design.mjs`.
+````
+
+<a id="ag0228"></a>
+
+## AG0228 — assistant — commentary
+
+Thời gian: 2026-12-09T04:19:38+07:00; turn: `AG-T09`; artifacts: A32, A33.
+
+````text
+Đã sinh đủ **44 case AI API-C** (`C-001`–`C-044`: 29 `READY`, 15 `NEEDS_CLARIFICATION`, 0 `BLOCKED`), chạy AI self-review vòng 1 (3 findings `F-C-01`..`F-C-03`) và kiểm chứng `tools/validate-generator-design.mjs` đạt **0 lỗi** (33/33 nghĩa vụ khả thi). Tiếp theo sẽ cập nhật [progress.json](file:///d:/university/software-testing/HW06/docs/progress.json) và đồng bộ nhật ký audit Antigravity (`A32`, `A33`).
+````
+
+<a id="ag0237"></a>
+
+## AG0237 — assistant — final_answer
+
+Thời gian: 2026-12-09T04:20:03+07:00; turn: `AG-T09`; artifacts: A32, A33.
+
+````text
+Đã hoàn tất chặng **Phân tích (`API-C analysis`)** và **Generate + AI Self-Review (`API-C generation`)** cho **API-C (`PUT /api/products/:id` — Pool C, FR-15 + FR-12)** bằng đầy đủ **6 skills** trong `.agents/skills/`.
+
+---
+
+### 1. Kết quả thiết kế & kiểm chứng
+
+- **Số test case AI duy nhất:** **44 case** (`C-001`–`C-044`, vượt mục tiêu ≥35; bản nháp đầu 41 case → vòng AI self-review 1 xử lý 3 findings `F-C-01`..`F-C-03` ra 44 case).
+  - **READY:** **29** case (áp dụng thẳng kinh nghiệm từ audit API-B: kiểm tra lỗi client `4xx` loại trừ 500 + đối chiếu cả `target` lẫn `control` product theo FR-15).
+  - **NEEDS_CLARIFICATION:** **15** case (probe khảo sát 9 spec gaps/ranh giới, gồm cả probe kiểu dữ liệu `price` theo ID chẵn/lẻ `C-044`).
+  - **BLOCKED:** **0** case.
+- **Độ phủ thiết kế (chưa thực thi):** **33/33 (100%)** nghĩa vụ `FEASIBLE` trong phạm vi; giữ mở **10** nghĩa vụ `UNKNOWN` (giữ `C-AUTH`, `C-ISOLATION`, `C-SEC-SQL` ở `PARTIAL` và `C-SEC-XSS-BOUNDARY` ở `UNCOVERED`, không thổi phồng).
+- **Kiểm tra cấu trúc (`tools/validate-generator-design.mjs`):** **0 lỗi** cho cả bản nháp đầu và bản sửa, đủ 29/29 file trong [manifest.json](file:///d:/university/software-testing/HW06/api-tests/API-C/manifest.json).
+- **Biên giới & Audit:** Chưa gọi HTTP, chưa sửa SUT (`85af3ba`), chưa tự điền human verdict, chưa commit. Đã cập nhật [progress.json](file:///d:/university/software-testing/HW06/docs/progress.json), thêm `A32`, `A33` vào [AI-Audit-Report.md](file:///d:/university/software-testing/HW06/AI-Audit-Report.md) (33 artifact) và đồng bộ [antigravity-conversation.md](file:///d:/university/software-testing/HW06/audit-evidence/antigravity-conversation.md).
+
+---
+
+### 2. Tài liệu bàn giao để bạn review
+
+| Tài liệu | Nội dung |
+|---|---|
+| [phase-03-api-c-handover.md](file:///d:/university/software-testing/HW06/docs/phase-03-api-c-handover.md) | Tóm tắt bàn giao cho chặng Human Audit |
+| [analysis.md](file:///d:/university/software-testing/HW06/api-tests/API-C/analysis.md) | Phân tích 5 nhánh `analysis_only` ([domain](file:///d:/university/software-testing/HW06/api-tests/API-C/analysis/domain.md), [decision-table](file:///d:/university/software-testing/HW06/api-tests/API-C/analysis/decision-table.md), [state-transition](file:///d:/university/software-testing/HW06/api-tests/API-C/analysis/state-transition.md), [security](file:///d:/university/software-testing/HW06/api-tests/API-C/analysis/security.md), [response-schema](file:///d:/university/software-testing/HW06/api-tests/API-C/analysis/response-schema.md)) |
+| [coverage-matrix.md](file:///d:/university/software-testing/HW06/api-tests/API-C/coverage-matrix.md) | Ma trận truy vết yêu cầu nguyên tử → nghĩa vụ → 44 test case |
+| [test-cases.md](file:///d:/university/software-testing/HW06/api-tests/API-C/test-cases.md) | Bảng tổng hợp và chi tiết 44 test cards (`C-001`–`C-044`) |
+| [human-review.md](file:///d:/university/software-testing/HW06/api-tests/API-C/human-review.md) | **Bảng Human Audit §6.2** (trống, chờ bạn gắn `VALID / INVALID / INCOMPLETE`) |
+| [review-report.md](file:///d:/university/software-testing/HW06/api-tests/API-C/review-report.md) & [unresolved-questions.md](file:///d:/university/software-testing/HW06/api-tests/API-C/unresolved-questions.md) | 3 findings vòng AI self-review và 9 spec gaps còn mở |
+
+---
+
+### 3. Bước tiếp theo cần bạn (HUMAN)
+
+1. **Human Audit (§6.2):** Gắn **VALID / INVALID / INCOMPLETE** + lý do (và đề xuất sửa nếu cần) cho 44 case `C-001`–`C-044`.
+2. **Human Extension (§6.3):** Tự đề xuất **≥5 case HUMAN mới** cho API-C (chưa có trong `C-001`–`C-044`) kèm giải thích vì sao AI bỏ sót.
+````
+
+<a id="ag0238"></a>
+
+## AG0238 — user — chat
+
+Thời gian: 2026-12-09T04:27:44+07:00; turn: `AG-T10`; artifacts: A34.
+
+````text
+--- Review AI-generated test cases
+
+**VALID (27/44):** C-001–C-005, C-007–C-008, C-011–C-014, C-016–C-018, C-020–C-023, C-029–C-034, C-036, C-038–C-039.
+
+C-033 hợp lệ về thiết kế với điều kiện có fixture expired JWT. C-036 chỉ hợp lệ trong phạm vi kiểm tra SQL injection về mặt hành vi, không chứng minh toàn bộ SEC-05.
+
+**INVALID (0/44):** Không phát hiện case có expected result mâu thuẫn rõ ràng với specification.
+
+**INCOMPLETE (17/44):**
+
+| Test case   | Verdict    | Lý do                                                                                       | Đề xuất sửa                                                                                               |
+| ----------- | ---------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| C-006       | INCOMPLETE | Chưa có quy định xử lý name chỉ chứa whitespace.                                            | Làm rõ trimming policy và bổ sung assertion.                                                              |
+| C-009       | INCOMPLETE | Chưa xác định chính sách ép kiểu name từ number sang string.                                | Bổ sung type validation oracle.                                                                           |
+| C-010       | INCOMPLETE | FR-15 quy định 255 ký tự, không phải 255 bytes. AI chưa tận dụng được oracle này.           | Bổ sung expected result chấp nhận và lưu đúng 255 ký tự Unicode theo cách hiểu thông thường của FR-15.    |
+| C-015       | INCOMPLETE | `0.01` thỏa mãn điều kiện price > 0 nhưng AI chỉ quan sát. Chưa có quy định precision.      | Bổ sung oracle về giá dương; làm rõ precision và không gọi 0.01 là giá nhỏ nhất khi chưa có căn cứ.       |
+| C-019       | INCOMPLETE | Chưa rõ chính sách coercion đối với numeric string.                                         | Nếu chấp nhận, kiểm tra giá trị số được lưu chính xác.                                                    |
+| C-024       | INCOMPLETE | Thay đổi đồng thời description và imageUrl khiến khó xác định nguyên nhân lỗi.              | Tách thành hai case và làm rõ empty-string policy.                                                        |
+| C-025       | INCOMPLETE | Chưa xác định hành vi khi thiếu các field không bắt buộc.                                   | Kiểm tra ba trường bắt buộc được cập nhật đúng; làm rõ giá trị của các field bị thiếu.                    |
+| C-026       | INCOMPLETE | Spec không quy định URL validation.                                                         | Xác nhận format rule trước khi đặt expected result.                                                       |
+| C-027–C-028 | INCOMPLETE | Chỉ kiểm tra hai sản phẩm hiện có không đổi, chưa kiểm tra phát sinh sản phẩm ngoài ý muốn. | Xác nhận ID không tồn tại trước test và kiểm tra không tạo mới sản phẩm sau PUT.                          |
+| C-035       | INCOMPLETE | Chỉ assert control product không đổi, chưa kiểm tra target và tính toàn vẹn ID.             | Kiểm tra target không bị đổi ID; nếu request được chấp nhận, chỉ target được cập nhật.                    |
+| C-037       | INCOMPLETE | API response không đủ chứng minh XSS trên UI.                                               | Giữ dạng security probe, kiểm tra SEC-04 qua UI riêng.                                                    |
+| C-040       | INCOMPLETE | Chỉ đọc dữ liệu sau lần PUT thứ hai, chưa chứng minh idempotency giữa hai lần cập nhật.     | GET và assert sau từng lần PUT.                                                                           |
+| C-041       | INCOMPLETE | Chưa xác minh DELETE thành công trước khi PUT.                                              | Kiểm tra sản phẩm đã biến mất trước khi thực hiện PUT.                                                    |
+| C-042–C-043 | INCOMPLETE | Thiếu success/error response schema trong API Specification.                                | Bổ sung response contract. Giữ authentication assertion hiện có của C-043.                                |
+| C-044       | INCOMPLETE | Chỉ quan sát kiểu dữ liệu price giữa hai sản phẩm.                                          | Bổ sung assertion về tính nhất quán kiểu dữ liệu và giá trị số; chưa áp đặt kiểu cụ thể khi thiếu schema. |
+
+--- Review Coverage Matrix
+
+Coverage matrix có khả năng truy vết tốt nhưng vẫn còn một số thiếu sót:
+
+- **Domain:** Nghĩa vụ `dom:cat_zero_neg` được đánh dấu DESIGNED nhưng C-021 chỉ kiểm tra giá trị 0, chưa kiểm tra số âm. Description và imageUrl còn thiếu các phân vùng độc lập.
+- **Decision Table:** Chưa xét các tổ hợp nhiều điều kiện không hợp lệ.
+- **Security:** C-035 chưa đủ assertions để kiểm tra toàn vẹn định danh sản phẩm.
+- **State Transition:** C-040 chưa chứng minh đầy đủ idempotency.
+- **Response Schema:** Đánh dấu UNKNOWN là hợp lý vì specification chưa cung cấp schema.
+
+Do đó, kết quả **33/33 (100%) designed coverage** cần được đánh giá lại sau khi sửa assertions và bổ sung các nghĩa vụ còn thiếu.
+
+-- additional test cases
+
+| ID    | Test scenario                                                                               | Expected result                                                               | Vì sao AI bỏ sót                                                                           |
+| ----- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| C-045 | Cập nhật với `category_id = -1` không thuộc danh mục hiện có.                               | Từ chối cập nhật; target và control không đổi.                                | Gộp giá trị 0 và số âm vào cùng coverage obligation nhưng chỉ sinh case cho 0.             |
+| C-046 | Cập nhật với `category_id = "abc"`.                                                         | Không chấp nhận danh mục không tồn tại; dữ liệu sản phẩm không đổi.           | Chỉ kiểm tra sự tồn tại của ID dạng số, bỏ qua sai định dạng.                              |
+| C-047 | Gửi body JSON rỗng `{}` bằng Admin JWT hợp lệ.                                              | Từ chối cập nhật do thiếu các trường bắt buộc; sản phẩm không đổi.            | Chỉ kiểm tra từng trường bắt buộc bị thiếu riêng lẻ.                                       |
+| C-048 | Tạo một danh mục chưa có sản phẩm, xóa danh mục đó rồi dùng ID đã xóa để cập nhật sản phẩm. | Không cập nhật sản phẩm sang danh mục đã bị xóa.                              | Chỉ xét ID không tồn tại tĩnh, chưa xét sự thay đổi trạng thái của danh mục.               |
+| C-049 | User thường có JWT hợp lệ gửi request cập nhật sản phẩm kèm `role="admin"` trong body.      | Request bị từ chối; sản phẩm không đổi.                                       | Tập trung vào JWT tampering, bỏ qua kết hợp authorization và body manipulation.            |
+| C-050 | Gửi đầy đủ body nhưng chỉ thay đổi giá, giữ nguyên bốn trường còn lại theo baseline.        | Chỉ giá của target thay đổi; các field còn lại và control product giữ nguyên. | Các positive cases chủ yếu thay đổi đồng thời nhiều field, chưa kiểm tra cập nhật độc lập. |
+
+Các case bổ sung đều có căn cứ từ FR-12 hoặc FR-15, không cần tự đặt thêm business rules.
+
+
+````
+
+<a id="ag0242"></a>
+
+## AG0242 — assistant — commentary
+
+Thời gian: 2026-12-09T04:29:39+07:00; turn: `AG-T10`; artifacts: A34.
+
+````text
+Đã chuẩn bị script áp dụng nguyên văn Human Audit (27 VALID / 0 INVALID / 17 INCOMPLETE), các sửa đổi kỹ thuật (gồm tách `C-024` / `C-024B`) và tích hợp 6 case HUMAN `C-045`–`C-050`. Tiếp theo sẽ chạy áp dụng và kiểm chứng cấu trúc bằng `tools/validate-generator-design.mjs`.
+````
+
+<a id="ag0245"></a>
+
+## AG0245 — assistant — final_answer
+
+Thời gian: 2026-12-09T04:29:49+07:00; turn: `AG-T10`; artifacts: A34.
+
+````text
+Đã áp dụng xong Human Audit (27 VALID / 0 INVALID / 17 INCOMPLETE), tách `C-024`/`C-024B`, sửa assertions trên 11 case AI và tích hợp 6 case HUMAN (`C-045`–`C-050`); `tools/validate-generator-design.mjs` đạt **0 lỗi** (tổng 51 case: 35 READY, 16 NEEDS_CLARIFICATION). Tiếp theo sẽ cập nhật [progress.json](file:///d:/university/software-testing/HW06/docs/progress.json) và đồng bộ nhật ký audit (`A34`).
 ````
