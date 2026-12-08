@@ -889,10 +889,179 @@ Thời gian: 2026-12-09T04:38:24+07:00; turn: `AG-T11`; artifacts: A35, A36.
 
 <a id="ag0285"></a>
 
-## AG0285 — assistant — final_answer
+## AG0285 — assistant — commentary
 
 Thời gian: 2026-12-09T04:38:33+07:00; turn: `AG-T11`; artifacts: A35, A36.
 
 ````text
 Đã tạo xong **6 GitHub Issues (`#10`–`#15`)**, 6 báo cáo bug Markdown và [API-C-EXECUTION-REPORT.md](file:///d:/university/software-testing/HW06/docs/API-C-EXECUTION-REPORT.md). Tiếp theo sẽ cập nhật [README.md](file:///d:/university/software-testing/HW06/README.md), đồng bộ [AI-Audit-Report.md](file:///d:/university/software-testing/HW06/AI-Audit-Report.md) (`A35`, `A36`), quét secret và tách 2 commit (`API-C execution`, `API-C bugs`) đẩy lên `origin/main`.
+````
+
+<a id="ag0293"></a>
+
+## AG0293 — assistant — commentary
+
+Thời gian: 2026-12-09T04:39:29+07:00; turn: `AG-T11`; artifacts: A35, A36.
+
+````text
+Đã tạo xong 2 commit (`API-C execution` và `API-C bugs`), đang hoàn tất đẩy lên `origin/main`...
+````
+
+<a id="ag0297"></a>
+
+## AG0297 — assistant — final_answer
+
+Thời gian: 2026-12-09T04:39:50+07:00; turn: `AG-T11`; artifacts: A35, A36.
+
+````text
+Đã hoàn tất trọn vẹn chu kỳ **API-C (`PUT /api/products/:id`)** và **khép lại toàn bộ Giai đoạn 3 cho cả 3 API** (API-A, API-B, API-C) trên `origin/main` (không mở trình duyệt web, giữ nguyên SUT gốc `85af3ba`, đã quét sạch secret/JWT).
+
+---
+
+### 1. Kết quả thực thi API-C (51/51 case, run `1796765725143-60ee21fb`)
+
+| Trạng thái | Số case | Ghi chú |
+|---|---:|---|
+| **Pass** | **9** | Cập nhật hợp lệ (`C-001`–`C-003`, `C-014`, HUMAN `C-050`), cô lập `id` body (`C-035`), SQL behavioral (`C-036`), chuỗi `v0→v1→v2` (`C-038`), idempotent (`C-040`). |
+| **Fail** | **28** | 100% lỗi thật của SUT, quy về **6 nhóm bug riêng biệt** (3 case `C-016`, `C-017`, `C-047` làm crash sập tiến trình backend — runner tự khởi động lại backend cô lập nên 0 case bị `Blocked`). |
+| **Inconclusive** | **14** | Các probe thiếu spec (`C-006`, `C-009`, `C-010`, `C-015`, `C-019`, `C-024`, `C-024B`, `C-025`–`C-028`, `C-037`, `C-041`, `C-042`). |
+| **Blocked** | **0** | Tất cả 51 case chạy độc lập; Postman CLI `C-001` đạt `exit 0`. |
+
+- Báo cáo & bằng chứng: [API-C-EXECUTION-REPORT.md](file:///d:/university/software-testing/HW06/docs/API-C-EXECUTION-REPORT.md), [api-c-execution.md](file:///d:/university/software-testing/HW06/docs/api-c-execution.md), [index.html](file:///d:/university/software-testing/HW06/evidence/api-c/runs/1796765725143-60ee21fb/index.html), [summary.json](file:///d:/university/software-testing/HW06/evidence/api-c/runs/1796765725143-60ee21fb/summary.json), [postman-cli-console.txt](file:///d:/university/software-testing/HW06/evidence/api-c/postman-cli-console.txt)
+- Collection & runner: [API-C.postman_collection.json](file:///d:/university/software-testing/HW06/postman/API-C.postman_collection.json), [run-api-c.mjs](file:///d:/university/software-testing/HW06/tools/run-api-c.mjs)
+
+---
+
+### 2. 6 nhóm bug thật API-C & GitHub Issues (`#10`–`#15`)
+
+| Bug ID | Mức độ | Case đại diện | GitHub Issue | Tóm tắt lỗi |
+|---|---|---|---|---|
+| [API-C-001](file:///d:/university/software-testing/HW06/bugs/API-C-001-missing-auth-and-admin-role-check.md) | Critical | `C-029` (8 case) | [#10](https://github.com/vhthawng/software-testing-hw06/issues/10) | `PUT /api/products/:id` không kiểm tra JWT và không kiểm tra `role = 'admin'` — anonymous/user thường tự sửa được sản phẩm (FR-12, SEC-02/03) |
+| [API-C-002](file:///d:/university/software-testing/HW06/bugs/API-C-002-null-price-crashes-backend-server.md) | Critical | `C-016` (3 case, gồm HUMAN `C-047`) | [#11](https://github.com/vhthawng/software-testing-hw06/issues/11) | `PUT` lưu `price = NULL` khi thiếu/null/`{}`; gọi `GET /api/products/:id` (ID chẵn) gặp `null.toString()` làm **sập luôn backend Node.js** (DoS) |
+| [API-C-003](file:///d:/university/software-testing/HW06/bugs/API-C-003-invalid-price-accepted.md) | High | `C-011` (5 case) | [#12](https://github.com/vhthawng/software-testing-hw06/issues/12) | `PUT` chấp nhận và lưu `price = 0`, âm (`-1`, `-100000`) và chuỗi `"abc"` (vi phạm FR-15 `price > 0`) |
+| [API-C-004](file:///d:/university/software-testing/HW06/bugs/API-C-004-invalid-name-accepted.md) | Medium | `C-004` (4 case) | [#13](https://github.com/vhthawng/software-testing-hw06/issues/13) | `PUT` chấp nhận và lưu `name` 256 ký tự, rỗng `""`, thiếu và `null` (vi phạm FR-15) |
+| [API-C-005](file:///d:/university/software-testing/HW06/bugs/API-C-005-invalid-category-id-accepted.md) | Medium | `C-020` (7 case, gồm HUMAN `C-045`/`046`/`048`) | [#14](https://github.com/vhthawng/software-testing-hw06/issues/14) | `PUT` chấp nhận `category_id` không tồn tại, `0`, `-1`, `"abc"`, thiếu/`null` và **danh mục đã xóa** (vi phạm FR-15) |
+| [API-C-006](file:///d:/university/software-testing/HW06/bugs/API-C-006-get-product-price-type-inconsistency.md) | Medium | `C-044` (từ audit SV) | [#15](https://github.com/vhthawng/software-testing-hw06/issues/15) | `GET /api/products/:id` trả `price` kiểu `string` cho ID chẵn nhưng kiểu `number` cho ID lẻ |
+
+---
+
+### 3. Tổng kết Giai đoạn 3 (cả 3 API) & bước tiếp theo
+
+| API | Tổng case (AI + HUMAN) | Pass | Fail | Inconclusive | Blocked | Bug groups |
+|---|---:|---:|---:|---:|---:|---:|
+| **API-A** (`PUT /api/users/me`) | 48 (42 + 6) | 19 | 14 | 15 | 0 | 2 ([#1](https://github.com/vhthawng/software-testing-hw06/issues/1)–[#2](https://github.com/vhthawng/software-testing-hw06/issues/2)) |
+| **API-B** (`POST /api/checkout`) | 52 (46 + 6) | 16 | 23 | 13 | 0 | 7 ([#3](https://github.com/vhthawng/software-testing-hw06/issues/3)–[#9](https://github.com/vhthawng/software-testing-hw06/issues/9)) |
+| **API-C** (`PUT /api/products/:id`) | 51 (45 + 6) | 9 | 28 | 14 | 0 | 6 ([#10](https://github.com/vhthawng/software-testing-hw06/issues/10)–[#15](https://github.com/vhthawng/software-testing-hw06/issues/15)) |
+| **Tổng cộng** | **151 (133 + 18)** | **44** | **65** | **42** | **0** | **15** |
+
+- 6 commit API-C đã đẩy đủ lên `origin/main`: `429fedd` → `756be97` → `6e234b5` → `595a55c` → `83c508a` → `dcf31ea`.
+- Đã cập nhật [progress.json](file:///d:/university/software-testing/HW06/docs/progress.json), [README.md](file:///d:/university/software-testing/HW06/README.md), thêm `A35`–`A36` vào [AI-Audit-Report.md](file:///d:/university/software-testing/HW06/AI-Audit-Report.md) (36 artifact) và đồng bộ [antigravity-conversation.md](file:///d:/university/software-testing/HW06/audit-evidence/antigravity-conversation.md).
+
+**Bước tiếp theo theo [HW06-PLAN.md](file:///d:/university/software-testing/HW06/docs/HW06-PLAN.md):**
+1. **Giai đoạn 4:** Mở rộng `.github/workflows/api-tests.yml` để chạy **full regression suite cả 3 API (151 case)** trên GitHub Actions, cập nhật [CI-REPORT.md](file:///d:/university/software-testing/HW06/docs/CI-REPORT.md) và lập danh sách **Postman features đã dùng** kèm vị trí/bằng chứng.
+2. **Giai đoạn 5:** Xuất file **Excel test cases & test summary**, soạn báo cáo chính (`REPORT.md`), báo cáo tổng hợp bug, kịch bản video demo, hỗ trợ biên tập AI Critique (200–300 từ từ nhận xét thật của bạn), xuất PDF & gói ZIP nộp Moodle.
+
+Bạn muốn tôi thực hiện **Giai đoạn 4** luôn không?
+````
+
+<a id="ag0298"></a>
+
+## AG0298 — user — chat
+
+Thời gian: 2026-12-09T04:48:44+07:00; turn: `AG-T12`; artifacts: chưa ánh xạ.
+
+````text
+nãy giờ bạn có ghi audit không?
+````
+
+<a id="ag0301"></a>
+
+## AG0301 — assistant — final_answer
+
+Thời gian: 2026-12-09T04:49:02+07:00; turn: `AG-T12`; artifacts: chưa ánh xạ.
+
+````text
+**Có**, tôi đã ghi và đồng bộ audit đều đặn sau **từng chặng** (và vừa chạy đồng bộ bù thêm câu trả lời cuối của lượt API-C):
+
+- **Phụ lục Antigravity nguyên văn:** [antigravity-conversation.md](file:///d:/university/software-testing/HW06/audit-evidence/antigravity-conversation.md) & [antigravity-conversation.jsonl](file:///d:/university/software-testing/HW06/audit-evidence/antigravity-conversation.jsonl) — hiện có đủ **56 message** (**12 lượt**, gồm 12 prompt nguyên văn của bạn và 44 phản hồi của AI, đã loại bỏ reasoning và tool scaffolding), kèm SHA-256 trong [antigravity-sync-manifest.json](file:///d:/university/software-testing/HW06/audit-evidence/antigravity-sync-manifest.json).
+- **Bảng artifact trong [AI-Audit-Report.md](file:///d:/university/software-testing/HW06/AI-Audit-Report.md):** đã ghi đủ từ **`A26` đến `A36`** (tổng **36 artifact**: 11 VALID cũ từ Codex, 25 chờ SV đánh giá; không tự điền verdict và không chạm vào bộ log Codex lịch sử):
+  - `A26`: chốt API-A + GitHub Issue #2 (`AG-T02`)
+  - `A27`, `A28`: Phân tích & Generation 46 case AI cho API-B (`AG-T06`)
+  - `A29`: Áp dụng Human Audit + 6 case HUMAN cho API-B (`AG-T07`)
+  - `A30`, `A31`: Thực thi 52 case API-B & 7 bug reports / GitHub Issues `#3`–`#9` (`AG-T08`)
+  - `A32`, `A33`: Phân tích & Generation 44 case AI cho API-C (`AG-T09`)
+  - `A34`: Áp dụng Human Audit + 6 case HUMAN cho API-C (`AG-T10`)
+  - `A35`, `A36`: Thực thi 51 case API-C & 6 bug reports / GitHub Issues `#10`–`#15` (`AG-T11`)
+
+Bạn muốn tiếp tục sang **Giai đoạn 4** (mở rộng CI full regression suite 151 case + danh sách Postman features) luôn không?
+````
+
+<a id="ag0302"></a>
+
+## AG0302 — user — chat
+
+Thời gian: 2026-12-09T04:49:46+07:00; turn: `AG-T13`; artifacts: A37, A38.
+
+````text
+Vậy thực hiện giai đoạn 4 đi
+````
+
+<a id="ag0310"></a>
+
+## AG0310 — assistant — commentary
+
+Thời gian: 2026-12-09T04:50:42+07:00; turn: `AG-T13`; artifacts: A37, A38.
+
+````text
+Đã tạo runner hợp nhất [run-full-suite.mjs](file:///d:/university/software-testing/HW06/tools/run-full-suite.mjs), bộ demo data-driven (`iterationData`) [run-data-driven-demo.mjs](file:///d:/university/software-testing/HW06/tools/run-data-driven-demo.mjs) + [api-c-price-bva.json](file:///d:/university/software-testing/HW06/postman/data/api-c-price-bva.json) và cập nhật scripts trong [package.json](file:///d:/university/software-testing/HW06/package.json). Tiếp theo sẽ chạy full regression suite **151 case** + demo data-driven trên SUT gốc cô lập (`85af3ba`).
+````
+
+<a id="ag0316"></a>
+
+## AG0316 — assistant — commentary
+
+Thời gian: 2026-12-09T04:51:38+07:00; turn: `AG-T13`; artifacts: A37, A38.
+
+````text
+Đã hoàn tất soạn [POSTMAN-FEATURES.md](file:///d:/university/software-testing/HW06/docs/POSTMAN-FEATURES.md) và nâng cấp workflow [.github/workflows/api-tests.yml](file:///d:/university/software-testing/HW06/.github/workflows/api-tests.yml) lên full regression suite 151 case. Đang chờ lượt chạy local toàn bộ 151 case + demo data-driven hoàn tất...
+````
+
+<a id="ag0318"></a>
+
+## AG0318 — assistant — commentary
+
+Thời gian: 2026-12-09T04:53:51+07:00; turn: `AG-T13`; artifacts: A37, A38.
+
+````text
+Đã chạy hoàn tất **full regression suite 151 case** cục bộ (run `1796766658278-faa9150c`) với kết quả tái lập chính xác 100%: **44 Pass, 65 Fail, 42 Inconclusive, 0 Blocked** (API-A `19/14/15/0`, API-B `16/23/13/0`, API-C `9/28/14/0`), cùng demo data-driven (`4 iterations / 8 requests / 12 assertions`, 3 fail thật ở `C-011`–`C-013`). Tiếp theo sẽ dọn bản HTML trùng cục bộ, commit + push mở rộng full suite & CI lên `origin/main` và xác minh run GitHub Actions thật.
+````
+
+<a id="ag0321"></a>
+
+## AG0321 — assistant — commentary
+
+Thời gian: 2026-12-09T04:54:22+07:00; turn: `AG-T13`; artifacts: A37, A38.
+
+````text
+Đã đẩy commit mở rộng full regression suite & CI (`08bd680`) lên `origin/main`, đang lấy thông tin run GitHub Actions mới kích hoạt...
+````
+
+<a id="ag0325"></a>
+
+## AG0325 — assistant — commentary
+
+Thời gian: 2026-12-09T04:54:45+07:00; turn: `AG-T13`; artifacts: A37, A38.
+
+````text
+Run GitHub Actions full regression suite ([48170414535](https://github.com/vhthawng/software-testing-hw06/actions/runs/48170414535)) đang chạy trực tiếp toàn bộ 151 case trên `ubuntu-latest`; hệ thống sẽ tự động tổng hợp ngay khi run hoàn tất.
+````
+
+<a id="ag0327"></a>
+
+## AG0327 — assistant — final_answer
+
+Thời gian: 2026-12-09T04:55:17+07:00; turn: `AG-T13`; artifacts: A37, A38.
+
+````text
+Run GitHub Actions full regression suite ([48170414535](https://github.com/vhthawng/software-testing-hw06/actions/runs/48170414535)) đã hoàn tất trong 42 giây với kết quả khớp tuyệt đối máy cục bộ: **151 case — 44 Pass, 65 Fail, 42 Inconclusive, 0 Blocked**, đã upload artifact `newman-full-suite-48170414535`. Tiếp theo sẽ cập nhật [CI-REPORT.md](file:///d:/university/software-testing/HW06/docs/CI-REPORT.md), [progress.json](file:///d:/university/software-testing/HW06/docs/progress.json), [README.md](file:///d:/university/software-testing/HW06/README.md), [AI-Audit-Report.md](file:///d:/university/software-testing/HW06/AI-Audit-Report.md) và push chốt Giai đoạn 4.
 ````

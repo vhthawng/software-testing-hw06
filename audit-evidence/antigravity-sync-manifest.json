@@ -37,20 +37,24 @@
     "AG-T11": [
       "A35",
       "A36"
+    ],
+    "AG-T13": [
+      "A37",
+      "A38"
     ]
   },
   "state": {
-    "artifact_count": 36,
+    "artifact_count": 38,
     "reviewed": 11,
-    "pending": 25,
-    "message_count": 53,
-    "user_message_count": 11,
-    "assistant_message_count": 42,
-    "turn_count": 11,
-    "unmapped_turn_count": 4,
-    "report_sha256": "6b9136721113d9cf533d2a8e28fdfe41eb7f0e9c4b24e7a62b98dda7b22370da",
-    "transcript_sha256": "564b571784de0b0c2fa7bc20f9650c7c477104cd1700145df02dd2109211eaa3",
-    "appendix_sha256": "4eecd8dc27939d4891d5a477c5b22dabac2518048683d39b164f2581c5b4bbe5",
-    "last_message_utc": "2026-12-08T21:38:33Z"
+    "pending": 27,
+    "message_count": 64,
+    "user_message_count": 13,
+    "assistant_message_count": 51,
+    "turn_count": 13,
+    "unmapped_turn_count": 5,
+    "report_sha256": "7b334e0a1c32b5c2250cbf4f01e33894be074646db253f2cfbbb2ac5b2cf4c01",
+    "transcript_sha256": "4d9ec7d914cff6ba9d306aebbacfc1894a457e9b5e9225195ac515c8df7f2fdc",
+    "appendix_sha256": "f823be8c13cfcdca6c0c8fe6ece6892daa9a671b472bbc856b82547a98026820",
+    "last_message_utc": "2026-12-08T21:55:17Z"
   }
 }

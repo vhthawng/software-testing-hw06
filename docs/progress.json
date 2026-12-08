@@ -1,6 +1,6 @@
 {
-  "current_phase": "3",
-  "phase_status": "PHASE_3_ALL_THREE_APIS_EXECUTED",
+  "current_phase": "4",
+  "phase_status": "PHASE_4_COMPLETED_READY_FOR_PHASE_5",
   "student": {
     "name": "Võ Hữu Thắng",
     "student_id": "23120355",
@@ -65,7 +65,7 @@
     "sut_seeded_or_reset": true,
     "test_cases_generated": 133,
     "test_cases_executed": 151,
-    "ci_runs": 3,
+    "ci_runs": 4,
     "original_sut_seeded_or_reset": false,
     "runtime_only": true
   },
@@ -74,7 +74,7 @@
     "1": "COMPLETED",
     "2": "COMPLETED",
     "3": "COMPLETED_ALL_THREE_APIS",
-    "4": "NOT_STARTED",
+    "4": "COMPLETED",
     "5": "NOT_STARTED",
     "final_submission": "NOT_STARTED"
   },
@@ -301,6 +301,15 @@
     "red_failing_case": "A-002",
     "api_a_full_run": 48117255609,
     "api_a_full_cases": 48,
-    "report": "docs/CI-REPORT.md"
+    "full_suite_run": 48170414535,
+    "full_suite_cases": 151,
+    "full_suite_counts": {
+      "Pass": 44,
+      "Fail": 65,
+      "Inconclusive": 42,
+      "Blocked": 0
+    },
+    "report": "docs/CI-REPORT.md",
+    "postman_features_doc": "docs/POSTMAN-FEATURES.md"
   }
 }
