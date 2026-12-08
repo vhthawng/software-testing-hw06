@@ -1,0 +1,32 @@
+[
+  {
+    "id": "RISK-INPUT",
+    "failure_mode": "Null/missing/empty/type chưa đặc tả",
+    "impact": "Dữ liệu hoặc xử lý không nhất quán",
+    "likelihood": "UNKNOWN",
+    "rationale": "Request example chưa đủ validation rules",
+    "priority": "MEDIUM",
+    "disposition": "IN_SCOPE",
+    "requirement_ids": [],
+    "gap_ids": [
+      "G-PRESENCE",
+      "G-PHONE"
+    ]
+  },
+  {
+    "id": "RISK-SEC",
+    "failure_mode": "Client-controlled field vượt quyền",
+    "impact": "Sửa hồ sơ/quyền ngoài phạm vi",
+    "likelihood": "UNKNOWN",
+    "rationale": "FR-04, SEC-02/05/06",
+    "priority": "HIGH",
+    "disposition": "IN_SCOPE",
+    "requirement_ids": [
+      "A-OWN",
+      "A-ROLE"
+    ],
+    "gap_ids": [
+      "G-SQL"
+    ]
+  }
+]

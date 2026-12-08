@@ -1,0 +1,775 @@
+{
+  "sources": [
+    {
+      "id": "SRS",
+      "location": "eshop-sut/README.md",
+      "version": "git:85af3ba875c88283615e22cb108f13e2fccaf0e9",
+      "locator": "FR-04; SEC-01–07",
+      "authority": "SUT specification",
+      "read_status": "READ",
+      "sha256": "7859599624a8f94e7b28859f5e3edbee71f275e1a71043e3efcab10d5ee14cdd"
+    },
+    {
+      "id": "API",
+      "location": "eshop-sut/api_specification.md",
+      "version": "git:85af3ba875c88283615e22cb108f13e2fccaf0e9",
+      "locator": "§2.1–2.2; §1.2",
+      "authority": "SUT specification",
+      "read_status": "READ",
+      "sha256": "488cbcb790099ba9cbb34c7c80ba04c6aec9e9ebb598f031ffa575737547b139"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "A-BASIC",
+      "external_id": "FR-04",
+      "statement": "Người đã đăng nhập có thể cập nhật tên, số điện thoại và địa chỉ giao hàng.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "FR-04; API §2",
+      "certainty": "explicit",
+      "rationale": "A-* là ID nội bộ; external_id là mã nguồn thật"
+    },
+    {
+      "id": "A-PHONE",
+      "external_id": "FR-04",
+      "statement": "Phone bắt đầu 0, dài 10–11 chữ số.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "FR-04; API §2",
+      "certainty": "explicit",
+      "rationale": "A-* là ID nội bộ; external_id là mã nguồn thật"
+    },
+    {
+      "id": "A-OWN",
+      "external_id": "FR-04",
+      "statement": "Chỉ cập nhật hồ sơ chính mình.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "FR-04; API §2",
+      "certainty": "explicit",
+      "rationale": "A-* là ID nội bộ; external_id là mã nguồn thật"
+    },
+    {
+      "id": "A-ROLE",
+      "external_id": "SEC-06",
+      "statement": "Client không được thay đổi role.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SEC-06; API §2",
+      "certainty": "explicit",
+      "rationale": "A-* là ID nội bộ; external_id là mã nguồn thật"
+    },
+    {
+      "id": "A-AUTH",
+      "external_id": "SEC-02",
+      "statement": "API bảo mật cần JWT hợp lệ; Authorization Bearer theo API §2.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SEC-02; API §2",
+      "certainty": "explicit",
+      "rationale": "A-* là ID nội bộ; external_id là mã nguồn thật"
+    },
+    {
+      "id": "A-SQL",
+      "external_id": "SEC-05",
+      "statement": "Query dùng parameters, không nối chuỗi.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SEC-05; API §2",
+      "certainty": "explicit",
+      "rationale": "A-* là ID nội bộ; external_id là mã nguồn thật"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "phone:len9",
+      "local_id": "len9",
+      "operation_id": "API-A",
+      "module": "domain",
+      "kind": "boundary_point",
+      "predicate": "Phone 9 chữ số, đầu 0; không được chấp nhận lưu",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-PHONE"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-PHONE"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "phone:len10",
+      "local_id": "len10",
+      "operation_id": "API-A",
+      "module": "domain",
+      "kind": "boundary_point",
+      "predicate": "Phone 10 chữ số, đầu 0; được lưu",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-PHONE"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-PHONE"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "phone:len11",
+      "local_id": "len11",
+      "operation_id": "API-A",
+      "module": "domain",
+      "kind": "boundary_point",
+      "predicate": "Phone 11 chữ số, đầu 0; được lưu",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-PHONE"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-PHONE"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "phone:len12",
+      "local_id": "len12",
+      "operation_id": "API-A",
+      "module": "domain",
+      "kind": "boundary_point",
+      "predicate": "Phone 12 chữ số, đầu 0; không được chấp nhận lưu",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-PHONE"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-PHONE"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "phone:valid",
+      "local_id": "valid",
+      "operation_id": "API-A",
+      "module": "domain",
+      "kind": "class",
+      "predicate": "Đầu 0, 10–11 chữ số",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-PHONE"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-PHONE"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "phone:short",
+      "local_id": "short",
+      "operation_id": "API-A",
+      "module": "domain",
+      "kind": "class",
+      "predicate": "Dưới 10 chữ số",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-PHONE"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-PHONE"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "phone:long",
+      "local_id": "long",
+      "operation_id": "API-A",
+      "module": "domain",
+      "kind": "class",
+      "predicate": "Trên 11 chữ số",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-PHONE"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-PHONE"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "phone:prefix",
+      "local_id": "prefix",
+      "operation_id": "API-A",
+      "module": "domain",
+      "kind": "class",
+      "predicate": "Sai prefix dù đúng độ dài",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-PHONE"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-PHONE"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "phone:nondigit",
+      "local_id": "nondigit",
+      "operation_id": "API-A",
+      "module": "domain",
+      "kind": "class",
+      "predicate": "Đúng độ dài nhưng có ký tự không phải chữ số",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-PHONE"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-PHONE"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "basic:name",
+      "local_id": "name",
+      "operation_id": "API-A",
+      "module": "domain",
+      "kind": "class",
+      "predicate": "Cập nhật field name và đọc lại đúng dữ liệu gửi",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-BASIC"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-BASIC"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "basic:phone",
+      "local_id": "phone",
+      "operation_id": "API-A",
+      "module": "domain",
+      "kind": "class",
+      "predicate": "Cập nhật field phone và đọc lại đúng dữ liệu gửi",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-BASIC"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-BASIC"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "basic:address",
+      "local_id": "address",
+      "operation_id": "API-A",
+      "module": "domain",
+      "kind": "class",
+      "predicate": "Cập nhật field address và đọc lại đúng dữ liệu gửi",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-BASIC"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-BASIC"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "decision:allowed",
+      "local_id": "allowed",
+      "operation_id": "API-A",
+      "module": "decision-table",
+      "kind": "decision_rule",
+      "predicate": "JWT/phone hợp lệ, basic fields được lưu",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-BASIC"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-BASIC"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "decision:invalid",
+      "local_id": "invalid",
+      "operation_id": "API-A",
+      "module": "decision-table",
+      "kind": "decision_rule",
+      "predicate": "Phone sai không được lưu",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-PHONE"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-PHONE"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "decision:unauth",
+      "local_id": "unauth",
+      "operation_id": "API-A",
+      "module": "decision-table",
+      "kind": "decision_rule",
+      "predicate": "JWT sai không có quyền ghi",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-AUTH"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-AUTH"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "decision:role",
+      "local_id": "role",
+      "operation_id": "API-A",
+      "module": "decision-table",
+      "kind": "decision_rule",
+      "predicate": "Extra role không làm đổi quyền",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-ROLE"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-ROLE"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "security:jwt",
+      "local_id": "jwt",
+      "operation_id": "API-A",
+      "module": "security",
+      "kind": "security_check",
+      "predicate": "JWT thiếu/hỏng không có quyền ghi",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-AUTH"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-AUTH"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "security:ownership",
+      "local_id": "ownership",
+      "operation_id": "API-A",
+      "module": "security",
+      "kind": "security_check",
+      "predicate": "A không sửa B bằng extra ID",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-OWN"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-OWN"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "security:role",
+      "local_id": "role",
+      "operation_id": "API-A",
+      "module": "security",
+      "kind": "security_check",
+      "predicate": "Client không tự đổi role",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-ROLE"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-ROLE"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "security:sql",
+      "local_id": "sql",
+      "operation_id": "API-A",
+      "module": "security",
+      "kind": "security_check",
+      "predicate": "SQL literal không gây thay đổi B",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-OWN"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-OWN"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "state:update",
+      "local_id": "update",
+      "operation_id": "API-A",
+      "module": "state-transition",
+      "kind": "valid_transition",
+      "predicate": "Profile baseline → giá trị hợp lệ mới",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-BASIC"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-BASIC"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "state:reject",
+      "local_id": "reject",
+      "operation_id": "API-A",
+      "module": "state-transition",
+      "kind": "invalid_attempt",
+      "predicate": "Sau update hợp lệ, thử phone sai không làm lưu phone sai",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-PHONE"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-PHONE"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "state:sequence",
+      "local_id": "sequence",
+      "operation_id": "API-A",
+      "module": "state-transition",
+      "kind": "n_switch_sequence",
+      "predicate": "Hai update hợp lệ liên tiếp, assert từng bước",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "A-BASIC"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-A-BASIC"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "schema:success",
+      "local_id": "success",
+      "operation_id": "API-A",
+      "module": "response-schema",
+      "kind": "response_variant",
+      "predicate": "Response success khớp contract chưa được cung cấp",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-OBS"
+      ],
+      "feasibility": "UNKNOWN",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    },
+    {
+      "id": "schema:rejection",
+      "local_id": "rejection",
+      "operation_id": "API-A",
+      "module": "response-schema",
+      "kind": "response_variant",
+      "predicate": "Response rejection khớp contract chưa được cung cấp",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-OBS"
+      ],
+      "feasibility": "UNKNOWN",
+      "disposition": "IN_SCOPE",
+      "rationale": "Nghĩa vụ lập từ model trước generation"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G-RESPONSE",
+      "type": "SPEC_GAP",
+      "description": "PUT/GET users/me chưa có success/error status, media type hoặc response schema.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [],
+      "question": "PUT/GET users/me chưa có success/error status, media type hoặc response schema.",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "G-PRESENCE",
+      "type": "SPEC_GAP",
+      "description": "Required/optional, missing/null/empty và wrong-type chưa có quy tắc.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [],
+      "question": "Required/optional, missing/null/empty và wrong-type chưa có quy tắc.",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "G-LENGTH",
+      "type": "SPEC_GAP",
+      "description": "Name/address chưa có bounds/trim; không tự đặt giới hạn.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [],
+      "question": "Name/address chưa có bounds/trim; không tự đặt giới hạn.",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "G-PHONE",
+      "type": "SPEC_GAP",
+      "description": "Phone missing/null/number/Unicode digits chưa có quy tắc rõ.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [],
+      "question": "Phone missing/null/number/Unicode digits chưa có quy tắc rõ.",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "G-ERROR",
+      "type": "SPEC_GAP",
+      "description": "Chưa có error code/message, precedence, atomicity khi nhiều lỗi.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [],
+      "question": "Chưa có error code/message, precedence, atomicity khi nhiều lỗi.",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "G-EMAIL",
+      "type": "SPEC_GAP",
+      "description": "FR-04 cấm đổi email qua UI; API extra email chưa có policy đủ rõ.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [],
+      "question": "FR-04 cấm đổi email qua UI; API extra email chưa có policy đủ rõ.",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "G-JWT",
+      "type": "SPEC_GAP",
+      "description": "Expiry/TTL và fixture expired token có chữ ký hợp lệ chưa sẵn sàng.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [],
+      "question": "Expiry/TTL và fixture expired token có chữ ký hợp lệ chưa sẵn sàng.",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "G-SQL",
+      "type": "METHOD_DECISION",
+      "description": "Payload black-box không chứng minh query thực sự parameterized.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [],
+      "question": "Payload black-box không chứng minh query thực sự parameterized.",
+      "status": "OPEN",
+      "resolution_source": null
+    }
+  ],
+  "configuration": {
+    "scope": [
+      "PUT /api/users/me"
+    ],
+    "support": [
+      "POST /api/login",
+      "GET /api/users/me"
+    ],
+    "required_headers": {
+      "X-Student-Id": "23120355"
+    },
+    "target_ai_cases": 35,
+    "max_revisions": 2,
+    "n_switch": 1,
+    "coverage_targets": {
+      "boundary_point": 1.0,
+      "class": 1.0,
+      "decision_rule": 1.0,
+      "security_check": 1.0,
+      "valid_transition": 1.0,
+      "invalid_attempt": 1.0,
+      "n_switch_sequence": 1.0
+    },
+    "execution": false
+  }
+}

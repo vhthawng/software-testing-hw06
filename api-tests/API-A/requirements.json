@@ -1,0 +1,74 @@
+[
+  {
+    "id": "A-BASIC",
+    "external_id": "FR-04",
+    "statement": "Người đã đăng nhập có thể cập nhật tên, số điện thoại và địa chỉ giao hàng.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "FR-04; API §2",
+    "certainty": "explicit",
+    "rationale": "A-* là ID nội bộ; external_id là mã nguồn thật"
+  },
+  {
+    "id": "A-PHONE",
+    "external_id": "FR-04",
+    "statement": "Phone bắt đầu 0, dài 10–11 chữ số.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "FR-04; API §2",
+    "certainty": "explicit",
+    "rationale": "A-* là ID nội bộ; external_id là mã nguồn thật"
+  },
+  {
+    "id": "A-OWN",
+    "external_id": "FR-04",
+    "statement": "Chỉ cập nhật hồ sơ chính mình.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "FR-04; API §2",
+    "certainty": "explicit",
+    "rationale": "A-* là ID nội bộ; external_id là mã nguồn thật"
+  },
+  {
+    "id": "A-ROLE",
+    "external_id": "SEC-06",
+    "statement": "Client không được thay đổi role.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SEC-06; API §2",
+    "certainty": "explicit",
+    "rationale": "A-* là ID nội bộ; external_id là mã nguồn thật"
+  },
+  {
+    "id": "A-AUTH",
+    "external_id": "SEC-02",
+    "statement": "API bảo mật cần JWT hợp lệ; Authorization Bearer theo API §2.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SEC-02; API §2",
+    "certainty": "explicit",
+    "rationale": "A-* là ID nội bộ; external_id là mã nguồn thật"
+  },
+  {
+    "id": "A-SQL",
+    "external_id": "SEC-05",
+    "statement": "Query dùng parameters, không nối chuỗi.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SEC-05; API §2",
+    "certainty": "explicit",
+    "rationale": "A-* là ID nội bộ; external_id là mã nguồn thật"
+  }
+]

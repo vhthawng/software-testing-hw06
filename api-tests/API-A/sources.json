@@ -1,0 +1,20 @@
+[
+  {
+    "id": "SRS",
+    "location": "eshop-sut/README.md",
+    "version": "git:85af3ba875c88283615e22cb108f13e2fccaf0e9",
+    "locator": "FR-04; SEC-01–07",
+    "authority": "SUT specification",
+    "read_status": "READ",
+    "sha256": "7859599624a8f94e7b28859f5e3edbee71f275e1a71043e3efcab10d5ee14cdd"
+  },
+  {
+    "id": "API",
+    "location": "eshop-sut/api_specification.md",
+    "version": "git:85af3ba875c88283615e22cb108f13e2fccaf0e9",
+    "locator": "§2.1–2.2; §1.2",
+    "authority": "SUT specification",
+    "read_status": "READ",
+    "sha256": "488cbcb790099ba9cbb34c7c80ba04c6aec9e9ebb598f031ffa575737547b139"
+  }
+]

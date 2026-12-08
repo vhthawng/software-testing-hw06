@@ -1,0 +1,106 @@
+[
+  {
+    "id": "G-RESPONSE",
+    "type": "SPEC_GAP",
+    "description": "PUT/GET users/me chưa có success/error status, media type hoặc response schema.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [],
+    "question": "PUT/GET users/me chưa có success/error status, media type hoặc response schema.",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "G-PRESENCE",
+    "type": "SPEC_GAP",
+    "description": "Required/optional, missing/null/empty và wrong-type chưa có quy tắc.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [],
+    "question": "Required/optional, missing/null/empty và wrong-type chưa có quy tắc.",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "G-LENGTH",
+    "type": "SPEC_GAP",
+    "description": "Name/address chưa có bounds/trim; không tự đặt giới hạn.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [],
+    "question": "Name/address chưa có bounds/trim; không tự đặt giới hạn.",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "G-PHONE",
+    "type": "SPEC_GAP",
+    "description": "Phone missing/null/number/Unicode digits chưa có quy tắc rõ.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [],
+    "question": "Phone missing/null/number/Unicode digits chưa có quy tắc rõ.",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "G-ERROR",
+    "type": "SPEC_GAP",
+    "description": "Chưa có error code/message, precedence, atomicity khi nhiều lỗi.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [],
+    "question": "Chưa có error code/message, precedence, atomicity khi nhiều lỗi.",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "G-EMAIL",
+    "type": "SPEC_GAP",
+    "description": "FR-04 cấm đổi email qua UI; API extra email chưa có policy đủ rõ.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [],
+    "question": "FR-04 cấm đổi email qua UI; API extra email chưa có policy đủ rõ.",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "G-JWT",
+    "type": "SPEC_GAP",
+    "description": "Expiry/TTL và fixture expired token có chữ ký hợp lệ chưa sẵn sàng.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [],
+    "question": "Expiry/TTL và fixture expired token có chữ ký hợp lệ chưa sẵn sàng.",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "G-SQL",
+    "type": "METHOD_DECISION",
+    "description": "Payload black-box không chứng minh query thực sự parameterized.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [],
+    "question": "Payload black-box không chứng minh query thực sự parameterized.",
+    "status": "OPEN",
+    "resolution_source": null
+  }
+]

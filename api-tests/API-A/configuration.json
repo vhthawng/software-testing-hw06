@@ -1,0 +1,25 @@
+{
+  "scope": [
+    "PUT /api/users/me"
+  ],
+  "support": [
+    "POST /api/login",
+    "GET /api/users/me"
+  ],
+  "required_headers": {
+    "X-Student-Id": "23120355"
+  },
+  "target_ai_cases": 35,
+  "max_revisions": 2,
+  "n_switch": 1,
+  "coverage_targets": {
+    "boundary_point": 1.0,
+    "class": 1.0,
+    "decision_rule": 1.0,
+    "security_check": 1.0,
+    "valid_transition": 1.0,
+    "invalid_attempt": 1.0,
+    "n_switch_sequence": 1.0
+  },
+  "execution": false
+}
