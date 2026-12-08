@@ -1,3 +1,56 @@
+commit d58467f2569eb48596aaccaead462780c0e45dd1
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 06:47:56 +0700
+
+    docs(final): add Postman Console screenshot, YouTube link, finalized AI Critique/Audit and 100-score self-assessment
+
+ AI-Audit-Report.md                        |  72 +++++++++++++-------------
+ AI-Audit-Report.pdf                       | Bin 437629 -> 488907 bytes
+ AI-Critique.md                            |  14 +----
+ AI-Critique.pdf                           | Bin 114937 -> 61775 bytes
+ BUG-REPORT.pdf                            | Bin 341010 -> 341010 bytes
+ HW06-Test-Cases-and-Summary.xlsx          | Bin 59057 -> 58997 bytes
+ README.md                                 |  24 +++++----
+ REPORT.md                                 |  40 ++++++++-------
+ REPORT.pdf                                | Bin 815982 -> 922890 bytes
+ docs/CI-REPORT.pdf                        | Bin 194638 -> 194638 bytes
+ docs/POSTMAN-FEATURES.md                  |   2 +-
+ docs/VIDEO-DEMO-SCRIPT.md                 |  82 ------------------------------
+ docs/progress.json                        |  19 +++++--
+ docs/requirements-checklist.md            |  24 ++++-----
+ evidence/postman-console-x-student-id.png | Bin 0 -> 166678 bytes
+ tools/generate-excel-workbook.mjs         |  16 +++---
+ 16 files changed, 108 insertions(+), 185 deletions(-)
+
+commit f3bc8f0d93b2ad0c1bc6e21277deb7594088ca48
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 05:21:08 +0700
+
+    docs(phase-5): add Excel 151-case workbook, Main/Bug reports, AI Critique draft, demo script, PDFs and git log
+
+ AI-Audit-Report.md                            |   13 +-
+ AI-Audit-Report.pdf                           |  Bin 0 -> 437629 bytes
+ AI-Critique.md                                |   17 +
+ AI-Critique.pdf                               |  Bin 0 -> 114937 bytes
+ BUG-REPORT.md                                 |   70 ++
+ BUG-REPORT.pdf                                |  Bin 0 -> 341010 bytes
+ HW06-Test-Cases-and-Summary.xlsx              |  Bin 0 -> 59057 bytes
+ README.md                                     |   13 +-
+ REPORT.md                                     |  205 +++++
+ REPORT.pdf                                    |  Bin 0 -> 815982 bytes
+ audit-evidence/antigravity-conversation.jsonl |    8 +-
+ audit-evidence/antigravity-conversation.md    |  123 ++-
+ audit-evidence/antigravity-sync-manifest.json |   22 +-
+ docs/CI-REPORT.pdf                            |  Bin 0 -> 194638 bytes
+ docs/VIDEO-DEMO-SCRIPT.md                     |   82 ++
+ docs/progress.json                            |    8 +-
+ docs/requirements-checklist.md                |  114 ++-
+ git-commit-log.txt                            | 1158 +++++++++++++++++++++++++
+ package.json                                  |    4 +-
+ tools/export-pdfs.mjs                         |  337 +++++++
+ tools/generate-excel-workbook.mjs             |  940 ++++++++++++++++++++
+ 21 files changed, 3024 insertions(+), 90 deletions(-)
+
 commit 9de02c991194d75a010e2770ec5aa19a11fe3b96
 Author: vhthawng <vohuuthangwork@gmail.com>
 Date:   2026-12-09 04:57:12 +0700
