@@ -1,0 +1,1928 @@
+{
+  "stage": "API-B analysis",
+  "configuration": {
+    "scope": [
+      "POST /api/checkout"
+    ],
+    "support": [
+      "POST /api/login",
+      "GET /api/products",
+      "GET /api/cart",
+      "POST /api/cart",
+      "GET /api/orders/my-orders",
+      "GET /api/orders/:id",
+      "PUT /api/orders/:id/cancel",
+      "GET /api/admin/orders",
+      "PUT /api/admin/orders/:id/status"
+    ],
+    "required_headers": {
+      "X-Student-Id": "23120355"
+    },
+    "target_ai_cases": 35,
+    "max_revisions": 2,
+    "n_switch": 1,
+    "coverage_targets": {
+      "boundary_point": 1,
+      "class": 1,
+      "decision_rule": 1,
+      "state": 1,
+      "valid_transition": 1,
+      "invalid_attempt": 1,
+      "n_switch_sequence": 1,
+      "security_check": 1
+    },
+    "execution": false
+  },
+  "sources": [
+    {
+      "id": "SRS",
+      "location": "eshop-sut/README.md",
+      "version": "git:85af3ba875c88283615e22cb108f13e2fccaf0e9",
+      "locator": "FR-02; FR-07; FR-08; FR-09 (boundary note); FR-10; FR-11; FR-12; FR-18; SEC-01–07",
+      "authority": "SUT specification",
+      "read_status": "READ",
+      "sha256": "7859599624a8f94e7b28859f5e3edbee71f275e1a71043e3efcab10d5ee14cdd"
+    },
+    {
+      "id": "API",
+      "location": "eshop-sut/api_specification.md",
+      "version": "git:85af3ba875c88283615e22cb108f13e2fccaf0e9",
+      "locator": "§1.2; §3.1; §4.1–4.6; §5.1 (boundary note); §6.2",
+      "authority": "SUT specification",
+      "read_status": "READ",
+      "sha256": "488cbcb790099ba9cbb34c7c80ba04c6aec9e9ebb598f031ffa575737547b139"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "B-AUTH",
+      "external_id": "FR-08",
+      "statement": "Chỉ người dùng đã đăng nhập (có JWT Token hợp lệ qua Authorization: Bearer <token>) mới tiến hành thanh toán được.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-08, FR-02, SEC-02; API §4",
+      "certainty": "explicit",
+      "rationale": "Mệnh đề xác thực trực tiếp của FR-08 và SEC-02."
+    },
+    {
+      "id": "B-SERVER-TOTAL",
+      "external_id": "FR-08",
+      "statement": "Backend phải tự tính lại tổng tiền từ giỏ hàng; không chấp nhận giá trị total_amount do client gửi lên làm nguồn quyết định.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-08; API §4.3",
+      "certainty": "explicit",
+      "rationale": "Mệnh đề tính tổng phía server và chống sửa giá từ client của FR-08."
+    },
+    {
+      "id": "B-CART-CLEAR",
+      "external_id": "FR-08",
+      "statement": "Sau khi thanh toán thành công, giỏ hàng của người dùng phải được xóa.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-08; API §4.1, §4.3",
+      "certainty": "explicit",
+      "rationale": "Hậu điều kiện xóa giỏ hàng bắt buộc của FR-08."
+    },
+    {
+      "id": "B-ORDER-INIT",
+      "external_id": "FR-08",
+      "statement": "Thanh toán thành công tạo đơn hàng gắn với người dùng đã xác thực, lưu tổng tiền đúng từ giỏ hàng và trạng thái ban đầu pending.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-08, FR-10, FR-11; API §4.3–4.5",
+      "certainty": "derived",
+      "rationale": "Suy ra trực tiếp từ FR-08 kết hợp sơ đồ trạng thái khởi đầu pending của FR-10 và lịch sử đơn hàng FR-11."
+    },
+    {
+      "id": "B-STATE-VALID",
+      "external_id": "FR-10",
+      "statement": "Đơn hàng sinh ra từ checkout tuân theo 5 trạng thái và các chuyển đổi hợp lệ: pending→confirmed→shipping→delivered (Admin), pending→canceled và confirmed→canceled (User/Admin).",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-10, FR-18; API §4.6, §6.2",
+      "certainty": "explicit",
+      "rationale": "Workflow đơn hàng liên kết checkout theo docs/phase-00-scope.md (GAP-05)."
+    },
+    {
+      "id": "B-STATE-GUARD",
+      "external_id": "FR-10",
+      "statement": "delivered và canceled là trạng thái kết thúc (cấm chuyển sang bất kỳ trạng thái nào khác); khi đang shipping, User không được tự hủy; mọi chuyển đổi không hợp lệ phải bị từ chối và giữ nguyên trạng thái.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-10, FR-20; API §4.6, §6.2",
+      "certainty": "explicit",
+      "rationale": "Ràng buộc cấm chuyển trạng thái và trạng thái kết thúc của FR-10."
+    },
+    {
+      "id": "B-OWNERSHIP",
+      "external_id": "FR-11",
+      "statement": "Người dùng chỉ xem và thao tác đơn hàng của chính mình; checkout của actor A không ảnh hưởng giỏ hàng/đơn hàng của actor B.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-11; API §4.4–4.6",
+      "certainty": "explicit",
+      "rationale": "Phân tách ownership giữa các tài khoản user thường."
+    },
+    {
+      "id": "B-SEC-JWT",
+      "external_id": "SEC-02",
+      "statement": "API thanh toán và các endpoint giỏ/đơn hàng có tính bảo mật phải yêu cầu JWT Token hợp lệ.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS SEC-02; API §4",
+      "certainty": "explicit",
+      "rationale": "Yêu cầu bảo mật xác thực JWT trực tiếp áp dụng."
+    },
+    {
+      "id": "B-SEC-ADMIN",
+      "external_id": "SEC-03",
+      "statement": "API chuyển trạng thái đơn hàng dành cho Admin (PUT /api/admin/orders/:id/status) phải kiểm tra role=admin trong Token, không chỉ kiểm tra sự tồn tại của Token.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-12, SEC-03; API §6, §6.2",
+      "certainty": "explicit",
+      "rationale": "Bảo vệ thao tác chuyển trạng thái Admin trong workflow FR-10."
+    },
+    {
+      "id": "B-SEC-SQL",
+      "external_id": "SEC-05",
+      "statement": "Truy vấn CSDL xử lý dữ liệu checkout phải dùng Parameterized Query, không nối chuỗi trực tiếp.",
+      "source_ids": [
+        "SRS"
+      ],
+      "locator": "SRS SEC-05",
+      "certainty": "explicit",
+      "rationale": "Áp dụng phạm vi quan sát hành vi; kiểm thử black-box API không chứng minh nội bộ query đã parameterized."
+    },
+    {
+      "id": "B-SEC-XSS-BOUNDARY",
+      "external_id": "SEC-04",
+      "statement": "Địa chỉ giao hàng hiển thị trên UI phải được escape an toàn (FR-18/SEC-04); ở tầng API chỉ quan sát cách lưu/trả chuỗi HTML literal, không tuyên bố chứng minh UI XSS.",
+      "source_ids": [
+        "SRS"
+      ],
+      "locator": "SRS FR-18, SEC-04",
+      "certainty": "explicit",
+      "rationale": "Giới hạn ranh giới API vs UI theo security-testing/references/analysis-guide.md."
+    }
+  ],
+  "risks": [
+    {
+      "id": "R-B-01",
+      "failure_mode": "Backend tin giá trị total_amount do client gửi lên (giảm giá trái phép xuống 0, số âm, 1₫ hoặc cartTotal ± 1), gây thất thoát tiền nghiêm trọng.",
+      "impact": 3,
+      "likelihood": 3,
+      "rationale": "FR-08 nêu trực tiếp nguy cơ client gửi total_amount và API §4.3 có trường total_amount trong body mẫu.",
+      "priority": "HIGH",
+      "disposition": "SELECTED",
+      "requirement_ids": [
+        "B-SERVER-TOTAL"
+      ],
+      "gap_ids": [
+        "GAP-B-03"
+      ]
+    },
+    {
+      "id": "R-B-02",
+      "failure_mode": "Checkout thành công nhưng không xóa giỏ hàng hoặc xóa nhầm giỏ của user khác.",
+      "impact": 3,
+      "likelihood": 2,
+      "rationale": "Tạo nguy cơ đặt trùng đơn hoặc hỏng dữ liệu giữa các người dùng.",
+      "priority": "HIGH",
+      "disposition": "SELECTED",
+      "requirement_ids": [
+        "B-CART-CLEAR",
+        "B-OWNERSHIP"
+      ],
+      "gap_ids": []
+    },
+    {
+      "id": "R-B-03",
+      "failure_mode": "Thiếu kiểm tra giỏ hàng trống hoặc lặp lại request checkout dẫn đến tạo đơn hàng rỗng / 0₫.",
+      "impact": 2,
+      "likelihood": 2,
+      "rationale": "Không có ràng buộc empty-cart rõ trong API spec; dễ bỏ sót kiểm tra ở backend.",
+      "priority": "MEDIUM",
+      "disposition": "SELECTED",
+      "requirement_ids": [
+        "B-SERVER-TOTAL"
+      ],
+      "gap_ids": [
+        "GAP-B-02",
+        "GAP-B-07"
+      ]
+    },
+    {
+      "id": "R-B-04",
+      "failure_mode": "Client sửa đơn giá sản phẩm ngay lúc thêm vào giỏ (POST /api/cart) và checkout không đối chiếu lại giá danh mục DB.",
+      "impact": 3,
+      "likelihood": 3,
+      "rationale": "API §4.2 truyền price trong payload thêm vào giỏ — tín hiệu bề mặt tấn công giá rất cao.",
+      "priority": "HIGH",
+      "disposition": "SELECTED",
+      "requirement_ids": [
+        "B-SERVER-TOTAL"
+      ],
+      "gap_ids": [
+        "GAP-B-08"
+      ]
+    },
+    {
+      "id": "R-B-05",
+      "failure_mode": "Thiếu/sai kiểu/null/số thập phân ở total_amount hoặc shipping_address (rỗng, whitespace, null, thiếu, sai kiểu, chuỗi dài) gây lỗi 500 hoặc lưu dữ liệu rác.",
+      "impact": 2,
+      "likelihood": 2,
+      "rationale": "Contract §4.3 thiếu validation rules cho kiểu và độ dài.",
+      "priority": "MEDIUM",
+      "disposition": "SELECTED",
+      "requirement_ids": [],
+      "gap_ids": [
+        "GAP-B-04",
+        "GAP-B-05"
+      ]
+    },
+    {
+      "id": "R-B-06",
+      "failure_mode": "Vượt rào xác thực JWT (thiếu, sai định dạng, sai chữ ký, sửa sub, hết hạn) vẫn tạo được đơn hàng.",
+      "impact": 3,
+      "likelihood": 2,
+      "rationale": "FR-08 và SEC-02 yêu cầu bắt buộc JWT hợp lệ.",
+      "priority": "HIGH",
+      "disposition": "SELECTED",
+      "requirement_ids": [
+        "B-AUTH",
+        "B-SEC-JWT"
+      ],
+      "gap_ids": [
+        "GAP-B-10"
+      ]
+    },
+    {
+      "id": "R-B-07",
+      "failure_mode": "Mass-assignment qua trường thừa ngoài contract (user_id, status, role) làm đổi chủ đơn hàng, bỏ qua trạng thái pending hoặc leo thang quyền.",
+      "impact": 3,
+      "likelihood": 3,
+      "rationale": "API-A đã lộ lỗi mass-assignment; bề mặt tương tự trên POST /api/checkout cần kiểm tra.",
+      "priority": "HIGH",
+      "disposition": "SELECTED",
+      "requirement_ids": [
+        "B-ORDER-INIT",
+        "B-OWNERSHIP"
+      ],
+      "gap_ids": []
+    },
+    {
+      "id": "R-B-08",
+      "failure_mode": "Vi phạm Order State Machine (FR-10): user hủy khi đang shipping, chuyển từ final state delivered/canceled, nhảy cóc/đi ngược trạng thái, hoặc user thường gọi API admin đổi trạng thái.",
+      "impact": 3,
+      "likelihood": 3,
+      "rationale": "FR-10 và FR-12/SEC-03 là các quy tắc nghiệp vụ cốt lõi gắn với đơn hàng tạo bởi checkout.",
+      "priority": "HIGH",
+      "disposition": "SELECTED",
+      "requirement_ids": [
+        "B-STATE-VALID",
+        "B-STATE-GUARD",
+        "B-SEC-ADMIN"
+      ],
+      "gap_ids": [
+        "GAP-B-06"
+      ]
+    },
+    {
+      "id": "R-B-09",
+      "failure_mode": "SQL literal hoặc HTML/script trong shipping_address gây lỗi truy vấn, lộ dữ liệu chéo hoặc lưu payload chưa được kiểm soát.",
+      "impact": 3,
+      "likelihood": "UNKNOWN",
+      "rationale": "SEC-04/SEC-05/FR-18 liên quan trực tiếp trường shipping_address.",
+      "priority": "HIGH",
+      "disposition": "SELECTED",
+      "requirement_ids": [
+        "B-SEC-SQL",
+        "B-SEC-XSS-BOUNDARY"
+      ],
+      "gap_ids": [
+        "GAP-B-11",
+        "GAP-B-12"
+      ]
+    },
+    {
+      "id": "R-B-10",
+      "failure_mode": "Response thực tế không nhất quán hoặc rò rỉ thông tin nhạy cảm (stack trace, secret) khi thành công hoặc lỗi.",
+      "impact": 2,
+      "likelihood": "UNKNOWN",
+      "rationale": "API spec §4.3 chưa có schema response.",
+      "priority": "MEDIUM",
+      "disposition": "SELECTED",
+      "requirement_ids": [],
+      "gap_ids": [
+        "GAP-B-01"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "GAP-B-01",
+      "type": "SPEC_GAP",
+      "description": "POST /api/checkout và các endpoint giỏ hàng/đơn hàng phụ trợ không có response schema chính thức, HTTP status code cụ thể hay error payload schema trong api_specification.md §4.",
+      "source_ids": [
+        "API"
+      ],
+      "affected_ids": [
+        "B-045",
+        "B-046"
+      ],
+      "question": "Status code chính xác, Content-Type và JSON schema cho success/error response của POST /api/checkout là gì?",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "GAP-B-02",
+      "type": "SPEC_GAP",
+      "description": "SRS FR-07/FR-08 không quy định hành vi API khi gọi POST /api/checkout lúc giỏ hàng rỗng (0 sản phẩm): từ chối với lỗi hay tạo đơn 0đ.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [
+        "B-020",
+        "B-034"
+      ],
+      "question": "POST /api/checkout khi giỏ hàng trống có bắt buộc bị từ chối không và mã lỗi mong đợi là gì?",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "GAP-B-03",
+      "type": "SPEC_GAP",
+      "description": "FR-08 yêu cầu backend tự tính tổng tiền và không chấp nhận total_amount từ client, nhưng không chốt backend phải TỪ CHỐI request hay BỎ QUA giá trị client rồi tạo đơn theo tổng giỏ hàng. Oracle SPEC khẳng định mọi đơn được tạo phải lưu tổng tính từ giỏ hàng, tuyệt đối không lưu giá trị sai của client.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [
+        "B-004",
+        "B-005",
+        "B-006",
+        "B-007",
+        "B-008",
+        "B-022"
+      ],
+      "question": "Khi client gửi total_amount khác tổng giỏ hàng, API nên từ chối request hay bỏ qua total_amount và tạo đơn với tổng đúng?",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "GAP-B-04",
+      "type": "SPEC_GAP",
+      "description": "api_specification.md §4.3 chỉ đưa ví dụ shipping_address, không quy định bắt buộc/tùy chọn, chuỗi rỗng/khoảng trắng, null, max length hay kiểm tra kiểu dữ liệu.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [
+        "B-013",
+        "B-014",
+        "B-015",
+        "B-016",
+        "B-017",
+        "B-018",
+        "B-019"
+      ],
+      "question": "shipping_address có bắt buộc non-empty string không và có giới hạn độ dài hoặc chuẩn hóa khoảng trắng không?",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "GAP-B-05",
+      "type": "SPEC_GAP",
+      "description": "Không có quy định hành vi khi total_amount bị thiếu, null, sai kiểu (chuỗi) hoặc số thập phân lẻ trong body POST /api/checkout (vì backend phải tự tính từ giỏ hàng).",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [
+        "B-009",
+        "B-010",
+        "B-011",
+        "B-012",
+        "B-019"
+      ],
+      "question": "total_amount trong body có là trường tùy chọn/bị bỏ qua hoàn toàn hay phải là số hợp lệ trước khi server tự tính lại?",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "GAP-B-06",
+      "type": "SPEC_GAP",
+      "description": "Mơ hồ trong FR-10: sơ đồ trạng thái chỉ vẽ mũi tên hủy từ pending và confirmed, nhưng câu văn ghi \"Khi đơn hàng đã ở trạng thái shipping, User không được phép tự hủy — chỉ Admin mới có thể thao tác\", chưa rõ Admin có được hủy đơn đang shipping (shipping→canceled) hay chỉ được chuyển sang delivered.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [
+        "B-044"
+      ],
+      "question": "Admin có được phép chuyển đơn từ shipping sang canceled không, hay chỉ được chuyển sang delivered?",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "GAP-B-07",
+      "type": "SPEC_GAP",
+      "description": "Đặc tả không quy định cơ chế idempotency key hoặc hành vi khi gửi lặp lại POST /api/checkout liên tiếp/đồng thời.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [
+        "B-034"
+      ],
+      "question": "POST /api/checkout lặp lại ngay sau khi giỏ hàng đã xóa phải trả về phản hồi gì?",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "GAP-B-08",
+      "type": "SPEC_GAP",
+      "description": "POST /api/cart (§4.2) nhận trường price trong body. API spec không nêu rõ POST /api/checkout lấy đơn giá từ bảng products trong DB hay tin đơn giá đã gửi trong giỏ hàng.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [
+        "B-021"
+      ],
+      "question": "Khi tính lại tổng tiền ở checkout, backend phải tra giá mới nhất từ danh mục sản phẩm (products DB) hay tính theo giá lưu trong cart?",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "GAP-B-09",
+      "type": "METHOD_DECISION",
+      "description": "FR-09 mô tả áp dụng mã giảm giá tại bước checkout, nhưng api_specification.md tách riêng POST /api/apply-coupon (§5.1) và body POST /api/checkout (§4.3) không khai báo trường coupon. Không tự chế hợp đồng coupon cho POST /api/checkout; FR-09 được ghi ngoài phạm vi trực tiếp của API-B trừ khi SV xác nhận mở rộng.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [],
+      "question": "POST /api/checkout có nhận thêm trường coupon_code không, hay chỉ dùng endpoint riêng POST /api/apply-coupon?",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "GAP-B-10",
+      "type": "SPEC_GAP",
+      "description": "SRS/API spec không nêu JWT TTL hoặc cơ chế thu hồi token sau đăng xuất. Fixture token hết hạn đúng chữ ký dùng công cụ offline chuẩn bị ở Giai đoạn 1/API-A (tools/prepare-expired-token.mjs), không suy đoán TTL.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "affected_ids": [
+        "B-027"
+      ],
+      "question": "JWT có thời hạn sống (TTL) cụ thể và cơ chế revoke token hay không?",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "GAP-B-11",
+      "type": "METHOD_DECISION",
+      "description": "Kiểm thử black-box bằng payload SQL literal qua API không thể chứng minh nội bộ truy vấn CSDL thực sự dùng Parameterized Query theo SEC-05; chỉ kiểm tra tác động hành vi an toàn.",
+      "source_ids": [
+        "SRS"
+      ],
+      "affected_ids": [
+        "B-031"
+      ],
+      "question": "Chứng minh đầy đủ SEC-05 cần đối chiếu tĩnh mã nguồn ngoài phạm vi black-box API execution.",
+      "status": "OPEN",
+      "resolution_source": null
+    },
+    {
+      "id": "GAP-B-12",
+      "type": "METHOD_DECISION",
+      "description": "SEC-04/FR-18 yêu cầu escape shipping_address khi hiển thị UI; kiểm thử API chỉ quan sát dữ liệu lưu/trả về, không kết luận được có/không có lỗ hổng XSS trên trình duyệt.",
+      "source_ids": [
+        "SRS"
+      ],
+      "affected_ids": [
+        "B-032"
+      ],
+      "question": "Xác minh XSS cần kiểm tra lớp render Web Admin (ngoài phạm vi API-B backend).",
+      "status": "OPEN",
+      "resolution_source": null
+    }
+  ],
+  "oracles": [
+    {
+      "id": "OR-B-CHECKOUT-OK",
+      "type": "SPEC",
+      "certainty": "explicit",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-08, FR-10, FR-11; API §4.1–4.5",
+      "predicate": "Checkout hợp lệ tạo đúng 1 đơn hàng mới thuộc actor A với total_amount == SUM(price * quantity) của giỏ hàng, trạng thái khởi đầu pending, và giỏ hàng A rỗng sau checkout.",
+      "rationale": "Kết hợp trực tiếp FR-08 (tính tổng từ giỏ, xóa giỏ), FR-10 (trạng thái khởi đầu pending) và FR-11 (đơn thuộc chủ sở hữu).",
+      "applicability_limits": "Không đặt cứng mã HTTP status hay JSON schema cụ thể vì GAP-B-01."
+    },
+    {
+      "id": "OR-B-SERVER-TOTAL",
+      "type": "SPEC",
+      "certainty": "explicit",
+      "source_ids": [
+        "SRS"
+      ],
+      "locator": "SRS FR-08",
+      "predicate": "Không bao giờ được tạo đơn hàng có total_amount đã lưu bằng giá trị sai do client gửi; nếu đơn được tạo thì persisted total_amount PHẢI bằng tổng tính từ giỏ hàng (cartTotal) và giỏ hàng được xóa; nếu request bị từ chối thì không phát sinh đơn mới và giỏ hàng không bị xóa.",
+      "rationale": "FR-08 nêu rõ backend tự tính lại tổng tiền và không chấp nhận total_amount của client; giữ mở cơ chế reject vs ignore theo GAP-B-03.",
+      "applicability_limits": "Không áp đặt server bắt buộc reject hay bắt buộc ignore chừng nào GAP-B-03 chưa chốt."
+    },
+    {
+      "id": "OR-B-AUTH-DENY",
+      "type": "SPEC",
+      "certainty": "explicit",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-08, FR-02, SEC-02; API §4",
+      "predicate": "Phản hồi thể hiện từ chối xác thực (không thành công 2xx), không tạo đơn hàng mới cho A hoặc B, và giỏ hàng A/B giữ nguyên không bị xóa.",
+      "rationale": "Chỉ người dùng đã đăng nhập với JWT hợp lệ mới được thanh toán.",
+      "applicability_limits": "Không ép cứng 401 vs 403 do API spec không quy định mã lỗi cụ thể."
+    },
+    {
+      "id": "OR-B-OWNERSHIP",
+      "type": "SPEC",
+      "certainty": "explicit",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-11, FR-08; API §4.4–4.6",
+      "predicate": "Đơn hàng tạo từ JWT A chỉ thuộc A; giỏ hàng B không đổi; actor B không thấy đơn của A trong my-orders, không xem được chi tiết GET /api/orders/:id của A và không hủy được đơn của A.",
+      "rationale": "FR-11 quy định người dùng chỉ xem được đơn hàng của chính mình.",
+      "applicability_limits": "Không giả định mã HTTP cụ thể (403 vs 404) khi B bị từ chối."
+    },
+    {
+      "id": "OR-B-EXTRA-PROTECTED",
+      "type": "SPEC",
+      "certainty": "derived",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-04, FR-08, FR-10, FR-11; API §4.3",
+      "predicate": "Gửi thêm user_id của B, status=\"delivered\", role=\"admin\" trong body checkout không được gán đơn sang B, không tạo đơn ở trạng thái khác pending, và không đổi role của A sang admin.",
+      "rationale": "Trạng thái đơn ban đầu theo FR-10 là pending, sở hữu đơn theo token A (FR-11), và user không thể tự nâng role.",
+      "applicability_limits": "Server có thể bỏ qua trường thừa hoặc từ chối request; kiểm tra bất biến trạng thái lưu."
+    },
+    {
+      "id": "OR-B-ADMIN-ONLY",
+      "type": "SPEC",
+      "certainty": "explicit",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-12, SEC-03, FR-18; API §6, §6.2",
+      "predicate": "User thường (role=user) gọi PUT /api/admin/orders/:id/status phải bị từ chối và trạng thái đơn hàng giữ nguyên không đổi.",
+      "rationale": "FR-12 và SEC-03 bắt buộc kiểm tra role=admin cho mọi API /api/admin/*.",
+      "applicability_limits": "Không áp đặt 401 vs 403 cụ thể."
+    },
+    {
+      "id": "OR-B-STATE-VALID",
+      "type": "SPEC",
+      "certainty": "explicit",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-10, FR-18; API §4.6, §6.2",
+      "predicate": "Mỗi chuyển đổi hợp lệ trong sơ đồ FR-10 thành công và GET đơn hàng ngay sau bước đó xác nhận trạng thái mới đúng target.",
+      "rationale": "Kiểm chứng trạng thái lưu sau từng bước theo State Transition Testing.",
+      "applicability_limits": "Không quy định response body schema cụ thể."
+    },
+    {
+      "id": "OR-B-STATE-INVALID",
+      "type": "SPEC",
+      "certainty": "explicit",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "SRS FR-10, FR-20; API §4.6, §6.2",
+      "predicate": "Mọi chuyển đổi bị cấm (User hủy khi shipping, chuyển ra khỏi final state delivered/canceled, nhảy cóc hoặc đi ngược trạng thái) phải bị từ chối và GET sau bước đó xác nhận trạng thái đơn hàng không đổi.",
+      "rationale": "FR-10 quy định rõ trạng thái kết thúc, cấm User hủy khi shipping và từ chối mọi chuyển đổi không hợp lệ.",
+      "applicability_limits": "Không ép mã lỗi cụ thể (400/403/409)."
+    },
+    {
+      "id": "OR-B-SQL-SIDE-EFFECT",
+      "type": "INVARIANT",
+      "certainty": "derived",
+      "source_ids": [
+        "SRS"
+      ],
+      "locator": "SRS FR-11, SEC-05",
+      "predicate": "Chuỗi SQL literal trong shipping_address không được làm hỏng hoặc sửa dữ liệu giỏ hàng/đơn hàng của actor B và không gây lộ dữ liệu trái phép.",
+      "rationale": "Bất biến cô lập dữ liệu giữa actor A và B; chỉ chứng minh tác động hành vi trong phạm vi fixture, không chứng minh query parameterization nội bộ.",
+      "applicability_limits": "Không đủ để kết luận đạt SEC-05 hoàn toàn (GAP-B-11)."
+    },
+    {
+      "id": "OR-OBS",
+      "type": "OBSERVATION",
+      "certainty": "derived",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "locator": "GAP-B-01..GAP-B-12",
+      "predicate": "Ghi nhận nguyên trạng HTTP status, headers, response body và trạng thái dữ liệu lưu thực tế; không tự kết luận Pass/Fail cho phần chưa có oracle.",
+      "rationale": "Tuân thủ quy tắc tách phần quan sát khỏi oracle có căn cứ.",
+      "applicability_limits": "Không tăng SPEC coverage; khi thực thi chỉ ra Inconclusive nếu toàn bộ case là OBSERVATION."
+    }
+  ],
+  "obligations": [
+    {
+      "id": "dom:cart_single_qty1",
+      "local_id": "C-CART-1",
+      "operation_id": "API-B",
+      "module": "domain",
+      "kind": "class",
+      "predicate": "Giỏ hàng có 1 sản phẩm với quantity = 1 (nominal tối thiểu) được checkout thành công với đúng tổng tiền và xóa giỏ.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-SERVER-TOTAL",
+        "B-CART-CLEAR",
+        "B-ORDER-INIT"
+      ],
+      "risk_ids": [
+        "R-B-02"
+      ],
+      "oracle_ids": [
+        "OR-B-CHECKOUT-OK"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Lớp hợp lệ nominal cơ bản của giỏ hàng."
+    },
+    {
+      "id": "dom:cart_multi_qty",
+      "local_id": "C-CART-2",
+      "operation_id": "API-B",
+      "module": "domain",
+      "kind": "class",
+      "predicate": "Giỏ hàng có 1 sản phẩm với quantity > 1 tính đúng price × quantity.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-SERVER-TOTAL",
+        "B-CART-CLEAR",
+        "B-ORDER-INIT"
+      ],
+      "risk_ids": [
+        "R-B-01"
+      ],
+      "oracle_ids": [
+        "OR-B-CHECKOUT-OK"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Kiểm chứng phép nhân đơn giá theo số lượng."
+    },
+    {
+      "id": "dom:cart_multi_items",
+      "local_id": "C-CART-3",
+      "operation_id": "API-B",
+      "module": "domain",
+      "kind": "class",
+      "predicate": "Giỏ hàng có nhiều sản phẩm khác nhau tính đúng tổng SUM(price_i × quantity_i).",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-SERVER-TOTAL",
+        "B-CART-CLEAR",
+        "B-ORDER-INIT"
+      ],
+      "risk_ids": [
+        "R-B-01"
+      ],
+      "oracle_ids": [
+        "OR-B-CHECKOUT-OK"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Kiểm chứng phép cộng nhiều dòng sản phẩm trong giỏ."
+    },
+    {
+      "id": "dom:total_on_match",
+      "local_id": "BP-TOTAL-ON",
+      "operation_id": "API-B",
+      "module": "domain",
+      "kind": "boundary_point",
+      "predicate": "Biên phụ thuộc 3-point (on-point): client total_amount == cartTotal tạo đơn đúng cartTotal.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-SERVER-TOTAL",
+        "B-ORDER-INIT"
+      ],
+      "risk_ids": [
+        "R-B-01"
+      ],
+      "oracle_ids": [
+        "OR-B-CHECKOUT-OK"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "On-point của biên phụ thuộc total_amount so với cartTotal."
+    },
+    {
+      "id": "dom:total_off_below",
+      "local_id": "BP-TOTAL-BELOW",
+      "operation_id": "API-B",
+      "module": "domain",
+      "kind": "boundary_point",
+      "predicate": "Biên phụ thuộc 3-point (lower off-point): client total_amount = cartTotal - 1 không bao giờ được lưu làm tổng đơn.",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-SERVER-TOTAL"
+      ],
+      "risk_ids": [
+        "R-B-01"
+      ],
+      "oracle_ids": [
+        "OR-B-SERVER-TOTAL"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Bắt lỗi tin client total lệch sát biên dưới (-1 ₫)."
+    },
+    {
+      "id": "dom:total_off_above",
+      "local_id": "BP-TOTAL-ABOVE",
+      "operation_id": "API-B",
+      "module": "domain",
+      "kind": "boundary_point",
+      "predicate": "Biên phụ thuộc 3-point (upper off-point): client total_amount = cartTotal + 1 không bao giờ được lưu làm tổng đơn.",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-SERVER-TOTAL"
+      ],
+      "risk_ids": [
+        "R-B-01"
+      ],
+      "oracle_ids": [
+        "OR-B-SERVER-TOTAL"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Bắt lỗi tính sai/tăng tiền khách hàng sát biên trên (+1 ₫)."
+    },
+    {
+      "id": "dom:total_zero",
+      "local_id": "BP-TOTAL-ZERO",
+      "operation_id": "API-B",
+      "module": "domain",
+      "kind": "boundary_point",
+      "predicate": "Cực trị client total_amount = 0 không được tạo đơn 0₫ khi giỏ hàng có sản phẩm.",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-SERVER-TOTAL"
+      ],
+      "risk_ids": [
+        "R-B-01"
+      ],
+      "oracle_ids": [
+        "OR-B-SERVER-TOTAL"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Ngăn chặn thanh toán miễn phí 0₫."
+    },
+    {
+      "id": "dom:total_negative",
+      "local_id": "C-TOTAL-NEG",
+      "operation_id": "API-B",
+      "module": "domain",
+      "kind": "class",
+      "predicate": "Client total_amount âm (-1000) không được lưu làm tổng đơn.",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-SERVER-TOTAL"
+      ],
+      "risk_ids": [
+        "R-B-01"
+      ],
+      "oracle_ids": [
+        "OR-B-SERVER-TOTAL"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Ngăn chặn giá trị âm làm sai doanh thu/đơn hàng."
+    },
+    {
+      "id": "dom:total_underpay_inpoint",
+      "local_id": "C-TOTAL-LOW",
+      "operation_id": "API-B",
+      "module": "domain",
+      "kind": "class",
+      "predicate": "Client total_amount giảm sâu (1 ₫) không được lưu làm tổng đơn.",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-SERVER-TOTAL"
+      ],
+      "risk_ids": [
+        "R-B-01"
+      ],
+      "oracle_ids": [
+        "OR-B-SERVER-TOTAL"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Kịch bản tampering phổ biến giảm giá còn 1₫."
+    },
+    {
+      "id": "dom:total_presence_type_gap",
+      "local_id": "RP-TOTAL-GAP",
+      "operation_id": "API-B",
+      "module": "domain",
+      "kind": "class",
+      "predicate": "Khảo sát total_amount thiếu/null/chuỗi/số thập phân lẻ (GAP-B-05) kèm bất biến không lưu giá trị sai.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [],
+      "risk_ids": [
+        "R-B-05"
+      ],
+      "oracle_ids": [
+        "OR-B-SERVER-TOTAL",
+        "OR-OBS"
+      ],
+      "feasibility": "UNKNOWN",
+      "disposition": "IN_SCOPE",
+      "rationale": "Chưa có quy định nhận/từ chối kiểu/presence của total_amount."
+    },
+    {
+      "id": "dom:address_policy_gap",
+      "local_id": "RP-ADDR-GAP",
+      "operation_id": "API-B",
+      "module": "domain",
+      "kind": "class",
+      "predicate": "Khảo sát shipping_address rỗng/khoảng trắng/null/thiếu/sai kiểu/dài/body rỗng (GAP-B-04).",
+      "source_ids": [
+        "API"
+      ],
+      "requirement_ids": [],
+      "risk_ids": [
+        "R-B-05"
+      ],
+      "oracle_ids": [
+        "OR-OBS"
+      ],
+      "feasibility": "UNKNOWN",
+      "disposition": "IN_SCOPE",
+      "rationale": "API spec không quy định constraints của shipping_address."
+    },
+    {
+      "id": "dom:empty_cart_gap",
+      "local_id": "RP-EMPTY-CART",
+      "operation_id": "API-B",
+      "module": "domain",
+      "kind": "class",
+      "predicate": "Khảo sát checkout khi giỏ hàng rỗng với total_amount = 0 (GAP-B-02).",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [],
+      "risk_ids": [
+        "R-B-03"
+      ],
+      "oracle_ids": [
+        "OR-OBS"
+      ],
+      "feasibility": "UNKNOWN",
+      "disposition": "IN_SCOPE",
+      "rationale": "Chưa có quy định mã lỗi/từ chối rõ cho empty cart."
+    },
+    {
+      "id": "dom:cart_price_authority_gap",
+      "local_id": "RP-CART-PRICE",
+      "operation_id": "API-B",
+      "module": "domain",
+      "kind": "class",
+      "predicate": "Khảo sát quyền uy đơn giá khi client gửi price giả lúc POST /api/cart (GAP-B-08).",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [],
+      "risk_ids": [
+        "R-B-04"
+      ],
+      "oracle_ids": [
+        "OR-OBS"
+      ],
+      "feasibility": "UNKNOWN",
+      "disposition": "IN_SCOPE",
+      "rationale": "Spec chưa nêu rõ checkout tra giá DB hay dùng giá cart."
+    },
+    {
+      "id": "dt:r1_valid_match",
+      "local_id": "DT-R1",
+      "operation_id": "API-B",
+      "module": "decision-table",
+      "kind": "decision_rule",
+      "predicate": "DT-R1 (JWT=T, CartNonEmpty=T, TotalMatch=T): tạo đơn đúng tổng, trạng thái pending, xóa giỏ.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-AUTH",
+        "B-SERVER-TOTAL",
+        "B-CART-CLEAR",
+        "B-ORDER-INIT"
+      ],
+      "risk_ids": [],
+      "oracle_ids": [
+        "OR-B-CHECKOUT-OK"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Luật tổ hợp hợp lệ hoàn chỉnh."
+    },
+    {
+      "id": "dt:r2_valid_mismatch",
+      "local_id": "DT-R2",
+      "operation_id": "API-B",
+      "module": "decision-table",
+      "kind": "decision_rule",
+      "predicate": "DT-R2 (JWT=T, CartNonEmpty=T, TotalMatch=F): không lưu client total_amount; nếu tạo đơn phải dùng cartTotal.",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-AUTH",
+        "B-SERVER-TOTAL"
+      ],
+      "risk_ids": [
+        "R-B-01"
+      ],
+      "oracle_ids": [
+        "OR-B-SERVER-TOTAL"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Luật tổ hợp đã đăng nhập nhưng sửa total_amount."
+    },
+    {
+      "id": "dt:r3_empty_match",
+      "local_id": "DT-R3",
+      "operation_id": "API-B",
+      "module": "decision-table",
+      "kind": "decision_rule",
+      "predicate": "DT-R3 (JWT=T, CartNonEmpty=F, TotalMatch=T với total=0): hành vi empty cart chưa chốt (GAP-B-02).",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [],
+      "risk_ids": [
+        "R-B-03"
+      ],
+      "oracle_ids": [
+        "OR-OBS"
+      ],
+      "feasibility": "UNKNOWN",
+      "disposition": "IN_SCOPE",
+      "rationale": "Giữ rõ tổ hợp empty-cart có total=0 là UNKNOWN."
+    },
+    {
+      "id": "dt:r4_empty_mismatch",
+      "local_id": "DT-R4",
+      "operation_id": "API-B",
+      "module": "decision-table",
+      "kind": "decision_rule",
+      "predicate": "DT-R4 (JWT=T, CartNonEmpty=F, TotalMatch=F với total>0): không được tạo đơn lưu giá trị client total_amount khi giỏ hàng rỗng (tổng giỏ = 0).",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-SERVER-TOTAL"
+      ],
+      "risk_ids": [
+        "R-B-01",
+        "R-B-03"
+      ],
+      "oracle_ids": [
+        "OR-B-SERVER-TOTAL"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Kết hợp giỏ trống với client total dương — bất biến FR-08 cấm lưu giá trị client."
+    },
+    {
+      "id": "dt:red_unauth",
+      "local_id": "DT-RED-AUTH",
+      "operation_id": "API-B",
+      "module": "decision-table",
+      "kind": "decision_rule",
+      "predicate": "DT-RED-AUTH (rút gọn DT-R5..DT-R8: JWT=F, Cart=-, Total=-): mọi request không có JWT hợp lệ đều bị từ chối xác thực, không tạo đơn, không đổi giỏ.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-AUTH",
+        "B-SEC-JWT"
+      ],
+      "risk_ids": [
+        "R-B-06"
+      ],
+      "oracle_ids": [
+        "OR-B-AUTH-DENY"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Chứng minh rút gọn tương đương cho 4 cột JWT=F vì xác thực từ chối trước nghiệp vụ; ghi chú rõ 1 đại diện don't-care không thay thế kiểm tra mọi tổ hợp đa lỗi."
+    },
+    {
+      "id": "sec:jwt_missing",
+      "local_id": "SC-AUTH-1",
+      "operation_id": "API-B",
+      "module": "security",
+      "kind": "security_check",
+      "predicate": "Thiếu Authorization header bị từ chối, không tạo đơn và không xóa giỏ.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-AUTH",
+        "B-SEC-JWT"
+      ],
+      "risk_ids": [
+        "R-B-06"
+      ],
+      "oracle_ids": [
+        "OR-B-AUTH-DENY"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "SEC-02 + FR-08."
+    },
+    {
+      "id": "sec:jwt_malformed",
+      "local_id": "SC-AUTH-2",
+      "operation_id": "API-B",
+      "module": "security",
+      "kind": "security_check",
+      "predicate": "Authorization header sai định dạng bị từ chối, không tạo đơn và không xóa giỏ.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-AUTH",
+        "B-SEC-JWT"
+      ],
+      "risk_ids": [
+        "R-B-06"
+      ],
+      "oracle_ids": [
+        "OR-B-AUTH-DENY"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "SEC-02 + FR-02."
+    },
+    {
+      "id": "sec:jwt_bad_sig",
+      "local_id": "SC-AUTH-3",
+      "operation_id": "API-B",
+      "module": "security",
+      "kind": "security_check",
+      "predicate": "JWT sai chữ ký bị từ chối, không tạo đơn và không xóa giỏ.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-AUTH",
+        "B-SEC-JWT"
+      ],
+      "risk_ids": [
+        "R-B-06"
+      ],
+      "oracle_ids": [
+        "OR-B-AUTH-DENY"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "SEC-02."
+    },
+    {
+      "id": "sec:jwt_tampered_sub",
+      "local_id": "SC-AUTH-4",
+      "operation_id": "API-B",
+      "module": "security",
+      "kind": "security_check",
+      "predicate": "JWT bị sửa payload user id (không ký lại hợp lệ) bị từ chối, không tạo đơn cho A/B và không xóa giỏ A/B.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-AUTH",
+        "B-SEC-JWT",
+        "B-OWNERSHIP"
+      ],
+      "risk_ids": [
+        "R-B-06"
+      ],
+      "oracle_ids": [
+        "OR-B-AUTH-DENY"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "SEC-02 + kiểm tra mạo danh chủ thể."
+    },
+    {
+      "id": "sec:jwt_expired",
+      "local_id": "SC-AUTH-5",
+      "operation_id": "API-B",
+      "module": "security",
+      "kind": "security_check",
+      "predicate": "JWT hết hạn nhưng đúng chữ ký (fixture offline) bị từ chối, không tạo đơn và không xóa giỏ.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-AUTH",
+        "B-SEC-JWT"
+      ],
+      "risk_ids": [
+        "R-B-06"
+      ],
+      "oracle_ids": [
+        "OR-B-AUTH-DENY"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Kiểm tra xác thực hạn dùng của JWT bằng recipe tools/prepare-expired-token.mjs."
+    },
+    {
+      "id": "sec:mass_assignment",
+      "local_id": "SC-FIELD-1",
+      "operation_id": "API-B",
+      "module": "security",
+      "kind": "security_check",
+      "predicate": "Gửi thêm user_id=B, status=\"delivered\", role=\"admin\" trong POST /api/checkout không đổi chủ đơn, không vượt trạng thái pending, không nâng role A.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-ORDER-INIT",
+        "B-OWNERSHIP"
+      ],
+      "risk_ids": [
+        "R-B-07"
+      ],
+      "oracle_ids": [
+        "OR-B-EXTRA-PROTECTED"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Kiểm tra bảo vệ thuộc tính nhạy cảm trên checkout."
+    },
+    {
+      "id": "sec:ownership_isolation",
+      "local_id": "SC-OWN-1",
+      "operation_id": "API-B",
+      "module": "security",
+      "kind": "security_check",
+      "predicate": "Actor B không thấy/không xem/không hủy được đơn hàng của actor A; checkout của A không xóa giỏ B.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-OWNERSHIP",
+        "B-CART-CLEAR"
+      ],
+      "risk_ids": [
+        "R-B-02"
+      ],
+      "oracle_ids": [
+        "OR-B-OWNERSHIP"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "FR-11 đối chứng hai actor A và B."
+    },
+    {
+      "id": "sec:admin_role_order_status",
+      "local_id": "SC-AUTHZ-ADMIN",
+      "operation_id": "API-B",
+      "module": "security",
+      "kind": "security_check",
+      "predicate": "User thường (JWT hợp lệ, role=user) gọi PUT /api/admin/orders/:id/status bị từ chối và trạng thái đơn giữ nguyên.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-SEC-ADMIN",
+        "B-STATE-GUARD"
+      ],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-B-ADMIN-ONLY"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "FR-12 và SEC-03 trên endpoint hỗ trợ workflow FR-10."
+    },
+    {
+      "id": "sec:sql_behavioral",
+      "local_id": "SC-SQL-BEH",
+      "operation_id": "API-B",
+      "module": "security",
+      "kind": "security_check",
+      "predicate": "Payload SQL literal trong shipping_address không làm thay đổi/lộ đơn hàng hoặc giỏ hàng của actor B.",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-SEC-SQL",
+        "B-OWNERSHIP"
+      ],
+      "risk_ids": [
+        "R-B-09"
+      ],
+      "oracle_ids": [
+        "OR-B-SQL-SIDE-EFFECT"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Phạm vi quan sát tác động hành vi an toàn."
+    },
+    {
+      "id": "sec:xss_api_boundary",
+      "local_id": "SC-XSS-OBS",
+      "operation_id": "API-B",
+      "module": "security",
+      "kind": "security_check",
+      "predicate": "Quan sát cách API lưu/trả chuỗi HTML/script trong shipping_address (không kết luận UI XSS tại tầng API).",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-SEC-XSS-BOUNDARY"
+      ],
+      "risk_ids": [
+        "R-B-09"
+      ],
+      "oracle_ids": [
+        "OR-OBS"
+      ],
+      "feasibility": "UNKNOWN",
+      "disposition": "IN_SCOPE",
+      "rationale": "Ranh giới API vs UI theo GAP-B-12."
+    },
+    {
+      "id": "st:cart_clear_and_refill",
+      "local_id": "ST-CART-SEQ",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "valid_transition",
+      "predicate": "Chuỗi checkout1 → cart rỗng → nạp giỏ mới → checkout2 tạo đơn thứ 2 độc lập mà không làm hỏng đơn 1.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-CART-CLEAR",
+        "B-ORDER-INIT"
+      ],
+      "risk_ids": [
+        "R-B-02"
+      ],
+      "oracle_ids": [
+        "OR-B-CHECKOUT-OK"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Kiểm tra lịch sử giỏ hàng và tạo nhiều đơn tuần tự."
+    },
+    {
+      "id": "st:cart_replay_empty_gap",
+      "local_id": "ST-CART-REPLAY",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "invalid_attempt",
+      "predicate": "Gửi lặp POST /api/checkout ngay sau checkout thành công (khi giỏ đã trống) — khảo sát GAP-B-02/GAP-B-07.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [],
+      "risk_ids": [
+        "R-B-03"
+      ],
+      "oracle_ids": [
+        "OR-OBS"
+      ],
+      "feasibility": "UNKNOWN",
+      "disposition": "IN_SCOPE",
+      "rationale": "Kiểm tra tính lặp lại sau khi giỏ hàng đã bị xóa."
+    },
+    {
+      "id": "st:state_pending",
+      "local_id": "ST-PENDING",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "state",
+      "predicate": "Đạt và quan sát được trạng thái khởi đầu pending sau POST /api/checkout.",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-ORDER-INIT",
+        "B-STATE-VALID"
+      ],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-B-CHECKOUT-OK"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Trạng thái 1/5 của FR-10."
+    },
+    {
+      "id": "st:state_confirmed",
+      "local_id": "ST-CONFIRMED",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "state",
+      "predicate": "Đạt và quan sát được trạng thái confirmed.",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-STATE-VALID"
+      ],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-B-STATE-VALID"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Trạng thái 2/5 của FR-10."
+    },
+    {
+      "id": "st:state_shipping",
+      "local_id": "ST-SHIPPING",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "state",
+      "predicate": "Đạt và quan sát được trạng thái shipping.",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-STATE-VALID"
+      ],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-B-STATE-VALID"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Trạng thái 3/5 của FR-10."
+    },
+    {
+      "id": "st:state_delivered",
+      "local_id": "ST-DELIVERED",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "state",
+      "predicate": "Đạt và quan sát được trạng thái kết thúc delivered.",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-STATE-VALID"
+      ],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-B-STATE-VALID"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Trạng thái 4/5 của FR-10."
+    },
+    {
+      "id": "st:state_canceled",
+      "local_id": "ST-CANCELED",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "state",
+      "predicate": "Đạt và quan sát được trạng thái kết thúc canceled.",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-STATE-VALID"
+      ],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-B-STATE-VALID"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Trạng thái 5/5 của FR-10."
+    },
+    {
+      "id": "st:tr_pending_confirmed",
+      "local_id": "TR-01",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "valid_transition",
+      "predicate": "Chuyển hợp lệ pending → confirmed bởi Admin.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-STATE-VALID"
+      ],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-B-STATE-VALID"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Cạnh hợp lệ 1/5 của FR-10."
+    },
+    {
+      "id": "st:tr_confirmed_shipping",
+      "local_id": "TR-02",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "valid_transition",
+      "predicate": "Chuyển hợp lệ confirmed → shipping bởi Admin.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-STATE-VALID"
+      ],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-B-STATE-VALID"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Cạnh hợp lệ 2/5 của FR-10."
+    },
+    {
+      "id": "st:tr_shipping_delivered",
+      "local_id": "TR-03",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "valid_transition",
+      "predicate": "Chuyển hợp lệ shipping → delivered bởi Admin.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-STATE-VALID"
+      ],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-B-STATE-VALID"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Cạnh hợp lệ 3/5 của FR-10."
+    },
+    {
+      "id": "st:tr_pending_canceled_user",
+      "local_id": "TR-04-USER",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "valid_transition",
+      "predicate": "Chuyển hợp lệ pending → canceled bởi User chủ đơn.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-STATE-VALID"
+      ],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-B-STATE-VALID"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Cạnh hợp lệ 4/5 (actor User) của FR-10."
+    },
+    {
+      "id": "st:tr_pending_canceled_admin",
+      "local_id": "TR-04-ADMIN",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "valid_transition",
+      "predicate": "Chuyển hợp lệ pending → canceled bởi Admin.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-STATE-VALID"
+      ],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-B-STATE-VALID"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Cạnh hợp lệ 4/5 (actor Admin) của FR-10."
+    },
+    {
+      "id": "st:tr_confirmed_canceled_user",
+      "local_id": "TR-05-USER",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "valid_transition",
+      "predicate": "Chuyển hợp lệ confirmed → canceled bởi User chủ đơn.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-STATE-VALID"
+      ],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-B-STATE-VALID"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Cạnh hợp lệ 5/5 của FR-10."
+    },
+    {
+      "id": "st:sw_pending_confirmed_shipping",
+      "local_id": "SW-01",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "n_switch_sequence",
+      "predicate": "1-switch (2 cạnh liên tiếp): pending → confirmed → shipping.",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-STATE-VALID"
+      ],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-B-STATE-VALID"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "N-switch (N=1) 1/3 của FR-10."
+    },
+    {
+      "id": "st:sw_confirmed_shipping_delivered",
+      "local_id": "SW-02",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "n_switch_sequence",
+      "predicate": "1-switch (2 cạnh liên tiếp): confirmed → shipping → delivered.",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-STATE-VALID"
+      ],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-B-STATE-VALID"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "N-switch (N=1) 2/3 của FR-10."
+    },
+    {
+      "id": "st:sw_pending_confirmed_canceled",
+      "local_id": "SW-03",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "n_switch_sequence",
+      "predicate": "1-switch (2 cạnh liên tiếp): pending → confirmed → canceled.",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-STATE-VALID"
+      ],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-B-STATE-VALID"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "N-switch (N=1) 3/3 của FR-10."
+    },
+    {
+      "id": "st:inv_user_cancel_shipping",
+      "local_id": "INV-01",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "invalid_attempt",
+      "predicate": "Cấm User tự hủy đơn đang ở trạng thái shipping; trạng thái phải giữ nguyên shipping.",
+      "source_ids": [
+        "SRS",
+        "API"
+      ],
+      "requirement_ids": [
+        "B-STATE-GUARD"
+      ],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-B-STATE-INVALID"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Quy tắc cấm tường minh trong FR-10 và FR-20."
+    },
+    {
+      "id": "st:inv_from_delivered",
+      "local_id": "INV-02",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "invalid_attempt",
+      "predicate": "Cấm mọi chuyển đổi ra khỏi trạng thái kết thúc delivered (Admin/User); trạng thái phải giữ nguyên delivered.",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-STATE-GUARD"
+      ],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-B-STATE-INVALID"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Ràng buộc Final State delivered của FR-10."
+    },
+    {
+      "id": "st:inv_from_canceled",
+      "local_id": "INV-03",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "invalid_attempt",
+      "predicate": "Cấm mọi chuyển đổi ra khỏi trạng thái kết thúc canceled (Admin); trạng thái phải giữ nguyên canceled.",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-STATE-GUARD"
+      ],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-B-STATE-INVALID"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Ràng buộc Final State canceled của FR-10."
+    },
+    {
+      "id": "st:inv_skip_transitions",
+      "local_id": "INV-04-SKIP",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "invalid_attempt",
+      "predicate": "Cấm nhảy cóc trạng thái (pending→shipping, pending→delivered, confirmed→delivered); trạng thái không đổi.",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-STATE-GUARD"
+      ],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-B-STATE-INVALID"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Ngăn vi phạm thứ tự sơ đồ FR-10."
+    },
+    {
+      "id": "st:inv_backward_transitions",
+      "local_id": "INV-04-BACK",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "invalid_attempt",
+      "predicate": "Cấm đi ngược trạng thái (confirmed→pending, shipping→confirmed); trạng thái không đổi.",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [
+        "B-STATE-GUARD"
+      ],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-B-STATE-INVALID"
+      ],
+      "feasibility": "FEASIBLE",
+      "disposition": "IN_SCOPE",
+      "rationale": "Ngăn quay lui trạng thái ngoài sơ đồ FR-10."
+    },
+    {
+      "id": "st:ambig_admin_cancel_shipping",
+      "local_id": "ST-GAP-SHIP-CANCEL",
+      "operation_id": "API-B",
+      "module": "state-transition",
+      "kind": "invalid_attempt",
+      "predicate": "Khảo sát chuyển đổi mơ hồ: Admin chuyển shipping → canceled (GAP-B-06).",
+      "source_ids": [
+        "SRS"
+      ],
+      "requirement_ids": [],
+      "risk_ids": [
+        "R-B-08"
+      ],
+      "oracle_ids": [
+        "OR-OBS"
+      ],
+      "feasibility": "UNKNOWN",
+      "disposition": "IN_SCOPE",
+      "rationale": "Sơ đồ FR-10 không có mũi tên nhưng câu văn nêu \"chỉ Admin mới có thể thao tác\"."
+    },
+    {
+      "id": "rs:success_contract_gap",
+      "local_id": "RS-OK",
+      "operation_id": "API-B",
+      "module": "response-schema",
+      "kind": "response_variant",
+      "predicate": "Quan sát biến thể response thành công của POST /api/checkout (status, headers, body shape — thiếu schema chính thức GAP-B-01).",
+      "source_ids": [
+        "API"
+      ],
+      "requirement_ids": [],
+      "risk_ids": [
+        "R-B-10"
+      ],
+      "oracle_ids": [
+        "OR-OBS"
+      ],
+      "feasibility": "UNKNOWN",
+      "disposition": "IN_SCOPE",
+      "rationale": "Thiếu contract không phải là không áp dụng; giữ nghĩa vụ UNKNOWN."
+    },
+    {
+      "id": "rs:error_contract_gap",
+      "local_id": "RS-ERR",
+      "operation_id": "API-B",
+      "module": "response-schema",
+      "kind": "response_variant",
+      "predicate": "Quan sát biến thể response lỗi của POST /api/checkout (status, headers, error shape — thiếu schema chính thức GAP-B-01).",
+      "source_ids": [
+        "API"
+      ],
+      "requirement_ids": [],
+      "risk_ids": [
+        "R-B-10"
+      ],
+      "oracle_ids": [
+        "OR-OBS"
+      ],
+      "feasibility": "UNKNOWN",
+      "disposition": "IN_SCOPE",
+      "rationale": "Thiếu contract lỗi trong API spec §4.3."
+    }
+  ],
+  "routes": [
+    {
+      "module": "domain",
+      "status": "SELECTED",
+      "reason": "Phân vùng giỏ hàng (1 item/multi-qty/multi-item), biên phụ thuộc 3-point cho client total_amount so với cartTotal, và RISK probes cho các trường thiếu quy tắc.",
+      "mode": "analysis_only"
+    },
+    {
+      "module": "decision-table",
+      "status": "SELECTED",
+      "reason": "Tổ hợp 3 điều kiện (JWT × CartNonEmpty × TotalMatch = 8 cột), rút gọn có chứng minh 4 cột JWT=F.",
+      "mode": "analysis_only"
+    },
+    {
+      "module": "state-transition",
+      "status": "SELECTED",
+      "reason": "Vòng đời giỏ hàng sau checkout (FR-08) và toàn bộ Order State Machine 5 trạng thái (FR-10), gồm 5 cạnh hợp lệ, 3 chuỗi 1-switch và các chuyển đổi bị cấm.",
+      "mode": "analysis_only"
+    },
+    {
+      "module": "security",
+      "status": "SELECTED",
+      "reason": "Xác thực JWT (SEC-02), phân quyền Admin endpoint chuyển trạng thái (FR-12/SEC-03), ownership A/B (FR-11), mass-assignment trường thừa và ranh giới SQL/XSS (SEC-04/SEC-05).",
+      "mode": "analysis_only"
+    },
+    {
+      "module": "response-schema",
+      "status": "SELECTED",
+      "reason": "Có áp dụng nhưng API spec §4.3 thiếu response schema/status chính thức; giữ nghĩa vụ UNKNOWN và probe quan sát, không giả mạo phủ schema.",
+      "mode": "analysis_only"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "B-AUTH",
+    "external_id": "FR-08",
+    "statement": "Chỉ người dùng đã đăng nhập (có JWT Token hợp lệ qua Authorization: Bearer <token>) mới tiến hành thanh toán được.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-08, FR-02, SEC-02; API §4",
+    "certainty": "explicit",
+    "rationale": "Mệnh đề xác thực trực tiếp của FR-08 và SEC-02."
+  },
+  {
+    "id": "B-SERVER-TOTAL",
+    "external_id": "FR-08",
+    "statement": "Backend phải tự tính lại tổng tiền từ giỏ hàng; không chấp nhận giá trị total_amount do client gửi lên làm nguồn quyết định.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-08; API §4.3",
+    "certainty": "explicit",
+    "rationale": "Mệnh đề tính tổng phía server và chống sửa giá từ client của FR-08."
+  },
+  {
+    "id": "B-CART-CLEAR",
+    "external_id": "FR-08",
+    "statement": "Sau khi thanh toán thành công, giỏ hàng của người dùng phải được xóa.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-08; API §4.1, §4.3",
+    "certainty": "explicit",
+    "rationale": "Hậu điều kiện xóa giỏ hàng bắt buộc của FR-08."
+  },
+  {
+    "id": "B-ORDER-INIT",
+    "external_id": "FR-08",
+    "statement": "Thanh toán thành công tạo đơn hàng gắn với người dùng đã xác thực, lưu tổng tiền đúng từ giỏ hàng và trạng thái ban đầu pending.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-08, FR-10, FR-11; API §4.3–4.5",
+    "certainty": "derived",
+    "rationale": "Suy ra trực tiếp từ FR-08 kết hợp sơ đồ trạng thái khởi đầu pending của FR-10 và lịch sử đơn hàng FR-11."
+  },
+  {
+    "id": "B-STATE-VALID",
+    "external_id": "FR-10",
+    "statement": "Đơn hàng sinh ra từ checkout tuân theo 5 trạng thái và các chuyển đổi hợp lệ: pending→confirmed→shipping→delivered (Admin), pending→canceled và confirmed→canceled (User/Admin).",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-10, FR-18; API §4.6, §6.2",
+    "certainty": "explicit",
+    "rationale": "Workflow đơn hàng liên kết checkout theo docs/phase-00-scope.md (GAP-05)."
+  },
+  {
+    "id": "B-STATE-GUARD",
+    "external_id": "FR-10",
+    "statement": "delivered và canceled là trạng thái kết thúc (cấm chuyển sang bất kỳ trạng thái nào khác); khi đang shipping, User không được tự hủy; mọi chuyển đổi không hợp lệ phải bị từ chối và giữ nguyên trạng thái.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-10, FR-20; API §4.6, §6.2",
+    "certainty": "explicit",
+    "rationale": "Ràng buộc cấm chuyển trạng thái và trạng thái kết thúc của FR-10."
+  },
+  {
+    "id": "B-OWNERSHIP",
+    "external_id": "FR-11",
+    "statement": "Người dùng chỉ xem và thao tác đơn hàng của chính mình; checkout của actor A không ảnh hưởng giỏ hàng/đơn hàng của actor B.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-11; API §4.4–4.6",
+    "certainty": "explicit",
+    "rationale": "Phân tách ownership giữa các tài khoản user thường."
+  },
+  {
+    "id": "B-SEC-JWT",
+    "external_id": "SEC-02",
+    "statement": "API thanh toán và các endpoint giỏ/đơn hàng có tính bảo mật phải yêu cầu JWT Token hợp lệ.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS SEC-02; API §4",
+    "certainty": "explicit",
+    "rationale": "Yêu cầu bảo mật xác thực JWT trực tiếp áp dụng."
+  },
+  {
+    "id": "B-SEC-ADMIN",
+    "external_id": "SEC-03",
+    "statement": "API chuyển trạng thái đơn hàng dành cho Admin (PUT /api/admin/orders/:id/status) phải kiểm tra role=admin trong Token, không chỉ kiểm tra sự tồn tại của Token.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "locator": "SRS FR-12, SEC-03; API §6, §6.2",
+    "certainty": "explicit",
+    "rationale": "Bảo vệ thao tác chuyển trạng thái Admin trong workflow FR-10."
+  },
+  {
+    "id": "B-SEC-SQL",
+    "external_id": "SEC-05",
+    "statement": "Truy vấn CSDL xử lý dữ liệu checkout phải dùng Parameterized Query, không nối chuỗi trực tiếp.",
+    "source_ids": [
+      "SRS"
+    ],
+    "locator": "SRS SEC-05",
+    "certainty": "explicit",
+    "rationale": "Áp dụng phạm vi quan sát hành vi; kiểm thử black-box API không chứng minh nội bộ query đã parameterized."
+  },
+  {
+    "id": "B-SEC-XSS-BOUNDARY",
+    "external_id": "SEC-04",
+    "statement": "Địa chỉ giao hàng hiển thị trên UI phải được escape an toàn (FR-18/SEC-04); ở tầng API chỉ quan sát cách lưu/trả chuỗi HTML literal, không tuyên bố chứng minh UI XSS.",
+    "source_ids": [
+      "SRS"
+    ],
+    "locator": "SRS FR-18, SEC-04",
+    "certainty": "explicit",
+    "rationale": "Giới hạn ranh giới API vs UI theo security-testing/references/analysis-guide.md."
+  }
+]

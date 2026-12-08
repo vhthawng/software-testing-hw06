@@ -1,0 +1,153 @@
+[
+  {
+    "id": "R-B-01",
+    "failure_mode": "Backend tin giá trị total_amount do client gửi lên (giảm giá trái phép xuống 0, số âm, 1₫ hoặc cartTotal ± 1), gây thất thoát tiền nghiêm trọng.",
+    "impact": 3,
+    "likelihood": 3,
+    "rationale": "FR-08 nêu trực tiếp nguy cơ client gửi total_amount và API §4.3 có trường total_amount trong body mẫu.",
+    "priority": "HIGH",
+    "disposition": "SELECTED",
+    "requirement_ids": [
+      "B-SERVER-TOTAL"
+    ],
+    "gap_ids": [
+      "GAP-B-03"
+    ]
+  },
+  {
+    "id": "R-B-02",
+    "failure_mode": "Checkout thành công nhưng không xóa giỏ hàng hoặc xóa nhầm giỏ của user khác.",
+    "impact": 3,
+    "likelihood": 2,
+    "rationale": "Tạo nguy cơ đặt trùng đơn hoặc hỏng dữ liệu giữa các người dùng.",
+    "priority": "HIGH",
+    "disposition": "SELECTED",
+    "requirement_ids": [
+      "B-CART-CLEAR",
+      "B-OWNERSHIP"
+    ],
+    "gap_ids": []
+  },
+  {
+    "id": "R-B-03",
+    "failure_mode": "Thiếu kiểm tra giỏ hàng trống hoặc lặp lại request checkout dẫn đến tạo đơn hàng rỗng / 0₫.",
+    "impact": 2,
+    "likelihood": 2,
+    "rationale": "Không có ràng buộc empty-cart rõ trong API spec; dễ bỏ sót kiểm tra ở backend.",
+    "priority": "MEDIUM",
+    "disposition": "SELECTED",
+    "requirement_ids": [
+      "B-SERVER-TOTAL"
+    ],
+    "gap_ids": [
+      "GAP-B-02",
+      "GAP-B-07"
+    ]
+  },
+  {
+    "id": "R-B-04",
+    "failure_mode": "Client sửa đơn giá sản phẩm ngay lúc thêm vào giỏ (POST /api/cart) và checkout không đối chiếu lại giá danh mục DB.",
+    "impact": 3,
+    "likelihood": 3,
+    "rationale": "API §4.2 truyền price trong payload thêm vào giỏ — tín hiệu bề mặt tấn công giá rất cao.",
+    "priority": "HIGH",
+    "disposition": "SELECTED",
+    "requirement_ids": [
+      "B-SERVER-TOTAL"
+    ],
+    "gap_ids": [
+      "GAP-B-08"
+    ]
+  },
+  {
+    "id": "R-B-05",
+    "failure_mode": "Thiếu/sai kiểu/null/số thập phân ở total_amount hoặc shipping_address (rỗng, whitespace, null, thiếu, sai kiểu, chuỗi dài) gây lỗi 500 hoặc lưu dữ liệu rác.",
+    "impact": 2,
+    "likelihood": 2,
+    "rationale": "Contract §4.3 thiếu validation rules cho kiểu và độ dài.",
+    "priority": "MEDIUM",
+    "disposition": "SELECTED",
+    "requirement_ids": [],
+    "gap_ids": [
+      "GAP-B-04",
+      "GAP-B-05"
+    ]
+  },
+  {
+    "id": "R-B-06",
+    "failure_mode": "Vượt rào xác thực JWT (thiếu, sai định dạng, sai chữ ký, sửa sub, hết hạn) vẫn tạo được đơn hàng.",
+    "impact": 3,
+    "likelihood": 2,
+    "rationale": "FR-08 và SEC-02 yêu cầu bắt buộc JWT hợp lệ.",
+    "priority": "HIGH",
+    "disposition": "SELECTED",
+    "requirement_ids": [
+      "B-AUTH",
+      "B-SEC-JWT"
+    ],
+    "gap_ids": [
+      "GAP-B-10"
+    ]
+  },
+  {
+    "id": "R-B-07",
+    "failure_mode": "Mass-assignment qua trường thừa ngoài contract (user_id, status, role) làm đổi chủ đơn hàng, bỏ qua trạng thái pending hoặc leo thang quyền.",
+    "impact": 3,
+    "likelihood": 3,
+    "rationale": "API-A đã lộ lỗi mass-assignment; bề mặt tương tự trên POST /api/checkout cần kiểm tra.",
+    "priority": "HIGH",
+    "disposition": "SELECTED",
+    "requirement_ids": [
+      "B-ORDER-INIT",
+      "B-OWNERSHIP"
+    ],
+    "gap_ids": []
+  },
+  {
+    "id": "R-B-08",
+    "failure_mode": "Vi phạm Order State Machine (FR-10): user hủy khi đang shipping, chuyển từ final state delivered/canceled, nhảy cóc/đi ngược trạng thái, hoặc user thường gọi API admin đổi trạng thái.",
+    "impact": 3,
+    "likelihood": 3,
+    "rationale": "FR-10 và FR-12/SEC-03 là các quy tắc nghiệp vụ cốt lõi gắn với đơn hàng tạo bởi checkout.",
+    "priority": "HIGH",
+    "disposition": "SELECTED",
+    "requirement_ids": [
+      "B-STATE-VALID",
+      "B-STATE-GUARD",
+      "B-SEC-ADMIN"
+    ],
+    "gap_ids": [
+      "GAP-B-06"
+    ]
+  },
+  {
+    "id": "R-B-09",
+    "failure_mode": "SQL literal hoặc HTML/script trong shipping_address gây lỗi truy vấn, lộ dữ liệu chéo hoặc lưu payload chưa được kiểm soát.",
+    "impact": 3,
+    "likelihood": "UNKNOWN",
+    "rationale": "SEC-04/SEC-05/FR-18 liên quan trực tiếp trường shipping_address.",
+    "priority": "HIGH",
+    "disposition": "SELECTED",
+    "requirement_ids": [
+      "B-SEC-SQL",
+      "B-SEC-XSS-BOUNDARY"
+    ],
+    "gap_ids": [
+      "GAP-B-11",
+      "GAP-B-12"
+    ]
+  },
+  {
+    "id": "R-B-10",
+    "failure_mode": "Response thực tế không nhất quán hoặc rò rỉ thông tin nhạy cảm (stack trace, secret) khi thành công hoặc lỗi.",
+    "impact": 2,
+    "likelihood": "UNKNOWN",
+    "rationale": "API spec §4.3 chưa có schema response.",
+    "priority": "MEDIUM",
+    "disposition": "SELECTED",
+    "requirement_ids": [],
+    "gap_ids": [
+      "GAP-B-01"
+    ]
+  }
+]

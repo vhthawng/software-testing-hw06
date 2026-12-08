@@ -1,0 +1,194 @@
+[
+  {
+    "id": "GAP-B-01",
+    "type": "SPEC_GAP",
+    "description": "POST /api/checkout và các endpoint giỏ hàng/đơn hàng phụ trợ không có response schema chính thức, HTTP status code cụ thể hay error payload schema trong api_specification.md §4.",
+    "source_ids": [
+      "API"
+    ],
+    "affected_ids": [
+      "B-045",
+      "B-046"
+    ],
+    "question": "Status code chính xác, Content-Type và JSON schema cho success/error response của POST /api/checkout là gì?",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "GAP-B-02",
+    "type": "SPEC_GAP",
+    "description": "SRS FR-07/FR-08 không quy định hành vi API khi gọi POST /api/checkout lúc giỏ hàng rỗng (0 sản phẩm): từ chối với lỗi hay tạo đơn 0đ.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [
+      "B-020",
+      "B-034"
+    ],
+    "question": "POST /api/checkout khi giỏ hàng trống có bắt buộc bị từ chối không và mã lỗi mong đợi là gì?",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "GAP-B-03",
+    "type": "SPEC_GAP",
+    "description": "FR-08 yêu cầu backend tự tính tổng tiền và không chấp nhận total_amount từ client, nhưng không chốt backend phải TỪ CHỐI request hay BỎ QUA giá trị client rồi tạo đơn theo tổng giỏ hàng. Oracle SPEC khẳng định mọi đơn được tạo phải lưu tổng tính từ giỏ hàng, tuyệt đối không lưu giá trị sai của client.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [
+      "B-004",
+      "B-005",
+      "B-006",
+      "B-007",
+      "B-008",
+      "B-022"
+    ],
+    "question": "Khi client gửi total_amount khác tổng giỏ hàng, API nên từ chối request hay bỏ qua total_amount và tạo đơn với tổng đúng?",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "GAP-B-04",
+    "type": "SPEC_GAP",
+    "description": "api_specification.md §4.3 chỉ đưa ví dụ shipping_address, không quy định bắt buộc/tùy chọn, chuỗi rỗng/khoảng trắng, null, max length hay kiểm tra kiểu dữ liệu.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [
+      "B-013",
+      "B-014",
+      "B-015",
+      "B-016",
+      "B-017",
+      "B-018",
+      "B-019"
+    ],
+    "question": "shipping_address có bắt buộc non-empty string không và có giới hạn độ dài hoặc chuẩn hóa khoảng trắng không?",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "GAP-B-05",
+    "type": "SPEC_GAP",
+    "description": "Không có quy định hành vi khi total_amount bị thiếu, null, sai kiểu (chuỗi) hoặc số thập phân lẻ trong body POST /api/checkout (vì backend phải tự tính từ giỏ hàng).",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [
+      "B-009",
+      "B-010",
+      "B-011",
+      "B-012",
+      "B-019"
+    ],
+    "question": "total_amount trong body có là trường tùy chọn/bị bỏ qua hoàn toàn hay phải là số hợp lệ trước khi server tự tính lại?",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "GAP-B-06",
+    "type": "SPEC_GAP",
+    "description": "Mơ hồ trong FR-10: sơ đồ trạng thái chỉ vẽ mũi tên hủy từ pending và confirmed, nhưng câu văn ghi \"Khi đơn hàng đã ở trạng thái shipping, User không được phép tự hủy — chỉ Admin mới có thể thao tác\", chưa rõ Admin có được hủy đơn đang shipping (shipping→canceled) hay chỉ được chuyển sang delivered.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [
+      "B-044"
+    ],
+    "question": "Admin có được phép chuyển đơn từ shipping sang canceled không, hay chỉ được chuyển sang delivered?",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "GAP-B-07",
+    "type": "SPEC_GAP",
+    "description": "Đặc tả không quy định cơ chế idempotency key hoặc hành vi khi gửi lặp lại POST /api/checkout liên tiếp/đồng thời.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [
+      "B-034"
+    ],
+    "question": "POST /api/checkout lặp lại ngay sau khi giỏ hàng đã xóa phải trả về phản hồi gì?",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "GAP-B-08",
+    "type": "SPEC_GAP",
+    "description": "POST /api/cart (§4.2) nhận trường price trong body. API spec không nêu rõ POST /api/checkout lấy đơn giá từ bảng products trong DB hay tin đơn giá đã gửi trong giỏ hàng.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [
+      "B-021"
+    ],
+    "question": "Khi tính lại tổng tiền ở checkout, backend phải tra giá mới nhất từ danh mục sản phẩm (products DB) hay tính theo giá lưu trong cart?",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "GAP-B-09",
+    "type": "METHOD_DECISION",
+    "description": "FR-09 mô tả áp dụng mã giảm giá tại bước checkout, nhưng api_specification.md tách riêng POST /api/apply-coupon (§5.1) và body POST /api/checkout (§4.3) không khai báo trường coupon. Không tự chế hợp đồng coupon cho POST /api/checkout; FR-09 được ghi ngoài phạm vi trực tiếp của API-B trừ khi SV xác nhận mở rộng.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [],
+    "question": "POST /api/checkout có nhận thêm trường coupon_code không, hay chỉ dùng endpoint riêng POST /api/apply-coupon?",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "GAP-B-10",
+    "type": "SPEC_GAP",
+    "description": "SRS/API spec không nêu JWT TTL hoặc cơ chế thu hồi token sau đăng xuất. Fixture token hết hạn đúng chữ ký dùng công cụ offline chuẩn bị ở Giai đoạn 1/API-A (tools/prepare-expired-token.mjs), không suy đoán TTL.",
+    "source_ids": [
+      "SRS",
+      "API"
+    ],
+    "affected_ids": [
+      "B-027"
+    ],
+    "question": "JWT có thời hạn sống (TTL) cụ thể và cơ chế revoke token hay không?",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "GAP-B-11",
+    "type": "METHOD_DECISION",
+    "description": "Kiểm thử black-box bằng payload SQL literal qua API không thể chứng minh nội bộ truy vấn CSDL thực sự dùng Parameterized Query theo SEC-05; chỉ kiểm tra tác động hành vi an toàn.",
+    "source_ids": [
+      "SRS"
+    ],
+    "affected_ids": [
+      "B-031"
+    ],
+    "question": "Chứng minh đầy đủ SEC-05 cần đối chiếu tĩnh mã nguồn ngoài phạm vi black-box API execution.",
+    "status": "OPEN",
+    "resolution_source": null
+  },
+  {
+    "id": "GAP-B-12",
+    "type": "METHOD_DECISION",
+    "description": "SEC-04/FR-18 yêu cầu escape shipping_address khi hiển thị UI; kiểm thử API chỉ quan sát dữ liệu lưu/trả về, không kết luận được có/không có lỗ hổng XSS trên trình duyệt.",
+    "source_ids": [
+      "SRS"
+    ],
+    "affected_ids": [
+      "B-032"
+    ],
+    "question": "Xác minh XSS cần kiểm tra lớp render Web Admin (ngoài phạm vi API-B backend).",
+    "status": "OPEN",
+    "resolution_source": null
+  }
+]
