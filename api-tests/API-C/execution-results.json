@@ -1,0 +1,1277 @@
+{
+  "run_id": "1796765725143-60ee21fb",
+  "counts": {
+    "Pass": 9,
+    "Fail": 28,
+    "Inconclusive": 14,
+    "Blocked": 0
+  },
+  "cases": [
+    {
+      "id": "C-001",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-001.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-001.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-001.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-002",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-002.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-002.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-002.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-003",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-003.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-003.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-003.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-004",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-004-put",
+          "test": "C-004 C-004-AS1 reject FR-15 violation 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-004-get-target",
+          "test": "C-004 C-004-AS2 target unchanged",
+          "message": "name: expected 'NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN…' to deeply equal 'HW06 C-004 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-004.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-004.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-004.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/13"
+      ]
+    },
+    {
+      "id": "C-005",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-005-put",
+          "test": "C-005 C-005-AS1 reject FR-15 violation 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-005-get-target",
+          "test": "C-005 C-005-AS2 target unchanged",
+          "message": "name: expected '' to deeply equal 'HW06 C-005 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-005.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-005.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-005.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/13"
+      ]
+    },
+    {
+      "id": "C-006",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "server_crashed": false,
+      "assertions": 1,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-006.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-006.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-006.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-007",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-007-put",
+          "test": "C-007 C-007-AS1 reject FR-15 violation 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-007-get-target",
+          "test": "C-007 C-007-AS2 target unchanged",
+          "message": "name: expected null to deeply equal 'HW06 C-007 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-007.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-007.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-007.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/13"
+      ]
+    },
+    {
+      "id": "C-008",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-008-put",
+          "test": "C-008 C-008-AS1 reject FR-15 violation 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-008-get-target",
+          "test": "C-008 C-008-AS2 target unchanged",
+          "message": "name: expected null to deeply equal 'HW06 C-008 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-008.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-008.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-008.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/13"
+      ]
+    },
+    {
+      "id": "C-009",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "server_crashed": false,
+      "assertions": 1,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-009.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-009.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-009.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-010",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "server_crashed": false,
+      "assertions": 2,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-010.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-010.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-010.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-011",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-011-put",
+          "test": "C-011 C-011-AS1 reject FR-15 violation 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-011-get-target",
+          "test": "C-011 C-011-AS2 target unchanged",
+          "message": "name: expected 'Điện thoại HW06 C-Updated' to deeply equal 'HW06 C-011 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-011.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-011.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-011.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/12"
+      ]
+    },
+    {
+      "id": "C-012",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-012-put",
+          "test": "C-012 C-012-AS1 reject FR-15 violation 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-012-get-target",
+          "test": "C-012 C-012-AS2 target unchanged",
+          "message": "name: expected 'Điện thoại HW06 C-Updated' to deeply equal 'HW06 C-012 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-012.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-012.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-012.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/12"
+      ]
+    },
+    {
+      "id": "C-013",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-013-put",
+          "test": "C-013 C-013-AS1 reject FR-15 violation 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-013-get-target",
+          "test": "C-013 C-013-AS2 target unchanged",
+          "message": "name: expected 'Điện thoại HW06 C-Updated' to deeply equal 'HW06 C-013 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-013.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-013.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-013.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/12"
+      ]
+    },
+    {
+      "id": "C-014",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-014.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-014.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-014.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-015",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "server_crashed": false,
+      "assertions": 2,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-015.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-015.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-015.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-016",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": true,
+      "assertions": 3,
+      "failed_assertions": 5,
+      "failures": [
+        {
+          "source": "C-016-put",
+          "test": "C-016 C-016-AS1 reject FR-15 violation 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-016-get-target",
+          "test": "Error",
+          "message": "read ECONNRESET"
+        },
+        {
+          "source": "C-016-get-target",
+          "test": "C-016 C-016-AS2 target unchanged",
+          "message": "\"undefined\" is not valid JSON"
+        },
+        {
+          "source": "C-016-get-control",
+          "test": "Error",
+          "message": "connect ECONNREFUSED 127.0.0.1:3000"
+        },
+        {
+          "source": "C-016-get-control",
+          "test": "C-016 C-016-AS3 control unchanged",
+          "message": "\"undefined\" is not valid JSON"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-016.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-016.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-016.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/11"
+      ]
+    },
+    {
+      "id": "C-017",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": true,
+      "assertions": 3,
+      "failed_assertions": 5,
+      "failures": [
+        {
+          "source": "C-017-put",
+          "test": "C-017 C-017-AS1 reject FR-15 violation 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-017-get-target",
+          "test": "Error",
+          "message": "read ECONNRESET"
+        },
+        {
+          "source": "C-017-get-target",
+          "test": "C-017 C-017-AS2 target unchanged",
+          "message": "\"undefined\" is not valid JSON"
+        },
+        {
+          "source": "C-017-get-control",
+          "test": "Error",
+          "message": "connect ECONNREFUSED 127.0.0.1:3000"
+        },
+        {
+          "source": "C-017-get-control",
+          "test": "C-017 C-017-AS3 control unchanged",
+          "message": "\"undefined\" is not valid JSON"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-017.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-017.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-017.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/11"
+      ]
+    },
+    {
+      "id": "C-018",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-018-put",
+          "test": "C-018 C-018-AS1 reject FR-15 violation 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-018-get-target",
+          "test": "C-018 C-018-AS2 target unchanged",
+          "message": "name: expected 'Điện thoại HW06 C-Updated' to deeply equal 'HW06 C-018 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-018.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-018.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-018.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/12"
+      ]
+    },
+    {
+      "id": "C-019",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "server_crashed": false,
+      "assertions": 2,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-019.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-019.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-019.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-020",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-020-put",
+          "test": "C-020 C-020-AS1 reject FR-15 violation 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-020-get-target",
+          "test": "C-020 C-020-AS2 target unchanged",
+          "message": "name: expected 'Điện thoại HW06 C-Updated' to deeply equal 'HW06 C-020 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-020.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-020.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-020.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/14"
+      ]
+    },
+    {
+      "id": "C-021",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-021-put",
+          "test": "C-021 C-021-AS1 reject FR-15 violation 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-021-get-target",
+          "test": "C-021 C-021-AS2 target unchanged",
+          "message": "name: expected 'Điện thoại HW06 C-Updated' to deeply equal 'HW06 C-021 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-021.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-021.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-021.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/14"
+      ]
+    },
+    {
+      "id": "C-022",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-022-put",
+          "test": "C-022 C-022-AS1 reject FR-15 violation 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-022-get-target",
+          "test": "C-022 C-022-AS2 target unchanged",
+          "message": "name: expected 'SP thiếu DM' to deeply equal 'HW06 C-022 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-022.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-022.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-022.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/14"
+      ]
+    },
+    {
+      "id": "C-023",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-023-put",
+          "test": "C-023 C-023-AS1 reject FR-15 violation 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-023-get-target",
+          "test": "C-023 C-023-AS2 target unchanged",
+          "message": "name: expected 'Điện thoại HW06 C-Updated' to deeply equal 'HW06 C-023 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-023.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-023.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-023.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/14"
+      ]
+    },
+    {
+      "id": "C-024",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "server_crashed": false,
+      "assertions": 1,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-024.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-024.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-024.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-024B",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "server_crashed": false,
+      "assertions": 1,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-024B.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-024B.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-024B.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-025",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "server_crashed": false,
+      "assertions": 2,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-025.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-025.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-025.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-026",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "server_crashed": false,
+      "assertions": 1,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-026.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-026.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-026.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-027",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-027.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-027.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-027.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-028",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-028.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-028.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-028.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-029",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-029-put",
+          "test": "C-029 C-029-AS1 auth/role denied 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-029-get-target",
+          "test": "C-029 C-029-AS2 target unchanged",
+          "message": "name: expected 'Điện thoại HW06 C-Updated' to deeply equal 'HW06 C-029 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-029.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-029.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-029.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/10"
+      ]
+    },
+    {
+      "id": "C-030",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-030-put",
+          "test": "C-030 C-030-AS1 auth/role denied 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-030-get-target",
+          "test": "C-030 C-030-AS2 target unchanged",
+          "message": "name: expected 'Điện thoại HW06 C-Updated' to deeply equal 'HW06 C-030 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-030.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-030.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-030.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/10"
+      ]
+    },
+    {
+      "id": "C-031",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-031-put",
+          "test": "C-031 C-031-AS1 auth/role denied 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-031-get-target",
+          "test": "C-031 C-031-AS2 target unchanged",
+          "message": "name: expected 'Điện thoại HW06 C-Updated' to deeply equal 'HW06 C-031 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-031.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-031.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-031.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/10"
+      ]
+    },
+    {
+      "id": "C-032",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-032-put",
+          "test": "C-032 C-032-AS1 auth/role denied 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-032-get-target",
+          "test": "C-032 C-032-AS2 target unchanged",
+          "message": "name: expected 'Điện thoại HW06 C-Updated' to deeply equal 'HW06 C-032 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-032.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-032.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-032.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/10"
+      ]
+    },
+    {
+      "id": "C-033",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-033-put",
+          "test": "C-033 C-033-AS1 auth/role denied 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-033-get-target",
+          "test": "C-033 C-033-AS2 target unchanged",
+          "message": "name: expected 'Điện thoại HW06 C-Updated' to deeply equal 'HW06 C-033 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-033.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-033.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-033.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/10"
+      ]
+    },
+    {
+      "id": "C-034",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-034-put",
+          "test": "C-034 C-034-AS1 auth/role denied 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-034-get-target",
+          "test": "C-034 C-034-AS2 target unchanged",
+          "message": "name: expected 'Điện thoại HW06 C-Updated' to deeply equal 'HW06 C-034 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-034.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-034.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-034.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/10"
+      ]
+    },
+    {
+      "id": "C-035",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "server_crashed": false,
+      "assertions": 2,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-035.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-035.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-035.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-036",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "server_crashed": false,
+      "assertions": 2,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-036.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-036.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-036.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-037",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "server_crashed": false,
+      "assertions": 1,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-037.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-037.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-037.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-038",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-038.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-038.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-038.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-039",
+      "origin": "AI",
+      "human_verdict": "VALID",
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 4,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-039-inv",
+          "test": "C-039 C-039-AS1 invalid price rejected 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-039-g1",
+          "test": "C-039 C-039-AS2 target unchanged after invalid",
+          "message": "name: expected 'Điện thoại HW06 C-Updated' to deeply equal 'HW06 C-039 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-039.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-039.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-039.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/12"
+      ]
+    },
+    {
+      "id": "C-040",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-040.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-040.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-040.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-041",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-041.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-041.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-041.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-042",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Inconclusive",
+      "server_crashed": false,
+      "assertions": 0,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-042.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-042.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-042.console.txt"
+      ],
+      "bug_links": []
+    },
+    {
+      "id": "C-043",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 1,
+      "failed_assertions": 1,
+      "failures": [
+        {
+          "source": "C-043-put",
+          "test": "C-043 C-043-AS2 missing JWT rejected 4xx per SEC-02",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-043.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-043.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-043.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/10"
+      ]
+    },
+    {
+      "id": "C-044",
+      "origin": "AI",
+      "human_verdict": "INCOMPLETE",
+      "readiness": "NEEDS_CLARIFICATION",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 1,
+      "failed_assertions": 1,
+      "failures": [
+        {
+          "source": "C-044-get-even",
+          "test": "C-044 C-044-AS2 price typeof consistent between odd and even IDs and numeric value == 150000",
+          "message": "typeof even price vs odd price: expected 'string' to deeply equal 'number'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-044.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-044.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-044.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/15"
+      ]
+    },
+    {
+      "id": "C-045",
+      "origin": "HUMAN",
+      "human_verdict": null,
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-045-put",
+          "test": "C-045 C-045-AS1 reject FR-15 violation 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-045-get-target",
+          "test": "C-045 C-045-AS2 target unchanged",
+          "message": "name: expected 'Điện thoại HW06 C-Updated' to deeply equal 'HW06 C-045 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-045.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-045.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-045.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/14"
+      ]
+    },
+    {
+      "id": "C-046",
+      "origin": "HUMAN",
+      "human_verdict": null,
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-046-put",
+          "test": "C-046 C-046-AS1 reject FR-15 violation 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-046-get-target",
+          "test": "C-046 C-046-AS2 target unchanged",
+          "message": "name: expected 'Điện thoại HW06 C-Updated' to deeply equal 'HW06 C-046 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-046.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-046.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-046.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/14"
+      ]
+    },
+    {
+      "id": "C-047",
+      "origin": "HUMAN",
+      "human_verdict": null,
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": true,
+      "assertions": 3,
+      "failed_assertions": 5,
+      "failures": [
+        {
+          "source": "C-047-put",
+          "test": "C-047 C-047-AS1 reject FR-15 violation 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-047-get-target",
+          "test": "Error",
+          "message": "read ECONNRESET"
+        },
+        {
+          "source": "C-047-get-target",
+          "test": "C-047 C-047-AS2 target unchanged",
+          "message": "\"undefined\" is not valid JSON"
+        },
+        {
+          "source": "C-047-get-control",
+          "test": "Error",
+          "message": "connect ECONNREFUSED 127.0.0.1:3000"
+        },
+        {
+          "source": "C-047-get-control",
+          "test": "C-047 C-047-AS3 control unchanged",
+          "message": "\"undefined\" is not valid JSON"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-047.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-047.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-047.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/11"
+      ]
+    },
+    {
+      "id": "C-048",
+      "origin": "HUMAN",
+      "human_verdict": null,
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 4,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-048-put",
+          "test": "C-048 C-048-AS1 reject deleted category_id 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-048-get-target",
+          "test": "C-048 C-048-AS2 target unchanged",
+          "message": "name: expected 'Điện thoại HW06 C-Updated' to deeply equal 'HW06 C-048 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-048.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-048.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-048.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/14"
+      ]
+    },
+    {
+      "id": "C-049",
+      "origin": "HUMAN",
+      "human_verdict": null,
+      "readiness": "READY",
+      "execution_status": "Fail",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 2,
+      "failures": [
+        {
+          "source": "C-049-put",
+          "test": "C-049 C-049-AS1 auth/role denied 4xx",
+          "message": "HTTP 4xx client rejection: expected 200 to be at least 400"
+        },
+        {
+          "source": "C-049-get-target",
+          "test": "C-049 C-049-AS2 target unchanged",
+          "message": "name: expected 'Điện thoại HW06 C-Updated' to deeply equal 'HW06 C-049 Target Baseline'"
+        }
+      ],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-049.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-049.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-049.console.txt"
+      ],
+      "bug_links": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/10"
+      ]
+    },
+    {
+      "id": "C-050",
+      "origin": "HUMAN",
+      "human_verdict": null,
+      "readiness": "READY",
+      "execution_status": "Pass",
+      "server_crashed": false,
+      "assertions": 3,
+      "failed_assertions": 0,
+      "failures": [],
+      "evidence": [
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-050.json",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-050.html",
+        "evidence/api-c/runs/1796765725143-60ee21fb/C-050.console.txt"
+      ],
+      "bug_links": []
+    }
+  ]
+}

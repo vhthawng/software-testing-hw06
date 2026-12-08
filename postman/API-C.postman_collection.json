@@ -1,0 +1,4764 @@
+{
+  "info": {
+    "name": "HW06 API-C — isolated folder execution (51 cases)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({key:'X-Student-Id',value:pm.environment.get('studentId')});",
+          "console.log('X-Student-Id:',pm.request.headers.get('X-Student-Id'));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "C-001",
+      "item": [
+        {
+          "name": "C-001-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-001 C-001-AS1 PUT 2xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 2xx').to.be.at.least(200);\n    pm.expect(pm.response.code, 'HTTP <300').to.be.below(300);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-001-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-001 C-001-AS2 target updated accurately\", () => {\n    const p = pm.response.json();\n    const exp = {\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2};\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-001-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-001 C-001-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-002",
+      "item": [
+        {
+          "name": "C-002-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"A\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-002 C-002-AS1 PUT 2xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 2xx').to.be.at.least(200);\n    pm.expect(pm.response.code, 'HTTP <300').to.be.below(300);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-002-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-002 C-002-AS2 target updated accurately\", () => {\n    const p = pm.response.json();\n    const exp = {\"name\":\"A\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2};\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-002-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-002 C-002-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-003",
+      "item": [
+        {
+          "name": "C-003-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-003 C-003-AS1 PUT 2xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 2xx').to.be.at.least(200);\n    pm.expect(pm.response.code, 'HTTP <300').to.be.below(300);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-003-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-003 C-003-AS2 target updated accurately\", () => {\n    const p = pm.response.json();\n    const exp = {\"name\":\"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2};\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-003-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-003 C-003-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-004",
+      "item": [
+        {
+          "name": "C-004-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-004 C-004-AS1 reject FR-15 violation 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-004-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-004 C-004-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-004-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-004 C-004-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-005",
+      "item": [
+        {
+          "name": "C-005-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-005 C-005-AS1 reject FR-15 violation 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-005-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-005 C-005-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-005-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-005 C-005-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-006",
+      "item": [
+        {
+          "name": "C-006-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"   \",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "C-006-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": []
+        },
+        {
+          "name": "C-006-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-006 C-006-AS2 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-007",
+      "item": [
+        {
+          "name": "C-007-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"price\":150000,\"description\":\"Mô tả\",\"imageUrl\":\"https://example.test/a.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-007 C-007-AS1 reject FR-15 violation 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-007-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-007 C-007-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-007-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-007 C-007-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-008",
+      "item": [
+        {
+          "name": "C-008-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":null,\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-008 C-008-AS1 reject FR-15 violation 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-008-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-008 C-008-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-008-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-008 C-008-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-009",
+      "item": [
+        {
+          "name": "C-009-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":12345,\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "C-009-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": []
+        },
+        {
+          "name": "C-009-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-009 C-009-AS2 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-010",
+      "item": [
+        {
+          "name": "C-010-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Sản phẩm tiếng Việt Sản phẩm tiếng Việt Sản phẩm tiếng Việt Sản phẩm tiếng Việt Sản phẩm tiếng Việt Sản phẩm tiếng Việt Sản phẩm tiếng Việt Sản phẩm tiếng Việt Sản phẩm tiếng Việt Sản phẩm tiếng Việt Sản phẩm tiếng Việt Sản phẩm tiếng Việt ÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁ\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "C-010-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('C-010 C-010-AS3 accepts and stores 255 Unicode chars', () => { pm.expect(pm.response.json().name).to.eql(\"Sản phẩm tiếng Việt Sản phẩm tiếng Việt Sản phẩm tiếng Việt Sản phẩm tiếng Việt Sản phẩm tiếng Việt Sản phẩm tiếng Việt Sản phẩm tiếng Việt Sản phẩm tiếng Việt Sản phẩm tiếng Việt Sản phẩm tiếng Việt Sản phẩm tiếng Việt Sản phẩm tiếng Việt ÁÁÁÁÁÁÁÁÁÁÁÁÁÁÁ\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-010-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-010 C-010-AS2 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-011",
+      "item": [
+        {
+          "name": "C-011-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":0,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-011 C-011-AS1 reject FR-15 violation 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-011-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-011 C-011-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-011-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-011 C-011-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-012",
+      "item": [
+        {
+          "name": "C-012-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":-1,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-012 C-012-AS1 reject FR-15 violation 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-012-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-012 C-012-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-012-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-012 C-012-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-013",
+      "item": [
+        {
+          "name": "C-013-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":-100000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-013 C-013-AS1 reject FR-15 violation 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-013-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-013 C-013-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-013-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-013 C-013-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-014",
+      "item": [
+        {
+          "name": "C-014-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":1,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-014 C-014-AS1 PUT 2xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 2xx').to.be.at.least(200);\n    pm.expect(pm.response.code, 'HTTP <300').to.be.below(300);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-014-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-014 C-014-AS2 target updated accurately\", () => {\n    const p = pm.response.json();\n    const exp = {\"name\":\"Điện thoại HW06 C-Updated\",\"price\":1,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2};\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-014-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-014 C-014-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-015",
+      "item": [
+        {
+          "name": "C-015-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":0.01,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('putCode', String(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-015-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('C-015 C-015-AS3 positive decimal 0.01 stored accurately if accepted', () => {\n          const code = Number(pm.environment.get('putCode'));\n          if (code >= 200 && code < 300) pm.expect(Number(pm.response.json().price)).to.eql(0.01);\n        });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-015-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-015 C-015-AS2 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-016",
+      "item": [
+        {
+          "name": "C-016-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"SP thiếu giá\",\"description\":\"Mô tả\",\"imageUrl\":\"https://example.test/a.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-016 C-016-AS1 reject FR-15 violation 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-016-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-016 C-016-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-016-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-016 C-016-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-017",
+      "item": [
+        {
+          "name": "C-017-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":null,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-017 C-017-AS1 reject FR-15 violation 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-017-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-017 C-017-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-017-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-017 C-017-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-018",
+      "item": [
+        {
+          "name": "C-018-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":\"abc\",\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-018 C-018-AS1 reject FR-15 violation 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-018-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-018 C-018-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-018-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-018 C-018-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-019",
+      "item": [
+        {
+          "name": "C-019-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":\"150000\",\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('putCode', String(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-019-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('C-019 C-019-AS3 numeric string stored accurately if accepted', () => {\n          const code = Number(pm.environment.get('putCode'));\n          if (code >= 200 && code < 300) pm.expect(Number(pm.response.json().price)).to.eql(150000);\n        });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-019-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-019 C-019-AS2 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-020",
+      "item": [
+        {
+          "name": "C-020-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":99999}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-020 C-020-AS1 reject FR-15 violation 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-020-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-020 C-020-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-020-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-020 C-020-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-021",
+      "item": [
+        {
+          "name": "C-021-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-021 C-021-AS1 reject FR-15 violation 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-021-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-021 C-021-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-021-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-021 C-021-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-022",
+      "item": [
+        {
+          "name": "C-022-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"SP thiếu DM\",\"price\":150000,\"description\":\"Mô tả\",\"imageUrl\":\"https://example.test/a.png\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-022 C-022-AS1 reject FR-15 violation 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-022-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-022 C-022-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-022-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-022 C-022-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-023",
+      "item": [
+        {
+          "name": "C-023-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":null}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-023 C-023-AS1 reject FR-15 violation 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-023-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-023 C-023-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-023-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-023 C-023-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-024",
+      "item": [
+        {
+          "name": "C-024-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "C-024-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": []
+        },
+        {
+          "name": "C-024-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-024 C-024-AS2 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-024B",
+      "item": [
+        {
+          "name": "C-024B-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "C-024B-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": []
+        },
+        {
+          "name": "C-024B-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-024B C-024B-AS2 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-025",
+      "item": [
+        {
+          "name": "C-025-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"SP Partial\",\"price\":150000,\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('putCode', String(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-025-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('C-025 C-025-AS3 required fields updated if partial accepted', () => {\n          const code = Number(pm.environment.get('putCode'));\n          if (code >= 200 && code < 300) {\n            const p = pm.response.json();\n            pm.expect(p.name).to.eql('SP Partial');\n            pm.expect(Number(p.price)).to.eql(150000);\n            pm.expect(Number(p.category_id)).to.eql(2);\n          }\n        });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-025-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-025 C-025-AS2 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-026",
+      "item": [
+        {
+          "name": "C-026-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"not-a-valid-url\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "C-026-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": []
+        },
+        {
+          "name": "C-026-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-026 C-026-AS2 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-027",
+      "item": [
+        {
+          "name": "C-027-list-before",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('productsBeforeCount', String(pm.response.json().length));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-027-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/999999",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "C-027-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-027 C-027-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-027-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-027 C-027-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-027-list-after",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('C-027 C-027-AS4 no unintended product created', () => {\n          pm.expect(pm.response.json().length).to.eql(Number(pm.environment.get('productsBeforeCount')));\n        });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-028",
+      "item": [
+        {
+          "name": "C-028-list-before",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('productsBeforeCount', String(pm.response.json().length));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-028-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/abc",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "C-028-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-028 C-028-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-028-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-028 C-028-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-028-list-after",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('C-028 C-028-AS4 no unintended product created', () => {\n          pm.expect(pm.response.json().length).to.eql(Number(pm.environment.get('productsBeforeCount')));\n        });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-029",
+      "item": [
+        {
+          "name": "C-029-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-029 C-029-AS1 auth/role denied 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-029-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-029 C-029-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-029-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-029 C-029-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-030",
+      "item": [
+        {
+          "name": "C-030-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer "
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-030 C-030-AS1 auth/role denied 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-030-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-030 C-030-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-030-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-030 C-030-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-031",
+      "item": [
+        {
+          "name": "C-031-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminBadSig}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-031 C-031-AS1 auth/role denied 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-031-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-031 C-031-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-031-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-031 C-031-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-032",
+      "item": [
+        {
+          "name": "C-032-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userTamperedRole}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-032 C-032-AS1 auth/role denied 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-032-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-032 C-032-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-032-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-032 C-032-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-033",
+      "item": [
+        {
+          "name": "C-033-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminExpired}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-033 C-033-AS1 auth/role denied 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-033-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-033 C-033-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-033-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-033 C-033-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-034",
+      "item": [
+        {
+          "name": "C-034-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-034 C-034-AS1 auth/role denied 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-034-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-034 C-034-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-034-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-034 C-034-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-035",
+      "item": [
+        {
+          "name": "C-035-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2,\"id\":\"{{controlId}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('putCode', String(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-035-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('C-035 C-035-AS2 target id unchanged and updated if 2xx', () => {\n          const p = pm.response.json();\n          pm.expect(Number(p.id)).to.eql(Number(pm.environment.get('targetId')));\n          if (Number(pm.environment.get('putCode')) >= 200 && Number(pm.environment.get('putCode')) < 300) {\n            pm.expect(p.name).to.eql(\"Điện thoại HW06 C-Updated\");\n          }\n        });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-035-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-035 C-035-AS1 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-036",
+      "item": [
+        {
+          "name": "C-036-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"SP' OR '1'='1 --\",\"price\":150000,\"description\":\"Desc'; --\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('C-036 C-036-AS1 no SQL syntax error or 5xx', () => {\n          pm.expect(pm.response.code).to.be.below(500);\n          pm.expect(pm.response.text()).to.not.match(/SQLITE_ERROR|syntax error/i);\n        });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-036-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-036 C-036-AS2 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-037",
+      "item": [
+        {
+          "name": "C-037-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"<script>alert(\\\"hw06\\\")</script>\",\"price\":150000,\"description\":\"<img src=x onerror=alert(1)>\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "C-037-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": []
+        },
+        {
+          "name": "C-037-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-037 C-037-AS2 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-038",
+      "item": [
+        {
+          "name": "C-038-put1",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"SP Sequence V1\",\"price\":110000,\"description\":\"Bản 1\",\"imageUrl\":\"https://example.test/v1.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "C-038-g1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-038 C-038-AS1 target equals v1\", () => {\n    const p = pm.response.json();\n    const exp = {\"name\":\"SP Sequence V1\",\"price\":110000,\"description\":\"Bản 1\",\"imageUrl\":\"https://example.test/v1.png\",\"category_id\":1};\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-038-put2",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"SP Sequence V2\",\"price\":220000,\"description\":\"Bản 2\",\"imageUrl\":\"https://example.test/v2.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "C-038-g2",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-038 C-038-AS2 target equals v2\", () => {\n    const p = pm.response.json();\n    const exp = {\"name\":\"SP Sequence V2\",\"price\":220000,\"description\":\"Bản 2\",\"imageUrl\":\"https://example.test/v2.png\",\"category_id\":2};\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-038-ctrl",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-038 C-038-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-039",
+      "item": [
+        {
+          "name": "C-039-inv",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":-1,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-039 C-039-AS1 invalid price rejected 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-039-g1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-039 C-039-AS2 target unchanged after invalid\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-039-val",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"SP Sequence V1\",\"price\":110000,\"description\":\"Bản 1\",\"imageUrl\":\"https://example.test/v1.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "C-039-g2",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-039 C-039-AS3 recovery update v1 succeeds\", () => {\n    const p = pm.response.json();\n    const exp = {\"name\":\"SP Sequence V1\",\"price\":110000,\"description\":\"Bản 1\",\"imageUrl\":\"https://example.test/v1.png\",\"category_id\":1};\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-039-ctrl",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-039 C-039-AS4 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-040",
+      "item": [
+        {
+          "name": "C-040-put1",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"SP Sequence V1\",\"price\":110000,\"description\":\"Bản 1\",\"imageUrl\":\"https://example.test/v1.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "C-040-g1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-040 C-040-AS0 after PUT 1 equals v1\", () => {\n    const p = pm.response.json();\n    const exp = {\"name\":\"SP Sequence V1\",\"price\":110000,\"description\":\"Bản 1\",\"imageUrl\":\"https://example.test/v1.png\",\"category_id\":1};\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-040-put2",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"SP Sequence V1\",\"price\":110000,\"description\":\"Bản 1\",\"imageUrl\":\"https://example.test/v1.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "C-040-g",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-040 C-040-AS1 after PUT 2 equals v1\", () => {\n    const p = pm.response.json();\n    const exp = {\"name\":\"SP Sequence V1\",\"price\":110000,\"description\":\"Bản 1\",\"imageUrl\":\"https://example.test/v1.png\",\"category_id\":1};\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-040-ctrl",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-040 C-040-AS2 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-041",
+      "item": [
+        {
+          "name": "C-041-verify-deleted",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('C-041 C-041-AS0 deleted target absent before PUT', () => {\n          const ids = pm.response.json().map(p => Number(p.id));\n          pm.expect(ids).to.not.include(Number(pm.environment.get('targetId')));\n        });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-041-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        },
+        {
+          "name": "C-041-list",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('C-041 C-041-AS2 deleted target not resurrected after PUT', () => {\n          const ids = pm.response.json().map(p => Number(p.id));\n          pm.expect(ids).to.not.include(Number(pm.environment.get('targetId')));\n        });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-041-ctrl",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-041 C-041-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-042",
+      "item": [
+        {
+          "name": "C-042-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": []
+        }
+      ]
+    },
+    {
+      "name": "C-043",
+      "item": [
+        {
+          "name": "C-043-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-043 C-043-AS2 missing JWT rejected 4xx per SEC-02\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-044",
+      "item": [
+        {
+          "name": "C-044-get-odd",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{oddId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const p = pm.response.json(); pm.environment.set('oddPriceType', typeof p.price); pm.environment.set('oddPriceNum', String(Number(p.price)));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-044-get-even",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{evenId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('C-044 C-044-AS2 price typeof consistent between odd and even IDs and numeric value == 150000', () => {\n          const p = pm.response.json();\n          pm.expect(Number(pm.environment.get('oddPriceNum')), 'odd numeric price').to.eql(150000);\n          pm.expect(Number(p.price), 'even numeric price').to.eql(150000);\n          pm.expect(typeof p.price, 'typeof even price vs odd price').to.eql(pm.environment.get('oddPriceType'));\n        });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-045",
+      "item": [
+        {
+          "name": "C-045-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":-1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-045 C-045-AS1 reject FR-15 violation 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-045-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-045 C-045-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-045-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-045 C-045-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-046",
+      "item": [
+        {
+          "name": "C-046-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":\"abc\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-046 C-046-AS1 reject FR-15 violation 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-046-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-046 C-046-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-046-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-046 C-046-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-047",
+      "item": [
+        {
+          "name": "C-047-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-047 C-047-AS1 reject FR-15 violation 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-047-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-047 C-047-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-047-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-047 C-047-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-048",
+      "item": [
+        {
+          "name": "C-048-verify-cat-deleted",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/categories"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('C-048 C-048-AS0 deleted category absent before PUT', () => {\n          const ids = pm.response.json().map(x => Number(x.id));\n          pm.expect(ids).to.not.include(Number(pm.environment.get('deletedCatId')));\n        });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-048-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":\"{{deletedCatId}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-048 C-048-AS1 reject deleted category_id 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-048-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-048 C-048-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-048-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-048 C-048-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-049",
+      "item": [
+        {
+          "name": "C-049-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Điện thoại HW06 C-Updated\",\"price\":150000,\"description\":\"Mô tả cập nhật hợp lệ\",\"imageUrl\":\"https://example.test/img-updated.png\",\"category_id\":2,\"role\":\"admin\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-049 C-049-AS1 auth/role denied 4xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 4xx client rejection').to.be.at.least(400);\n    pm.expect(pm.response.code, 'Must not be 5xx').to.be.below(500);\n    pm.expect(pm.response.text().trim().length > 0, 'Non-empty error response').to.eql(true);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-049-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-049 C-049-AS2 target unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineTarget\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-049-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-049 C-049-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "C-050",
+      "item": [
+        {
+          "name": "C-050-put",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Target Baseline\",\"price\":275000,\"description\":\"Baseline desc\",\"imageUrl\":\"https://example.test/base.png\",\"category_id\":1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-050 C-050-AS1 PUT 2xx\", () => {\n    pm.expect(pm.response.code, 'HTTP 2xx').to.be.at.least(200);\n    pm.expect(pm.response.code, 'HTTP <300').to.be.below(300);\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-050-get-target",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-050 C-050-AS2 only price changed, other 4 fields unchanged\", () => {\n    const p = pm.response.json();\n    const exp = {\"name\":\"Target Baseline\",\"price\":275000,\"description\":\"Baseline desc\",\"imageUrl\":\"https://example.test/base.png\",\"category_id\":1};\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "C-050-get-control",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Student-Id",
+                "value": "{{studentId}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/products/{{controlId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "\n  pm.test(\"C-050 C-050-AS3 control unchanged\", () => {\n    const p = pm.response.json();\n    const exp = JSON.parse(pm.environment.get(\"baselineControl\"));\n    pm.expect(p.name, 'name').to.eql(exp.name);\n    pm.expect(Number(p.price), 'numeric price').to.eql(Number(exp.price));\n    pm.expect(p.description, 'description').to.eql(exp.description);\n    pm.expect(p.imageUrl, 'imageUrl').to.eql(exp.imageUrl);\n    pm.expect(Number(p.category_id), 'category_id').to.eql(Number(exp.category_id));\n  });\n"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
