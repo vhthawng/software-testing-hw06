@@ -1,6 +1,6 @@
 {
   "current_phase": "3",
-  "phase_status": "API_B_AUDIT_EXTENSION_RECORDED",
+  "phase_status": "API_B_EXECUTED_CONTINUING_API_C",
   "student": {
     "name": "Võ Hữu Thắng",
     "student_id": "23120355",
@@ -64,7 +64,7 @@
     "dependencies_installed": true,
     "sut_seeded_or_reset": true,
     "test_cases_generated": 88,
-    "test_cases_executed": 48,
+    "test_cases_executed": 100,
     "ci_runs": 3,
     "original_sut_seeded_or_reset": false,
     "runtime_only": true
@@ -73,7 +73,7 @@
     "0": "COMMITTED_ON_ORIGIN",
     "1": "COMPLETED",
     "2": "COMPLETED",
-    "3": "API_B_AUDIT_EXTENSION_RECORDED",
+    "3": "API_B_EXECUTED_CONTINUING_API_C",
     "4": "NOT_STARTED",
     "5": "NOT_STARTED",
     "final_submission": "NOT_STARTED"
@@ -201,7 +201,7 @@
       "bug_report": "docs/API-A-EXECUTION-REPORT.md"
     },
     "API-B": {
-      "status": "AUDIT_EXTENSION_RECORDED",
+      "status": "EXECUTED_AND_BUGS_REPORTED",
       "analysis": "DONE",
       "generation": "DONE",
       "ai_cases": 46,
@@ -218,9 +218,27 @@
       },
       "human_extension": "DONE_6_HUMAN_CASES",
       "execution_eligible_without_reaudit": 24,
-      "execution": "NOT_STARTED",
-      "commits": "NOT_COMMITTED",
-      "handover": "docs/phase-03-api-b-handover.md"
+      "execution": "DONE_52_CASES",
+      "commits": "PUSHED_DESIGN_READY_FOR_EXECUTION_COMMIT",
+      "handover": "docs/phase-03-api-b-handover.md",
+      "execution_run_id": "1796764056746-6168fe43",
+      "execution_counts": {
+        "Pass": 16,
+        "Fail": 23,
+        "Inconclusive": 13,
+        "Blocked": 0
+      },
+      "bugs": "SEVEN_REPRODUCED_GROUPS_WITH_GITHUB_ISSUES",
+      "bug_issues": [
+        "https://github.com/vhthawng/software-testing-hw06/issues/3",
+        "https://github.com/vhthawng/software-testing-hw06/issues/4",
+        "https://github.com/vhthawng/software-testing-hw06/issues/5",
+        "https://github.com/vhthawng/software-testing-hw06/issues/6",
+        "https://github.com/vhthawng/software-testing-hw06/issues/7",
+        "https://github.com/vhthawng/software-testing-hw06/issues/8",
+        "https://github.com/vhthawng/software-testing-hw06/issues/9"
+      ],
+      "bug_report": "docs/API-B-EXECUTION-REPORT.md"
     },
     "API-C": {
       "status": "NOT_STARTED"

@@ -4,7 +4,7 @@ Sinh viên: **Võ Hữu Thắng — 23120355**. Lớp/khóa và deadline: sinh v
 
 ## Trạng thái thực hiện
 
-**Giai đoạn 3 — API-A đã chạy 48 case: 19 Pass, 14 Fail, 15 Inconclusive, 0 Blocked; hai nhóm bug đã tái hiện.** Hai CI mẫu đã có run xanh/đỏ thật, API-B/C chưa thực thi.
+**Giai đoạn 3 — API-A đã chạy 48 case (19 Pass, 14 Fail, 15 Inconclusive, 0 Blocked; 2 nhóm bug #1–#2); API-B đã chạy 52 case (16 Pass, 23 Fail, 13 Inconclusive, 0 Blocked; 7 nhóm bug #3–#9).** Hai CI mẫu đã có run xanh/đỏ thật; API-C chưa bắt đầu.
 
 | Pool | Tính năng | API mục tiêu |
 |---|---|---|
@@ -16,6 +16,8 @@ Sinh viên đã xác nhận bộ ba không trùng nhóm. Báo cáo HW02 chỉ đ
 
 ## Tài liệu điều hướng
 
+- [API-B: kết quả thực thi & 7 nhóm bug](docs/API-B-EXECUTION-REPORT.md).
+- [API-B: bàn giao sau Human Audit & Extension](docs/phase-03-api-b-handover.md).
 - [API-A: kết quả thực thi](docs/API-A-EXECUTION-REPORT.md).
 - [CI: hai run mẫu thật](docs/CI-REPORT.md).
 - [API-A: bàn giao và review 42 case](docs/phase-03-api-a-handover.md).
@@ -43,12 +45,12 @@ Giữ nguyên SUT. CI tăng dần: commit đầu có hai case thật đang pass;
 | Chỉ số | Hiện tại |
 |---|---|
 | API mục tiêu đã chọn | 3 |
-| Test case AI đã sinh cho HW06 | 42; human audit: 25 VALID / 0 INVALID / 17 INCOMPLETE |
-| Test case HUMAN tự bổ sung cho HW06 | 6 (API-A: A-043–A-048) |
-| Test case HW06 đã thực thi | 48 (API-A) |
-| Pass / Fail từ thực thi HW06 | 19 / 14; Inconclusive 15, Blocked 0 |
-| Bug HW06 đã tái hiện/xác nhận | 2 nhóm lỗi API-A ([GitHub #1](https://github.com/vhthawng/software-testing-hw06/issues/1), [GitHub #2](https://github.com/vhthawng/software-testing-hw06/issues/2)) |
-| Newman của bộ test nghiệp vụ / CI runs HW06 | API-A 48 case; 2 run CI mẫu + 1 run mở rộng 48 case API-A đã xác minh |
+| Test case AI đã sinh cho HW06 | 88 (API-A: 42 [25 VALID / 0 INVALID / 17 INCOMPLETE]; API-B: 46 [20 VALID / 0 INVALID / 26 INCOMPLETE]) |
+| Test case HUMAN tự bổ sung cho HW06 | 12 (API-A: 6 `A-043–A-048`; API-B: 6 `B-047–B-052`) |
+| Test case HW06 đã thực thi | 100 (API-A: 48; API-B: 52) |
+| Pass / Fail từ thực thi HW06 | 35 Pass / 37 Fail; Inconclusive 28, Blocked 0 (API-A: 19/14/15/0; API-B: 16/23/13/0) |
+| Bug HW06 đã tái hiện/xác nhận | 9 nhóm lỗi (API-A: 2 [#1](https://github.com/vhthawng/software-testing-hw06/issues/1), [#2](https://github.com/vhthawng/software-testing-hw06/issues/2); API-B: 7 [#3](https://github.com/vhthawng/software-testing-hw06/issues/3)–[#9](https://github.com/vhthawng/software-testing-hw06/issues/9)) |
+| Newman của bộ test nghiệp vụ / CI runs HW06 | API-A 48 case + API-B 52 case; 2 run CI mẫu + 1 run mở rộng 48 case API-A đã xác minh |
 | Newman smoke hạ tầng riêng | 1 request, 2 assertions, 0 failures; không tính vào số case bài tập |
 
 Các số 0 chỉ phản ánh chưa thực hiện, không phải hệ thống không có lỗi hoặc bài đã đạt yêu cầu. Các unit tests của audit logger không tính là test API HW06.

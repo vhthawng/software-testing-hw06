@@ -424,10 +424,129 @@ Thời gian: 2026-12-09T04:02:00+07:00; turn: `AG-T07`; artifacts: A29.
 
 <a id="ag0161"></a>
 
-## AG0161 — assistant — final_answer
+## AG0161 — assistant — commentary
 
 Thời gian: 2026-12-09T04:02:15+07:00; turn: `AG-T07`; artifacts: A29.
 
 ````text
 Đã áp dụng đầy đủ Human Audit (20 VALID / 0 INVALID / 26 INCOMPLETE), sửa 17 case AI theo đề xuất, tính lại coverage matrix và tích hợp 6 case HUMAN (`B-047`–`B-052`); `tools/validate-generator-design.mjs` đối chiếu bản trước/sau đạt **0 lỗi**. Tiếp theo sẽ đồng bộ [progress.json](file:///d:/university/software-testing/HW06/docs/progress.json) và nhật ký audit Antigravity (`A29`).
+````
+
+<a id="ag0170"></a>
+
+## AG0170 — assistant — final_answer
+
+Thời gian: 2026-12-09T04:02:45+07:00; turn: `AG-T07`; artifacts: A29.
+
+````text
+Đã áp dụng trọn vẹn **Human Audit §6.2** (46 case AI), tính lại **Coverage Matrix** trung thực và tích hợp **6 case HUMAN §6.3** (`B-047`–`B-052`) cho **API-B (`POST /api/checkout`)**:
+
+### 1. Những gì đã ghi nhận & chỉnh sửa
+- **Human Audit 46 case AI:** **20 VALID, 0 INVALID, 26 INCOMPLETE** — lưu nguyên văn tại [student-feedback.json](file:///d:/university/software-testing/HW06/api-tests/API-B/student-feedback.json) và [human-review.md](file:///d:/university/software-testing/HW06/api-tests/API-B/human-review.md). Giữ nguyên `origin = AI`, append-only `revision_history`, và **không tự nâng nhãn `INCOMPLETE` sang `VALID`**.
+- **Áp dụng đề xuất sửa trên 17 case AI:**
+  - `B-009`–`B-012`: bổ sung kiểm tra tính nhất quán đơn hàng/giỏ hàng (giữ `GAP-B-05`).
+  - `B-019`, `B-020`, `B-034`: bổ sung bất biến FR-08 (tổng tiền khớp giỏ hàng / không tạo đơn mang tổng giỏ cũ khi replay).
+  - `B-021`: thêm bước `GET /api/cart` kiểm tra giá lưu trong giỏ trước checkout.
+  - `B-026`: chuẩn bị giỏ B và xác minh cả đơn hàng lẫn giỏ hàng B không đổi.
+  - `B-029`: nâng cấp so sánh chính xác `product_id, quantity, price` của giỏ B trước/sau và thêm kiểm tra response hủy đơn trái phép (`4xx`).
+  - `B-031`: thêm bước `GET /api/cart` của B và assertion kiểm tra không rò rỉ dữ liệu B/SQL trong response.
+  - `B-039`–`B-043`: bổ sung bước `delivered → confirmed` còn thiếu ở `B-040` và siết error assertions `4xx` (loại trừ 500) + thông báo lỗi theo FR-10 cho mọi invalid transition.
+  - `B-046`: bổ sung kiểm tra từ chối xác thực theo SEC-02 bên cạnh quan sát schema `GAP-B-01`.
+  - Các gap chưa có spec (`B-013`–`B-018`, `B-032`, `B-044`, `B-045`) tiếp tục giữ mở, không tự bịa quy tắc.
+- **Tích hợp 6 case HUMAN (`B-047`–`B-052`, `origin = HUMAN`):** lưu tại [human-extension.json](file:///d:/university/software-testing/HW06/api-tests/API-B/human-extension.json) và [test-cases.md](file:///d:/university/software-testing/HW06/api-tests/API-B/test-cases.md) (đủ fixture độc lập, snapshot trước/sau và header `X-Student-Id: 23120355`; giữ rõ `GAP-B-13` cho `B-048` và `GAP-B-14` cho `B-049`).
+- **Tính lại Coverage Matrix ([coverage-matrix.md](file:///d:/university/software-testing/HW06/api-tests/API-B/coverage-matrix.md)):**
+  - Tập AI ban đầu đánh giá lại trên bộ nghĩa vụ đã bổ sung (`TR-05-ADMIN`, `shipping → pending`, `FR-07 cart merge`, `SC-COMBO-1`) chỉ đạt **42/46 (91,30%)** nghĩa vụ khả thi (không phải 100%).
+  - Sau khi tích hợp đủ **52 case** (46 AI + 6 HUMAN; `32 READY`, `20 NEEDS_CLARIFICATION`, `0 BLOCKED`): **46/46** nghĩa vụ khả thi được phủ thiết kế, **13** nghĩa vụ `UNKNOWN`; hai requirement `B-ORDER-INIT` và `B-CART-CLEAR` chuyển trung thực từ `FULL` sang `PARTIAL` do `GAP-B-13` / `GAP-B-14`.
+- **Kiểm chứng & Audit:**
+  - `tools/validate-generator-design.mjs` đối chiếu bản trước/sau đạt **0 lỗi** ([human-integration-validation.json](file:///d:/university/software-testing/HW06/api-tests/API-B/human-integration-validation.json)), đủ 37/37 file trong [manifest.json](file:///d:/university/software-testing/HW06/api-tests/API-B/manifest.json).
+  - Đã cập nhật [phase-03-api-b-handover.md](file:///d:/university/software-testing/HW06/docs/phase-03-api-b-handover.md), [progress.json](file:///d:/university/software-testing/HW06/docs/progress.json), thêm `A29` vào [AI-Audit-Report.md](file:///d:/university/software-testing/HW06/AI-Audit-Report.md) và đồng bộ [antigravity-conversation.md](file:///d:/university/software-testing/HW06/audit-evidence/antigravity-conversation.md) (tổng 29 artifact).
+
+*(Chưa gọi HTTP, chưa sửa SUT và chưa commit.)*
+
+---
+
+### 2. Bước tiếp theo theo [HW06-PLAN.md](file:///d:/university/software-testing/HW06/docs/HW06-PLAN.md)
+Bạn xác nhận để tôi thực hiện tiếp:
+1. Tách và đẩy riêng 4 mốc commit theo §12 (`API-B analysis`, `API-B generation`, `API-B human-audit`, `API-B human-extension`, kèm phần audit Antigravity), **rồi**
+2. Thực hiện chặng **Execute + Report bugs cho API-B**: dựng collection Postman v2.1 + runner cô lập cho 52 case, chạy Newman thật trên SUT gốc `85af3ba`, lưu HTML/JSON traces, phân loại bug thật và tạo GitHub Issues (kèm ảnh báo cáo Newman).
+````
+
+<a id="ag0171"></a>
+
+## AG0171 — user — chat
+
+Thời gian: 2026-12-09T04:04:10+07:00; turn: `AG-T08`; artifacts: A30, A31.
+
+````text
+thực hiện đi (chỉ tạo report, không mở web hay gì để kiểm tra đau nhé)
+````
+
+<a id="ag0180"></a>
+
+## AG0180 — assistant — commentary
+
+Thời gian: 2026-12-09T04:04:51+07:00; turn: `AG-T08`; artifacts: A30, A31.
+
+````text
+Đã commit tách 4 mốc thiết kế API-B (`analysis`, `generation`, `human-audit`, `human-extension`) và đang hoàn tất push lên `origin/main`. Tiếp theo sẽ đối chiếu cấu trúc response adapter từ backend để xây dựng collection Postman v2.1 và runner cô lập cho 52 case API-B.
+````
+
+<a id="ag0187"></a>
+
+## AG0187 — assistant — commentary
+
+Thời gian: 2026-12-09T04:05:08+07:00; turn: `AG-T08`; artifacts: A30, A31.
+
+````text
+Đã đối chiếu cấu trúc phản hồi thực tế từ backend (chỉ dùng để ánh xạ adapter GET/POST, không sửa expected result). Tiếp theo sẽ xây dựng runner cô lập [run-api-b.mjs](file:///d:/university/software-testing/HW06/tools/run-api-b.mjs) và sinh collection Postman v2.1 `postman/API-B.postman_collection.json` cho đủ 52 case API-B.
+````
+
+<a id="ag0190"></a>
+
+## AG0190 — assistant — commentary
+
+Thời gian: 2026-12-09T04:07:07+07:00; turn: `AG-T08`; artifacts: A30, A31.
+
+````text
+Đã xây dựng [run-api-b.mjs](file:///d:/university/software-testing/HW06/tools/run-api-b.mjs) (cô lập actor A/B cho từng case, header `X-Student-Id: 23120355` trên mọi request, redaction credentials, xuất Newman native HTML và JSON trace). Tiếp theo sẽ khởi động backend cô lập và chạy toàn bộ 52 case API-B trên SUT gốc `85af3ba`.
+````
+
+<a id="ag0193"></a>
+
+## AG0193 — assistant — commentary
+
+Thời gian: 2026-12-09T04:07:36+07:00; turn: `AG-T08`; artifacts: A30, A31.
+
+````text
+Đang thực thi toàn bộ 52 case API-B bằng Newman trên SUT gốc cô lập (`127.0.0.1:3000`); hệ thống sẽ tự động tổng hợp ngay khi chạy xong.
+````
+
+<a id="ag0197"></a>
+
+## AG0197 — assistant — commentary
+
+Thời gian: 2026-12-09T04:08:33+07:00; turn: `AG-T08`; artifacts: A30, A31.
+
+````text
+Đã chạy xong toàn bộ **52/52 case API-B** trên SUT gốc `85af3ba` (run `1796764056746-6168fe43`): **16 Pass, 23 Fail, 13 Inconclusive, 0 Blocked**. Kiểm tra toàn bộ 23 case Fail xác nhận 100% là lỗi thật của SUT (quy về **7 nhóm bug riêng biệt**), không có lỗi script hay fixture. Tiếp theo sẽ ghi log kiểm tương thích Postman CLI cho `B-035`, viết 7 bug report Markdown + báo cáo thực thi và tạo GitHub Issues.
+````
+
+<a id="ag0205"></a>
+
+## AG0205 — assistant — commentary
+
+Thời gian: 2026-12-09T04:10:22+07:00; turn: `AG-T08`; artifacts: A30, A31.
+
+````text
+Đang tạo 7 GitHub Issues và xuất đầy đủ báo cáo thực thi/bug cho API-B...
+````
+
+<a id="ag0207"></a>
+
+## AG0207 — assistant — final_answer
+
+Thời gian: 2026-12-09T04:10:29+07:00; turn: `AG-T08`; artifacts: A30, A31.
+
+````text
+Đã hoàn tất tạo **7 GitHub Issues (`#3`–`#9`)**, 7 báo cáo bug Markdown và [API-B-EXECUTION-REPORT.md](file:///d:/university/software-testing/HW06/docs/API-B-EXECUTION-REPORT.md). Tiếp theo sẽ cập nhật [README.md](file:///d:/university/software-testing/HW06/README.md), đồng bộ [AI-Audit-Report.md](file:///d:/university/software-testing/HW06/AI-Audit-Report.md) (`A30`, `A31`) và tách 2 commit (`API-B execution`, `API-B bugs`) đẩy lên `origin/main`.
 ````

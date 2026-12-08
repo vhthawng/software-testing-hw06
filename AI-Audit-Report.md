@@ -5,7 +5,7 @@
 # AI Audit Report — HW06 API Testing
 
 <!-- BEGIN AUDIT STATUS -->
-**Trạng thái:** 11/29 artifact có verdict; VALID: 11, INVALID: 0, INCOMPLETE: 0, chờ đánh giá: 18. Verdict là review artifact, không xác nhận đã thực thi workflow/API.
+**Trạng thái:** 11/31 artifact có verdict; VALID: 11, INVALID: 0, INCOMPLETE: 0, chờ đánh giá: 20. Verdict là review artifact, không xác nhận đã thực thi workflow/API.
 <!-- END AUDIT STATUS -->
 
 ## 1. Thông tin Sinh viên
@@ -39,7 +39,7 @@ Prompt không được viết lại cho trau chuốt. Thời gian được chuy�
 <!-- END AUDIT LIVE LOG -->
 
 <!-- BEGIN ANTIGRAVITY LIVE LOG -->
-[Nhật ký liên tục nguyên văn (Antigravity)](audit-evidence/antigravity-conversation.md): 25 message (7 từ người dùng, 18 từ AI), 7 lượt; 4 lượt chưa ánh xạ artifact. Message count không phải artifact count.
+[Nhật ký liên tục nguyên văn (Antigravity)](audit-evidence/antigravity-conversation.md): 34 message (8 từ người dùng, 26 từ AI), 8 lượt; 4 lượt chưa ánh xạ artifact. Message count không phải artifact count.
 <!-- END ANTIGRAVITY LIVE LOG -->
 
 ## 3. Bảng Audit — Một hàng cho mỗi artifact
@@ -77,6 +77,8 @@ Prompt không được viết lại cho trau chuốt. Thời gian được chuy�
 | Antigravity + 6 skills (`.agents/skills/`); [SV yêu cầu tiếp tục theo plan](audit-evidence/antigravity-conversation.md#ag0096) | A27 — [Phân tích 5 nhánh API-B](api-tests/API-B/analysis.md), [snapshot chặng phân tích](api-tests/API-B/snapshots/analysis-stage.json) và [nghĩa vụ ban đầu](api-tests/API-B/obligations-initial.json) | Chờ SV đánh giá | Áp dụng đầy đủ Domain/BVA (biên phụ thuộc 3-point cho `total_amount`), Decision Table (8 tổ hợp → rút gọn có chứng minh), State Transition (giỏ hàng FR-08 + Order State Machine 5 trạng thái FR-10), Security (`SEC-01`–`07`) và Response Schema (`GAP-B-01`). Không nhập dữ liệu từ HW02. | Giữ mở 12 spec gaps/ranh giới (không tự bịa quy tắc); tách rõ snapshot phân tích trước khi sinh test. Chưa commit. |
 | Antigravity + api-test-generator; cùng lượt thiết kế API-B | A28 — [46 test case AI API-B](api-tests/API-B/test-cases.md), [snapshot 43 case đầu](api-tests/API-B/snapshots/initial-test-cases.json), [AI self-review](api-tests/API-B/review-report.md), [validation 0 lỗi](api-tests/API-B/validation.json) và [bảng Human Audit](api-tests/API-B/human-review.md) | Chờ SV đánh giá | 28 READY, 18 NEEDS_CLARIFICATION, 0 BLOCKED; tất cả `Not Run`, `origin=AI`, `human_review.verdict=null`. Phủ 42/42 (100%) nghĩa vụ khả thi; `tools/validate-generator-design.mjs` đạt 0 lỗi (gồm đối chiếu append-only `revision_history`). | Chờ SV thực hiện Human Audit §6.2 và đề xuất ≥5 case HUMAN §6.3 trước khi thực thi API-B; chưa gọi HTTP, chưa sửa SUT. |
 | Antigravity; [SV cung cấp Human Audit + 6 case bổ sung API-B](audit-evidence/antigravity-conversation.md#ag0154) | A29 — [Áp dụng Human Audit & Extension API-B](docs/phase-03-api-b-handover.md), [52 case cập nhật](api-tests/API-B/test-cases.md), [coverage tính lại](api-tests/API-B/coverage-matrix.md), [validation 0 lỗi](api-tests/API-B/human-integration-validation.json) | Chờ SV đánh giá | Ghi nhận nguyên văn 20 VALID / 0 INVALID / 26 INCOMPLETE (giữ nhãn INCOMPLETE và `origin=AI`), sửa 17 case AI theo đề xuất, tính lại tập AI ban đầu là 42/46 (91,30%) và tích hợp 6 case HUMAN `B-047`–`B-052` (`origin=HUMAN`). | Không tự nâng nhãn INCOMPLETE sang VALID; giữ mở `GAP-B-13` (`B-048`), `GAP-B-14` (`B-049`) và các gap cũ; chưa thực thi HTTP và chưa commit. |
+| Antigravity; [SV giao đẩy mốc thiết kế và chạy thực thi API-B](audit-evidence/antigravity-conversation.md#ag0171) | A30 — [Collection Postman v2.1 API-B](postman/API-B.postman_collection.json), [runner cô lập](tools/run-api-b.mjs), [kết quả 52 case Newman (`1796764056746-6168fe43`)](evidence/api-b/runs/1796764056746-6168fe43/summary.json), [Postman CLI log](evidence/api-b/postman-cli-console.txt) | Chờ SV đánh giá | Chạy thật đủ 52 case trên SUT gốc `85af3ba`: **16 Pass, 23 Fail, 13 Inconclusive, 0 Blocked**; actor A/B riêng mỗi case, `X-Student-Id: 23120355` trên mọi request, credentials đã redact. | Giữ nguyên SUT và toàn bộ 23 case Fail thật; không mở trình duyệt theo yêu cầu SV. |
+| Antigravity; cùng lượt thực thi API-B | A31 — [Báo cáo thực thi API-B](docs/API-B-EXECUTION-REPORT.md), 7 bug report `bugs/API-B-001`–`007` và 7 GitHub Issues (`#3`–`#9`), cập nhật [progress.json](docs/progress.json) & [README](README.md) | Chờ SV đánh giá | Phân loại 23 failures vào 7 nhóm root-cause riêng biệt (không cộng dồn biến thể), trong đó 2 lỗi phát hiện trực tiếp nhờ case HUMAN `B-047`/`B-049`. | Giữ nguyên verdict audit lịch sử; không sửa expected hay SUT. |
 
 
 Phản hồi review pseudocode mới: SV nhận xét phù hợp diagram và orchestration hợp lý, yêu cầu làm rõ kiểm tra coverage targets. [Nguyên văn và nguồn](audit-evidence/phase-02-coverage-feedback.json); [bản AI sửa A19/A21](audit-evidence/phase-02-coverage-update.md). Không tự gán verdict cho A20/A21 hoặc coi SV đã xác nhận bản sửa mới.
@@ -109,12 +111,12 @@ Các verdict được lấy từ bảng artifact do SV cập nhật. [Xác nhậ
 <!-- BEGIN AUDIT SUMMARY -->
 | Chỉ số | Số lượng | Tỉ lệ |
 |---|---|---|
-| Artifact đưa vào audit | 29 | 100% danh sách |
-| Artifact đã được SV gắn verdict | 11 | 37,93% danh sách |
+| Artifact đưa vào audit | 31 | 100% danh sách |
+| Artifact đã được SV gắn verdict | 11 | 35,48% danh sách |
 | VALID | 11 | 100,00% artifact đã review |
 | INVALID | 0 | 0,00% artifact đã review |
 | INCOMPLETE | 0 | 0,00% artifact đã review |
-| Artifact chờ verdict | 18 | 62,07% danh sách |
+| Artifact chờ verdict | 20 | 64,52% danh sách |
 <!-- END AUDIT SUMMARY -->
 
 Verdict phản ánh review artifact, không quy đổi thành kết quả thực thi workflow hoặc API.

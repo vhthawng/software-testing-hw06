@@ -22,20 +22,24 @@
     ],
     "AG-T07": [
       "A29"
+    ],
+    "AG-T08": [
+      "A30",
+      "A31"
     ]
   },
   "state": {
-    "artifact_count": 29,
+    "artifact_count": 31,
     "reviewed": 11,
-    "pending": 18,
-    "message_count": 25,
-    "user_message_count": 7,
-    "assistant_message_count": 18,
-    "turn_count": 7,
+    "pending": 20,
+    "message_count": 34,
+    "user_message_count": 8,
+    "assistant_message_count": 26,
+    "turn_count": 8,
     "unmapped_turn_count": 4,
-    "report_sha256": "8bd23208112c85202a596208e8d67f6b597bac9615a1a4c772aa5915715fcf30",
-    "transcript_sha256": "768e024fd80112ff610b3bfa1996ad8536a4909f08667e8c5c1a5aae9635033c",
-    "appendix_sha256": "a58318ad0b878065ccfba32d8334c24272de8a890ea379fb27ae64513bf4f20f",
-    "last_message_utc": "2026-12-08T21:02:15Z"
+    "report_sha256": "015c25d96a1bd4554479046a55a79fc31bc1d73c12cf922858efd33b29b5dda1",
+    "transcript_sha256": "80c692e9dc0b3bc28f7b750174bb22cd1becf92d604c924b73540e09a53df00c",
+    "appendix_sha256": "f71f11a4f59310ef24175a533a6a7f1fe071d89af39ff49977c1b01cca661211",
+    "last_message_utc": "2026-12-08T21:10:29Z"
   }
 }
