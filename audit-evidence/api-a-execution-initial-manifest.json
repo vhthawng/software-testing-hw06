@@ -1,0 +1,26 @@
+[
+  {
+    "path": "tools/run-api-a.mjs",
+    "sha256": "b5bda9334e07f7619db738754aa37ce79e9d8a13bce2973f0389c843766ee2e2"
+  },
+  {
+    "path": ".github/workflows/api-tests.yml",
+    "sha256": "0f08f94b84325dc907f15637f958538f97be0cfe63bc29c257ea65e7c8f5c2ac"
+  },
+  {
+    "path": "docs/api-a-execution.md",
+    "sha256": "a9133f1487003b7b3d4d32ea76bbabd2eef2c0362a6db74428960617c6bd1ab4"
+  },
+  {
+    "path": "bugs/API-A-001-phone-validation.md",
+    "sha256": "43071930743ce4b3e33b724729c4429a43f7243be76731ee1d3ccd762225780b"
+  },
+  {
+    "path": "evidence/api-a/runs/1796749499791-b1bb8112/summary.json",
+    "sha256": "93b6e7c8d1eaa9c090fe545d87561b11cc5f1bfd074ba71565d64fd50a9e6217"
+  },
+  {
+    "path": "evidence/api-a/runs/1796749688863-ed2180f5/summary.json",
+    "sha256": "209d884028242afc101e0d99f15887a536a9a56afec879713938a4f847964dd9"
+  }
+]

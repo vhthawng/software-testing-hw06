@@ -34,7 +34,7 @@ Báo cáo ghi nhận thiết kế/tạo skills và các artifacts thực hiện 
 Prompt không được viết lại cho trau chuốt. Thời gian được chuyển từ UTC trong bản ghi sang UTC+07:00. Lý do review A05–A09 được trích từ phát biểu của sinh viên lúc 17:35:14 07/12/2026 (UTC+07:00); ý kiến chấp nhận “oke” được ghi nhận thành VALID. Các căn cứ kỹ thuật bổ sung vẫn được phân biệt với lời review của sinh viên. A01–A04 đã được SV cập nhật VALID trực tiếp và xác nhận trong [bản ghi cập nhật verdict](audit-evidence/verdict-update.json).
 
 <!-- BEGIN AUDIT LIVE LOG -->
-[Nhật ký liên tục nguyên văn](audit-evidence/live-conversation.md): 153 message (44 từ người dùng, 109 từ AI), 40 lượt; 23 lượt chưa ánh xạ artifact. Message count không phải artifact count.
+[Nhật ký liên tục nguyên văn](audit-evidence/live-conversation.md): 155 message (44 từ người dùng, 111 từ AI), 40 lượt; 23 lượt chưa ánh xạ artifact. Message count không phải artifact count.
 <!-- END AUDIT LIVE LOG -->
 
 ## 3. Bảng Audit — Một hàng cho mỗi artifact
@@ -66,6 +66,8 @@ Prompt không được viết lại cho trau chuốt. Thời gian được chuy�
 | Codex; cùng yêu cầu giai đoạn 3 | A23 — [42 case AI, initial snapshot, self-review và bảng human audit](audit-evidence/phase-03-api-a-outputs.md), [hash manifest](audit-evidence/phase-03-api-a-manifest.json) | Chờ SV đánh giá | 25 READY/16 probes/1 BLOCKED, đều Not Run; kiểm tra references/history/headers/token scan và SUT 66 file nguyên trạng. Không coi số case là full coverage. | Chờ HUMAN audit từng case theo §6.2 rồi HUMAN extension ≥5; chưa chạy API/CI hoặc tạo bug Issues, chưa làm API-B/C. |
 
 | Codex; HUMAN cung cấp audit và 6 case bổ sung | A24 — [Áp dụng review/extension API-A](audit-evidence/api-a-human-review-applied.md), [bản sửa review lần hai](audit-evidence/api-a-review-2-outputs.md), [manifest](audit-evidence/api-a-human-review-manifest.json) | Chờ SV đánh giá | Giữ 25 VALID/0 INVALID/17 INCOMPLETE cho 42 case AI; 6 HUMAN A-043–048 kèm lý do bỏ sót. A-014 ASCII prefix, A-029 fixture kiểm tra offline. | Không tự nâng verdict; A-048 conditional probe; gaps còn mở; không thực thi HTTP. Đây là nhãn từng case, không tự suy thành verdict VALID của mọi artifact. |
+
+| Codex; SV giao commit/push rồi tiếp tục công việc | A25 — [API-A execution và CI](audit-evidence/api-a-execution-initial.md) | Chờ SV đánh giá | Newman chạy thật A-003/A-004 pass, A-002 fail vì persisted phone 9 chữ số. Fixtures tách actor, pre-request MSSV, native HTML và trace redacted. | Giữ bug/SUT gốc; CI đầu chỉ 2 case; kết quả CI/full suite cập nhật theo run thật, không giả lập. |
 
 
 Phản hồi review pseudocode mới: SV nhận xét phù hợp diagram và orchestration hợp lý, yêu cầu làm rõ kiểm tra coverage targets. [Nguyên văn và nguồn](audit-evidence/phase-02-coverage-feedback.json); [bản AI sửa A19/A21](audit-evidence/phase-02-coverage-update.md). Không tự gán verdict cho A20/A21 hoặc coi SV đã xác nhận bản sửa mới.

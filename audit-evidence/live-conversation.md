@@ -3194,3 +3194,25 @@ Mình sẽ commit/push bản sửa review lần hai trước, rồi triển khai
 
 ````
 
+<a id="m002683"></a>
+
+## M002683 — assistant — commentary
+
+Thời gian: 2026-12-09T00:03:18.917000+07:00; turn: `01a25698-85b4-7591-aa33-5df2218dfe2d`; artifacts: chưa ánh xạ.
+
+````text
+Đã commit/push review lần hai ở `c6d6f08`. Mình đang dựng collection và runner cho API-A, với tài khoản riêng cho từng case để lỗi đổi role không làm nhiễu case sau. Báo cáo sẽ tách **Pass/Fail có oracle**, **Inconclusive cho phần chỉ quan sát**, và **Blocked do fixture**, đồng thời giữ nguyên verdict review của bạn.
+
+````
+
+<a id="m002713"></a>
+
+## M002713 — assistant — commentary
+
+Thời gian: 2026-12-09T00:05:31.993000+07:00; turn: `01a25698-85b4-7591-aa33-5df2218dfe2d`; artifacts: chưa ánh xạ.
+
+````text
+Ba case mẫu đã chạy thật: **A-003 và A-004 pass; A-002 fail đúng một assertion** vì hệ thống lưu số điện thoại 9 chữ số trái FR-04. Mình sẽ dùng hai case pass cho commit CI xanh, sau đó thêm A-002 cho commit CI có đúng một case fail. SUT được giữ nguyên.
+
+````
+
