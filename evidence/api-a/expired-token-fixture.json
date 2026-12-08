@@ -1,0 +1,14 @@
+{
+  "recordedAt": "2026-12-08T16:28:54.687Z",
+  "purpose": "A-029 fixture; offline verification only",
+  "signatureVerified": true,
+  "expiredVerified": true,
+  "actorMatchesUserA": true,
+  "algorithm": "HS256",
+  "exp": 1796747274,
+  "sutFileSha256": "e2263811a1690a63a7dbb4446c3fd33fb87f50d073d9f8cdfab7083a52f5e8ed",
+  "privatePath": ".local/expired-token.private.json",
+  "tokenPublished": false,
+  "httpRequests": 0,
+  "limitation": "Does not prove SUT rejects expired tokens; regenerate after fixture reset/key change."
+}

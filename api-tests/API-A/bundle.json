@@ -9800,12 +9800,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -9910,12 +9920,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -10020,12 +10040,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -10130,12 +10160,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -10240,12 +10280,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -10348,12 +10398,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -10456,12 +10516,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -10564,12 +10634,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -10672,12 +10752,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -10780,12 +10870,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -10881,12 +10981,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
-        "correction": null,
-        "source_ref": null
+        "verdict": "INCOMPLETE",
+        "reason": "Thiếu quy định về kiểu dữ liệu, null, missing và Unicode digits của phone.",
+        "correction": "Xác định validation rules và bổ sung assertions. Riêng A-014 nên giữ prefix ASCII `0` để cô lập điều kiện Unicode digits.",
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -10982,12 +11092,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
-        "correction": null,
-        "source_ref": null
+        "verdict": "INCOMPLETE",
+        "reason": "Thiếu quy định về kiểu dữ liệu, null, missing và Unicode digits của phone.",
+        "correction": "Xác định validation rules và bổ sung assertions. Riêng A-014 nên giữ prefix ASCII `0` để cô lập điều kiện Unicode digits.",
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -11081,12 +11201,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
-        "correction": null,
-        "source_ref": null
+        "verdict": "INCOMPLETE",
+        "reason": "Thiếu quy định về kiểu dữ liệu, null, missing và Unicode digits của phone.",
+        "correction": "Xác định validation rules và bổ sung assertions. Riêng A-014 nên giữ prefix ASCII `0` để cô lập điều kiện Unicode digits.",
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -11118,7 +11248,7 @@
       "data": {
         "body": {
           "name": "Võ Hữu Thắng Test A",
-          "phone": "٠٩١٢٣٤٥٦٧٨",
+          "phone": "0٩١٢٣٤٥٦٧٨",
           "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
         },
         "actor": "A",
@@ -11142,7 +11272,7 @@
           },
           "body": {
             "name": "Võ Hữu Thắng Test A",
-            "phone": "٠٩١٢٣٤٥٦٧٨",
+            "phone": "0٩١٢٣٤٥٦٧٨",
             "shipping_address": "123 Lê Lợi, Quận 1, TP.HCM"
           }
         },
@@ -11182,12 +11312,32 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
-        "correction": null,
-        "source_ref": null
+        "verdict": "INCOMPLETE",
+        "reason": "Thiếu quy định về kiểu dữ liệu, null, missing và Unicode digits của phone.",
+        "correction": "Xác định validation rules và bổ sung assertions. Riêng A-014 nên giữ prefix ASCII `0` để cô lập điều kiện Unicode digits.",
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        },
+        {
+          "version": 3,
+          "author": "AI",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "SV yêu cầu prefix ASCII 0 để cô lập Unicode digits; chưa tự đặt validation policy",
+          "changed_fields": [
+            "data",
+            "steps"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -11283,12 +11433,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
-        "correction": null,
-        "source_ref": null
+        "verdict": "INCOMPLETE",
+        "reason": "Thiếu quy định về empty, null, missing và kiểu dữ liệu của name.",
+        "correction": "Làm rõ input constraints và expected results.",
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -11384,12 +11544,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
-        "correction": null,
-        "source_ref": null
+        "verdict": "INCOMPLETE",
+        "reason": "Thiếu quy định về empty, null, missing và kiểu dữ liệu của name.",
+        "correction": "Làm rõ input constraints và expected results.",
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -11483,12 +11653,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
-        "correction": null,
-        "source_ref": null
+        "verdict": "INCOMPLETE",
+        "reason": "Thiếu quy định về empty, null, missing và kiểu dữ liệu của name.",
+        "correction": "Làm rõ input constraints và expected results.",
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -11588,12 +11768,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
-        "correction": null,
-        "source_ref": null
+        "verdict": "INCOMPLETE",
+        "reason": "Thiếu quy định về empty, null, missing và kiểu dữ liệu của name.",
+        "correction": "Làm rõ input constraints và expected results.",
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -11689,12 +11879,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
-        "correction": null,
-        "source_ref": null
+        "verdict": "INCOMPLETE",
+        "reason": "Chưa xác định giới hạn độ dài của name.",
+        "correction": "Xác định max length và áp dụng BVA.",
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -11790,12 +11990,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
-        "correction": null,
-        "source_ref": null
+        "verdict": "INCOMPLETE",
+        "reason": "Thiếu quy định về empty, null, missing của shipping_address và body rỗng.",
+        "correction": "Làm rõ required/optional fields và hành vi partial update.",
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -11891,12 +12101,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
-        "correction": null,
-        "source_ref": null
+        "verdict": "INCOMPLETE",
+        "reason": "Thiếu quy định về empty, null, missing của shipping_address và body rỗng.",
+        "correction": "Làm rõ required/optional fields và hành vi partial update.",
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -11990,12 +12210,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
-        "correction": null,
-        "source_ref": null
+        "verdict": "INCOMPLETE",
+        "reason": "Thiếu quy định về empty, null, missing của shipping_address và body rỗng.",
+        "correction": "Làm rõ required/optional fields và hành vi partial update.",
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -12083,12 +12313,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
-        "correction": null,
-        "source_ref": null
+        "verdict": "INCOMPLETE",
+        "reason": "Thiếu quy định về empty, null, missing của shipping_address và body rỗng.",
+        "correction": "Làm rõ required/optional fields và hành vi partial update.",
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -12275,10 +12515,10 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
       "revision_history": [
         {
@@ -12299,6 +12539,15 @@
           "changed_fields": [
             "steps",
             "assertions"
+          ]
+        },
+        {
+          "version": 5,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
           ]
         }
       ],
@@ -12488,10 +12737,10 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
       "revision_history": [
         {
@@ -12512,6 +12761,15 @@
           "changed_fields": [
             "steps",
             "assertions"
+          ]
+        },
+        {
+          "version": 5,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
           ]
         }
       ],
@@ -12701,10 +12959,10 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
       "revision_history": [
         {
@@ -12725,6 +12983,15 @@
           "changed_fields": [
             "steps",
             "assertions"
+          ]
+        },
+        {
+          "version": 5,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
           ]
         }
       ],
@@ -12914,10 +13181,10 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
       "revision_history": [
         {
@@ -12938,6 +13205,15 @@
           "changed_fields": [
             "steps",
             "assertions"
+          ]
+        },
+        {
+          "version": 5,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
           ]
         }
       ],
@@ -13127,10 +13403,10 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
       "revision_history": [
         {
@@ -13151,6 +13427,15 @@
           "changed_fields": [
             "steps",
             "assertions"
+          ]
+        },
+        {
+          "version": 5,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
           ]
         }
       ],
@@ -13182,7 +13467,8 @@
       "validity": "INVALID",
       "preconditions": [
         "Fixture độc lập, baseline A/B, tokens private, role=user",
-        "Nếu không đọc được field cần oracle thì BLOCKED phần đó; không pass giả"
+        "Nếu không đọc được field cần oracle thì BLOCKED phần đó; không pass giả",
+        "Chạy node tools/prepare-expired-token.mjs; nạp token từ .local/expired-token.private.json; regenerate sau reset instance/key. Chữ ký và expiry kiểm tra offline, chưa chứng minh API reject."
       ],
       "data": {
         "body": {
@@ -13248,20 +13534,42 @@
       "cleanup": [
         "Restore basic profile; nếu role/cross-user bị đổi, reset runtime cô lập trước case kế tiếp"
       ],
-      "readiness": "BLOCKED",
+      "readiness": "READY",
       "gap_ids": [
         "G-JWT"
       ],
-      "ai_review_status": "NEEDS_CLARIFICATION",
-      "review_finding_ids": [],
+      "ai_review_status": "AI_REVIEW_PASSED",
+      "review_finding_ids": [
+        "HF-029-FIXTURE-PREPARED"
+      ],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
-        "correction": null,
-        "source_ref": null
+        "verdict": "INCOMPLETE",
+        "reason": "Thiếu fixture JWT hết hạn có chữ ký hợp lệ.",
+        "correction": "Chuẩn bị expired token.",
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        },
+        {
+          "version": 3,
+          "author": "AI",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Đã tạo fixture expired đúng chữ ký; giữ verdict INCOMPLETE của SV vì bản sửa chưa được SV đánh giá lại",
+          "changed_fields": [
+            "readiness",
+            "preconditions"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -13478,10 +13786,10 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
       "revision_history": [
         {
@@ -13511,6 +13819,15 @@
           "changed_fields": [
             "steps",
             "assertions"
+          ]
+        },
+        {
+          "version": 5,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
           ]
         }
       ],
@@ -13730,10 +14047,10 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
       "revision_history": [
         {
@@ -13763,6 +14080,15 @@
           "changed_fields": [
             "steps",
             "assertions"
+          ]
+        },
+        {
+          "version": 5,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
           ]
         }
       ],
@@ -13982,10 +14308,10 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
       "revision_history": [
         {
@@ -14015,6 +14341,15 @@
           "changed_fields": [
             "steps",
             "assertions"
+          ]
+        },
+        {
+          "version": 5,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
           ]
         }
       ],
@@ -14204,10 +14539,10 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
       "revision_history": [
         {
@@ -14228,6 +14563,15 @@
           "changed_fields": [
             "steps",
             "assertions"
+          ]
+        },
+        {
+          "version": 5,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
           ]
         }
       ],
@@ -14417,10 +14761,10 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
       "revision_history": [
         {
@@ -14441,6 +14785,15 @@
           "changed_fields": [
             "steps",
             "assertions"
+          ]
+        },
+        {
+          "version": 5,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
           ]
         }
       ],
@@ -14628,10 +14981,10 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
       "revision_history": [
         {
@@ -14652,6 +15005,15 @@
           "changed_fields": [
             "steps",
             "assertions"
+          ]
+        },
+        {
+          "version": 5,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
           ]
         }
       ],
@@ -14841,10 +15203,10 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
       "revision_history": [
         {
@@ -14865,6 +15227,15 @@
           "changed_fields": [
             "steps",
             "assertions"
+          ]
+        },
+        {
+          "version": 5,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
           ]
         }
       ],
@@ -15054,10 +15425,10 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
       "revision_history": [
         {
@@ -15078,6 +15449,15 @@
           "changed_fields": [
             "steps",
             "assertions"
+          ]
+        },
+        {
+          "version": 5,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
           ]
         }
       ],
@@ -15178,12 +15558,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
-        "correction": null,
-        "source_ref": null
+        "verdict": "INCOMPLETE",
+        "reason": "Chưa xác định API có cho phép cập nhật email không.",
+        "correction": "Xác nhận business rule và bổ sung assertion.",
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -15325,12 +15715,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -15472,10 +15872,10 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
+        "verdict": "VALID",
+        "reason": "Các test case này có dữ liệu, mục tiêu và assertions phù hợp với requirements. Không cần chỉnh sửa đáng kể.",
         "correction": null,
-        "source_ref": null
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
       "revision_history": [
         {
@@ -15486,6 +15886,15 @@
           "changed_fields": [
             "steps",
             "assertions"
+          ]
+        },
+        {
+          "version": 3,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
           ]
         }
       ],
@@ -15584,12 +15993,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
-        "correction": null,
-        "source_ref": null
+        "verdict": "INCOMPLETE",
+        "reason": "Thiếu success/error response schema và expected HTTP status.",
+        "correction": "Bổ sung contract và schema assertions.",
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
@@ -15686,12 +16105,22 @@
       "review_finding_ids": [],
       "origin": "AI",
       "human_review": {
-        "verdict": null,
-        "reason": null,
-        "correction": null,
-        "source_ref": null
+        "verdict": "INCOMPLETE",
+        "reason": "Thiếu success/error response schema và expected HTTP status.",
+        "correction": "Bổ sung contract và schema assertions.",
+        "source_ref": "audit-evidence/live-conversation.md#m002360"
       },
-      "revision_history": [],
+      "revision_history": [
+        {
+          "version": 2,
+          "author": "HUMAN",
+          "source_ref": "audit-evidence/live-conversation.md#m002360",
+          "reason": "Ghi human verdict/lý do nguyên ý SV; không thay origin AI",
+          "changed_fields": [
+            "human_review"
+          ]
+        }
+      ],
       "actual": null,
       "execution_status": "Not Run",
       "evidence": [],
