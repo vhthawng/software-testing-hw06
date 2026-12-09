@@ -7,8 +7,7 @@
 |---|---|
 | **Họ và tên sinh viên** | Võ Hữu Thắng |
 | **MSSV** | `23120355` |
-| **Lớp / Khóa** | `[SV bổ sung trước khi nộp]` |
-| **Deadline Moodle** | `[SV bổ sung trước khi nộp]` |
+| **Lớp / Khóa** | Kiểm thử phần mềm - CQ2023/3 |
 | **Repository công khai** | https://github.com/vhthawng/software-testing-hw06 |
 | **SUT Baseline** | `eshop-sut` commit `85af3ba875c88283615e22cb108f13e2fccaf0e9` (**giữ nguyên 100%, không chỉnh sửa mã nguồn**) |
 | **Công cụ kiểm thử** | Postman CLI, Newman `6.2.3`, `newman-reporter-htmlextra` `1.23.1`, Node.js `v24.20.0`, GitHub Actions |

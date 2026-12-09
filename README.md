@@ -1,6 +1,6 @@
 # HW06 — API Testing
 
-Sinh viên: **Võ Hữu Thắng — 23120355**. Lớp/khóa và deadline: sinh viên sẽ bổ sung sau.
+Sinh viên: **Võ Hữu Thắng — 23120355**. Lớp: **Kiểm thử phần mềm - CQ2023/3**.
 
 ## Trạng thái thực hiện
 

@@ -8,7 +8,7 @@ Nguồn: [2026.HW06.API Testing_En.pdf](../2026.HW06.API%20Testing_En.pdf), đ�
 
 | ID | Yêu cầu / căn cứ đề | Giai đoạn / người thực hiện | Artifact hoặc bằng chứng nghiệm thu | Trạng thái hiện tại |
 |---|---|---|---|---|
-| HW06-01 | Bài cá nhân; hạn Moodle; không nộp trễ — §1, §17 | 0, cuối bài — HUMAN | Danh tính, deadline SV cung cấp, xác nhận nộp | Đã có tên/MSSV (`23120355`); lớp/deadline chờ SV điền trước khi nộp |
+| HW06-01 | Bài cá nhân; hạn Moodle; không nộp trễ — §1, §17 | 0, cuối bài — HUMAN | Võ Hữu Thắng (`23120355`), lớp `Kiểm thử phần mềm - CQ2023/3` | **Đạt** |
 | HW06-02 | Chọn 3 API, một từ A/B/C; không dùng D — §5 | 0 — AI đối chiếu, HUMAN chốt | `PUT /api/users/me`; `POST /api/checkout`; `PUT /api/products/:id` | **Đạt** |
 | HW06-03 | Bộ ba không trùng hoàn toàn với thành viên nhóm — §5 | 0 — HUMAN | Xác nhận của SV | **Đạt** (SV đã xác nhận) |
 | HW06-04 | Đọc bài giảng API Testing trước thiết kế — §6 | 0/2 — HUMAN | Xác nhận đọc và nguồn bài giảng | **Đạt** (xác nhận ngày 07/12/2026) |

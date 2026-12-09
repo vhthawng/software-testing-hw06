@@ -14,15 +14,15 @@
 |---|---|
 | Họ tên sinh viên (in hoa) | VÕ HỮU THẮNG |
 | MSSV | 23120355 |
-| Lớp / Khoá | SV sẽ bổ sung sau |
+| Lớp / Khoá | Kiểm thử phần mềm - CQ2023/3 |
 | Mã bài tập | HW06 — API Testing |
-| Ngày thực hiện các tương tác trong phạm vi | 07/12/2026, Asia/Bangkok |
+| Ngày thực hiện các tương tác trong phạm vi | 07/12/2026 – 09/12/2026, Asia/Bangkok |
 | Công cụ AI đã dùng | Codex (Giai đoạn 0 → API-A); Antigravity (chốt API-A Issue #2 trở đi) |
 | Có sử dụng AI | Có |
 
 ## 2. Phạm vi và cách đọc bằng chứng
 
-Báo cáo ghi nhận thiết kế/tạo skills và các artifacts thực hiện HW06 theo từng giai đoạn. Hiện đã có hồ sơ Giai đoạn 0–1 và thiết kế/kiểm chứng generator bằng fixture độc lập ở Giai đoạn 2; chưa có bộ test hoặc kết quả thực thi cho ba API chính. Nhật ký là trích chọn theo phạm vi đã cấu hình, không phải toàn bộ lịch sử chat. Diagram ban đầu do sinh viên cung cấp; các đề xuất Mermaid sau đó có nguồn là AI. Không đưa các trao đổi biên soạn báo cáo vào chuỗi tương tác thiết kế skill.
+Báo cáo ghi nhận thiết kế/tạo skills và toàn bộ các artifacts thực hiện HW06 từ Giai đoạn 0 đến Giai đoạn 5 (gồm thiết kế/kiểm chứng generator, phân tích–sinh test–audit–mở rộng–thực thi–báo cáo bug cho cả ba API-A/B/C và full regression suite 151 cases). Nhật ký là trích chọn theo phạm vi đã cấu hình, không phải toàn bộ lịch sử chat. Diagram ban đầu do sinh viên cung cấp; các đề xuất Mermaid sau đó có nguồn là AI. Không đưa các trao đổi biên soạn báo cáo vào chuỗi tương tác thiết kế skill.
 
 - [Phụ lục A: prompt và output final nguyên văn](audit-evidence/conversation.md).
 - [Phụ lục B: nội dung nguyên văn 12 file skill/references](audit-evidence/skill-outputs.md).
@@ -89,7 +89,7 @@ Prompt không được viết lại cho trau chuốt. Thời gian được chuy�
 | Antigravity; SV yêu cầu soạn nháp AI Critique từ review thực tế | A41 — [AI Critique (279 từ)](AI-Critique.md) và bản PDF `AI-Critique.pdf` | **VALID** | Tổng hợp đúng các lỗi/thiếu sót AI đã được SV chỉ ra trong Human Audit & Extension của API-A/B/C và Giai đoạn 2; kiểm tra độ dài đạt đúng 279 từ (trong khung 200–300 từ §10). | SV đã review, đồng ý nội dung và chốt bỏ phần note/bảng căn cứ phụ. |
 
 
-Phản hồi review pseudocode mới: SV nhận xét phù hợp diagram và orchestration hợp lý, yêu cầu làm rõ kiểm tra coverage targets. [Nguyên văn và nguồn](audit-evidence/phase-02-coverage-feedback.json); [bản AI sửa A19/A21](audit-evidence/phase-02-coverage-update.md). Không tự gán verdict cho A20/A21 hoặc coi SV đã xác nhận bản sửa mới.
+Phản hồi review pseudocode ở Giai đoạn 2: SV nhận xét phù hợp diagram và orchestration hợp lý, yêu cầu làm rõ kiểm tra coverage targets ([nguyên văn và nguồn](audit-evidence/phase-02-coverage-feedback.json); [bản AI sửa A19/A21](audit-evidence/phase-02-coverage-update.md)). Toàn bộ verdict bảng trên đã được SV chốt đầy đủ (41/41).
 
 ### 3.1. Phân biệt quyết định của SV và thay đổi do AI thực hiện
 
@@ -103,8 +103,8 @@ Phản hồi review pseudocode mới: SV nhận xét phù hợp diagram và orch
 | Kiểm tra validator/liên kết | AI thực hiện | Có tool output thật |
 | Review nội dung năm skill bởi SV | [Phụ lục D](audit-evidence/student-review.md), review có lý do cho từng skill | VALID cho A05–A09; chấp nhận không yêu cầu sửa |
 | Cập nhật verdict A01–A04 bởi SV | [Xác nhận cập nhật trực tiếp](audit-evidence/verdict-update.json) | VALID; cả 9 artifact hiện có verdict |
-| Chạy workflow bởi SV | Chưa có kết quả thực thi được cung cấp | Chưa ghi nhận |
-| Chạy workflow generation/export đầy đủ | Lượt thử độc lập chưa hoàn tất | Chưa kiểm chứng |
+| Chạy workflow và thực thi 3 API | Full suite 151 cases (`1796766658278-faa9150c`), CI run `48170414535` và video demo YouTube | Đã hoàn tất (44 Pass, 65 Fail, 42 Inconclusive, 0 Blocked) |
+| Chạy workflow generation/export đầy đủ | Áp dụng đầy đủ cho API-A (48), API-B (52), API-C (51); `validate-generator-design.mjs` đạt 0 lỗi | Đã hoàn tất và xác minh trên cả 3 API |
 
 ### 3.2. Quyết định sau review và cách ghi bản sửa
 
@@ -145,7 +145,7 @@ _"Bộ test case, collection Postman/Newman, kịch bản CI và báo cáo của
 |---|---|
 | Họ tên sinh viên (in hoa) | VÕ HỮU THẮNG |
 | MSSV | 23120355 |
-| Lớp / Khoá | SV sẽ bổ sung sau |
+| Lớp / Khoá | Kiểm thử phần mềm - CQ2023/3 |
 | Môn học | CS423 / CSC13003 – Kiểm chứng Phần mềm |
 | Giảng viên | Lâm Quang Vũ |
 | Ngày ký | 12/9/2026 |

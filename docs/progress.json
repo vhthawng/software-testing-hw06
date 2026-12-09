@@ -4,12 +4,9 @@
   "student": {
     "name": "Võ Hữu Thắng",
     "student_id": "23120355",
-    "class_or_cohort": null,
+    "class_or_cohort": "Kiểm thử phần mềm - CQ2023/3",
     "deadline_moodle": null,
-    "deferred_by_student": [
-      "class_or_cohort",
-      "deadline_moodle"
-    ]
+    "deferred_by_student": []
   },
   "api_selection": {
     "status": "CONFIRMED",

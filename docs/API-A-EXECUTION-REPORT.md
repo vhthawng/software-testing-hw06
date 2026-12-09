@@ -23,6 +23,6 @@ Target `PUT /api/users/me`; 42 AI + 6 HUMAN. Source SUT giữ nguyên `85af3ba`.
 
 Collection v2.1, environment variables, pre-request header script, response assertions, sequence order, fixture isolation, fresh token extraction, Newman native HTML và actual JSON traces đã dùng. [Postman CLI thực thi A-003](../evidence/api-a/postman-cli-console.txt): 6 requests, 3 assertions pass, pre-request log có MSSV trên mỗi request. Đây là compatibility rerun riêng, không cộng thêm case vào 48.
 
-Password/token/key đã redacted trong public reports; actor data tổng hợp và raw status/body còn lại được giữ. Native HTML được renderer Newman tạo thật; screenshots là browser capture của report/CI thật, không screenshot Postman UI giả. Ảnh UI console gốc theo §11 vẫn cần thu riêng trước khi hoàn thiện bộ nộp; text logs không được tự nhận là ảnh đó.
+Password/token/key đã redacted trong public reports; actor data tổng hợp và raw status/body còn lại được giữ. Native HTML được renderer Newman tạo thật; ảnh UI Postman Desktop Console gốc hiển thị `X-Student-Id: 23120355` theo §11 đã được thu tại [postman-console-x-student-id.png](../evidence/postman-console-x-student-id.png).
 
-Hai mốc CI: [CI report](CI-REPORT.md). Các gap schema/input policy tiếp tục giữ, không suy observed response thành contract đúng. Chưa thực thi API-B/C.
+Hai mốc CI: [CI report](CI-REPORT.md). Các gap schema/input policy tiếp tục giữ, không suy observed response thành contract đúng. API-B và API-C được hoàn thiện ở các chặng tiếp theo và hợp nhất trong full regression suite 151 cases.

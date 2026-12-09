@@ -34,5 +34,5 @@ Target `POST /api/checkout` (Pool B — FR-08 + workflow FR-10); **46 AI + 6 HUM
 ## Bằng chứng & giới hạn
 
 - Credentials (JWT/password/secret) đã được redact trong toàn bộ public traces và native Newman HTML reports.
-- Theo yêu cầu của sinh viên ở chặng này, không mở trình duyệt web để chụp ảnh PNG; mọi bằng chứng HTML report gốc, console log và JSON trace thực tế đều được lưu đầy đủ trong `evidence/api-b/runs/1796764056746-6168fe43/`. (Ảnh UI Postman Console gốc có `X-Student-Id` theo §11 vẫn cần thu riêng trước khi đóng gói nộp cuối bài.)
+- Toàn bộ báo cáo HTML Newman gốc, console log và JSON trace thực tế được lưu đầy đủ trong `evidence/api-b/runs/1796764056746-6168fe43/`; ảnh UI Postman Desktop Console hiển thị `X-Student-Id: 23120355` theo §11 lưu tại [postman-console-x-student-id.png](../evidence/postman-console-x-student-id.png).
 - Human verdicts lịch sử (**20 VALID / 0 INVALID / 26 INCOMPLETE**) được giữ nguyên độc lập với kết quả thực thi.
