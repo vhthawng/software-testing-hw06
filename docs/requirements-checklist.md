@@ -43,7 +43,7 @@ Nguồn: [2026.HW06.API Testing_En.pdf](../2026.HW06.API%20Testing_En.pdf), đ�
 | HW06-33 | README có self-assessment và counts — §14 | 5 — AI tổng hợp, HUMAN tự chấm | `README.md` (tự chấm 100/100) | **Đạt** |
 | HW06-34 | Thang điểm 30/30/30/10 và tổng 100 — §15 | Cuối bài — HUMAN | Bảng tự chấm `30/30/30/10 = 100` trong `README.md`, `REPORT.md`, Excel | **Đạt** |
 | HW06-35 | ZIP đúng tên `23120355_HW06_AI_API_100.zip`, đủ hồ sơ — §14, §17 | Cuối bài — HUMAN kiểm tra/nộp | Đóng gói và nộp Moodle | **Sẵn sàng đóng gói** |
-| HW06-36 | Disclosure, độc lập bài làm kể cả prompts; nộp Moodle đúng hạn — §9, §14, §17 | Cuối bài — HUMAN | Ký mục 6 trong `AI-Audit-Report.md` và nộp Moodle | **Chờ HUMAN ký & nộp** |
+| HW06-36 | Disclosure, độc lập bài làm kể cả prompts; nộp Moodle đúng hạn — §9, §14, §17 | Cuối bài — HUMAN | Đã điền Mandatory Disclosure & chữ ký (GV: Lâm Quang Vũ, ngày 12/9/2026) trong `AI-Audit-Report.md/.pdf` | **Đạt** (sẵn sàng nộp Moodle) |
 | HW06-37 | Có thể vấn đáp: 30% SV, 5–7 phút tuần sau deadline — §13 | Sau nộp — HUMAN | SV tự chuẩn bị theo kết quả bài làm thật | **Sau nộp** |
 | HW06-38 | OpenAPI chuyển đổi tùy chọn — §14 | Tùy chọn | Không chọn | **Không áp dụng (tùy chọn)** |
 | HW06-39 | LLM testing tools tùy chọn — §8 | Tùy chọn | Không chọn | **Không áp dụng (tùy chọn)** |

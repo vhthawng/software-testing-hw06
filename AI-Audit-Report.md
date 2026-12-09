@@ -133,17 +133,11 @@ Kết quả kỹ thuật đã có: năm skill qua validator, 12 file Markdown đ
 
 ## 5. Kết luận — Khi nào nên / không nên dùng AI?
 
-**Đoạn dự thảo do AI viết, SV cần review trước khi sử dụng:**
-
-Trong quá trình thiết kế bộ skill, AI hỗ trợ chuyển yêu cầu thành các bước phân tích, contract dữ liệu và tài liệu hướng dẫn. Tuy nhiên, đề xuất ban đầu đưa human checkpoint vào luồng chưa phù hợp với cách vận hành mong muốn; sinh viên đã phản biện để điều chỉnh. Việc kiểm tra skill Domain cũng giúp tận dụng cấu trúc có sẵn. AI phù hợp để hỗ trợ phân tích và soạn thảo khi có tiêu chí rõ, nhưng kết quả cần được đối chiếu với tài liệu phương pháp và thử trên API cụ thể. Validator và kiểm tra liên kết chỉ xác nhận một phần chất lượng, chưa thay thế review nội dung hoặc kiểm thử end-to-end.
+Trong HW06, AI phát huy hiệu quả rõ nhất ở các việc có cấu trúc rõ như phân tích đặc tả theo 5 kỹ thuật, tạo khung 132 test case ban đầu, xây dựng collection Newman, cấu hình CI và bảng truy vết. Tuy nhiên, AI bộc lộ giới hạn lặp lại: dễ tự báo phủ cao khi assertion còn lỏng, né tránh quyết định trước khoảng trống đặc tả, và bỏ sót các kịch bản đa điều kiện, đồng thời hoặc vòng đời liên endpoint (`B-047`, `B-049`, `C-044`, `C-048`). Do đó, nên dùng AI như trợ lý triển khai từng bước theo contract rõ ràng, nhưng không giao quyền kết luận chất lượng; con người phải kiểm toán từng assertion, giữ minh bạch `INCOMPLETE`/`Inconclusive` và tự bổ sung các ca kiểm thử biên quan trọng.
 
 ## 6. Mandatory Disclosure
 
-**Mẫu nguyên văn từ biểu mẫu; SV điền và xác nhận sau khi review, chưa coi là cam kết đã ký:**
-
-_"[Test case / script / dataset / báo cáo] này được sinh phiên bản đầu bởi [tên công cụ AI]; tôi đã rà soát và chỉnh sửa [phần X], bổ sung [edge case Y, Z]; [phần W] do tôi tự viết. AI Audit Report chi tiết đính kèm ở Phụ lục A. Tôi cam đoan không dùng AI để sinh bất kỳ artifact nào thuộc danh mục bị cấm."_
-
-Thông tin có thể đối chiếu để điền: năm skill được tạo bằng Codex, đã được SV review nội dung và chấp nhận nguyên trạng theo Phụ lục D; diagram ban đầu và các quyết định P02/P03/P04/P05 do SV cung cấp; thay đổi file và kiểm tra kỹ thuật đã ghi nhận do AI thực hiện. Báo cáo audit này cũng được AI hỗ trợ tổng hợp.
+_"Bộ test case, collection Postman/Newman, kịch bản CI và báo cáo của bài tập HW06 này được sinh phiên bản đầu bởi Codex (Giai đoạn 0 đến API-A) và Antigravity (từ hoàn thiện API-A đến Giai đoạn 5); tôi đã rà soát, gắn verdict toàn bộ 132 test case AI (72 VALID, 0 INVALID, 60 INCOMPLETE) cùng 41/41 artifact trong bảng audit và chỉnh sửa assertions cho các ca bảo mật, trạng thái, nhất quán kiểu dữ liệu; tôi tự bổ sung 18 test case mới (`A-043`–`A-048`, `B-047`–`B-052`, `C-045`–`C-050`) về phân quyền, tổ hợp đa điều kiện, concurrency và vòng đời dữ liệu; sơ đồ kiến trúc generator (`test-diagram.excalidraw`/`test-diagram.png`), các quyết định thiết kế, đánh giá Human Audit, ảnh chụp Postman Console (`X-Student-Id: 23120355`), video demo YouTube và phần tự đánh giá 100 điểm do tôi trực tiếp thực hiện. AI Audit Report chi tiết đính kèm ở Phụ lục A cùng nhật ký nguyên văn. Tôi cam đoan không dùng AI để sinh bất kỳ artifact nào thuộc danh mục bị cấm."_
 
 ## Chữ ký
 
@@ -153,9 +147,9 @@ Thông tin có thể đối chiếu để điền: năm skill được tạo b�
 | MSSV | 23120355 |
 | Lớp / Khoá | SV sẽ bổ sung sau |
 | Môn học | CS423 / CSC13003 – Kiểm chứng Phần mềm |
-| Giảng viên | Chưa cung cấp |
-| Ngày ký | Chưa ký |
-| Chữ ký | Chưa ký |
+| Giảng viên | Lâm Quang Vũ |
+| Ngày ký | 12/9/2026 |
+| Chữ ký | Võ Hữu Thắng |
 
 ## Tham khảo và nguồn đối chiếu
 
