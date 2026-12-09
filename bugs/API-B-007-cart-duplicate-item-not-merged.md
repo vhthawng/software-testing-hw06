@@ -21,3 +21,7 @@ Actual: `GET /api/cart` trả về `2` dòng trùng lặp cho cùng `id: P1.id`,
 - Related failed cases: `B-047` (nhóm cùng root cause, không cộng dồn số bug).
 
 GitHub Issue: https://github.com/vhthawng/software-testing-hw06/issues/9
+
+## Screenshot bằng chứng (Newman Failed Tests)
+
+![Actual B-047 Newman Failed Tests report](../evidence/api-b/runs/1796764056746-6168fe43/B-047-report.png)

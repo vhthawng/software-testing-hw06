@@ -20,3 +20,7 @@ Actual: `PUT /api/products/:id` trả HTTP 200 `{"message":"Product updated"}` v
 - Related failed cases: `C-029, C-030, C-031, C-032, C-033, C-034, C-043, C-049`.
 
 GitHub Issue: https://github.com/vhthawng/software-testing-hw06/issues/10
+
+## Screenshot bằng chứng (Newman Failed Tests)
+
+![Actual C-029 Newman Failed Tests report](../evidence/api-c/runs/1796765725143-60ee21fb/C-029-report.png)

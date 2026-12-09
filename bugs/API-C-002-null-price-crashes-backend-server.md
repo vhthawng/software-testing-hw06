@@ -20,3 +20,7 @@ Actual: `PUT` trả HTTP 200 và lưu `price = NULL` vào SQLite. Khi gọi `GET
 - Related failed cases: `C-016, C-017, C-047`.
 
 GitHub Issue: https://github.com/vhthawng/software-testing-hw06/issues/11
+
+## Screenshot bằng chứng (Newman Failed Tests)
+
+![Actual C-016 Newman Failed Tests report](../evidence/api-c/runs/1796765725143-60ee21fb/C-016-report.png)

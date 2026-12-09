@@ -20,3 +20,7 @@ Actual: `PUT /api/orders/:id/cancel` trả HTTP 200 `{"message":"Order canceled 
 - Related failed cases: `B-039` (nhóm cùng root cause, không cộng dồn số bug).
 
 GitHub Issue: https://github.com/vhthawng/software-testing-hw06/issues/7
+
+## Screenshot bằng chứng (Newman Failed Tests)
+
+![Actual B-039 Newman Failed Tests report](../evidence/api-b/runs/1796764056746-6168fe43/B-039-report.png)

@@ -21,3 +21,7 @@ Actual: `POST /api/checkout` trả HTTP 200 và tạo đơn thành công, nhưng
 - Related failed cases: `B-001, B-002, B-003, B-033, B-047, B-049` (nhóm cùng root cause, không cộng dồn số bug).
 
 GitHub Issue: https://github.com/vhthawng/software-testing-hw06/issues/4
+
+## Screenshot bằng chứng (Newman Failed Tests)
+
+![Actual B-001 Newman Failed Tests report](../evidence/api-b/runs/1796764056746-6168fe43/B-001-report.png)

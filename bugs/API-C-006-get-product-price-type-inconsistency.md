@@ -20,3 +20,7 @@ Actual: Sản phẩm ID lẻ trả `"price": 150000` (`number`), trong khi sản
 - Related failed cases: `C-044`.
 
 GitHub Issue: https://github.com/vhthawng/software-testing-hw06/issues/15
+
+## Screenshot bằng chứng (Newman Failed Tests)
+
+![Actual C-044 Newman Failed Tests report](../evidence/api-c/runs/1796765725143-60ee21fb/C-044-report.png)

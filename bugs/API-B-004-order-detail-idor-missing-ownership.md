@@ -20,3 +20,7 @@ Actual: `GET /api/orders/{orderA.id}` trả HTTP 200 kèm toàn bộ thông tin 
 - Related failed cases: `B-029` (nhóm cùng root cause, không cộng dồn số bug).
 
 GitHub Issue: https://github.com/vhthawng/software-testing-hw06/issues/6
+
+## Screenshot bằng chứng (Newman Failed Tests)
+
+![Actual B-029 Newman Failed Tests report](../evidence/api-b/runs/1796764056746-6168fe43/B-029-report.png)

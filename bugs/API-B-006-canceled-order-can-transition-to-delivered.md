@@ -21,3 +21,7 @@ Actual: `PUT /api/admin/orders/:id/status` với `{"status": "delivered"}` trả
 - Related failed cases: `B-041` (nhóm cùng root cause, không cộng dồn số bug).
 
 GitHub Issue: https://github.com/vhthawng/software-testing-hw06/issues/8
+
+## Screenshot bằng chứng (Newman Failed Tests)
+
+![Actual B-041 Newman Failed Tests report](../evidence/api-b/runs/1796764056746-6168fe43/B-041-report.png)

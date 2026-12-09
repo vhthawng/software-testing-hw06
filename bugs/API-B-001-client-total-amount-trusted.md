@@ -21,3 +21,7 @@ Actual: POST `/api/checkout` trả HTTP 200 `{"message":"Checkout successful","o
 - Related failed cases: `B-004, B-005, B-006, B-007, B-008, B-009, B-010, B-011, B-012, B-019, B-022, B-034, B-050` (nhóm cùng root cause, không cộng dồn số bug).
 
 GitHub Issue: https://github.com/vhthawng/software-testing-hw06/issues/3
+
+## Screenshot bằng chứng (Newman Failed Tests)
+
+![Actual B-004 Newman Failed Tests report](../evidence/api-b/runs/1796764056746-6168fe43/B-004-report.png)

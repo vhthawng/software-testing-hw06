@@ -20,3 +20,7 @@ Actual: `PUT /api/products/:id` trả HTTP 200 và lưu nguyên `category_id` kh
 - Related failed cases: `C-020, C-021, C-022, C-023, C-045, C-046, C-048`.
 
 GitHub Issue: https://github.com/vhthawng/software-testing-hw06/issues/14
+
+## Screenshot bằng chứng (Newman Failed Tests)
+
+![Actual C-020 Newman Failed Tests report](../evidence/api-c/runs/1796765725143-60ee21fb/C-020-report.png)

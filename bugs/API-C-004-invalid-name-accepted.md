@@ -20,3 +20,7 @@ Actual: `PUT /api/products/:id` trả HTTP 200 và lưu nguyên chuỗi 256 ký 
 - Related failed cases: `C-004, C-005, C-007, C-008`.
 
 GitHub Issue: https://github.com/vhthawng/software-testing-hw06/issues/13
+
+## Screenshot bằng chứng (Newman Failed Tests)
+
+![Actual C-004 Newman Failed Tests report](../evidence/api-c/runs/1796765725143-60ee21fb/C-004-report.png)

@@ -20,3 +20,7 @@ Actual: `PUT /api/admin/orders/:id/status` trả HTTP 200 `{"message":"Order sta
 - Related failed cases: `B-030` (nhóm cùng root cause, không cộng dồn số bug).
 
 GitHub Issue: https://github.com/vhthawng/software-testing-hw06/issues/5
+
+## Screenshot bằng chứng (Newman Failed Tests)
+
+![Actual B-030 Newman Failed Tests report](../evidence/api-b/runs/1796764056746-6168fe43/B-030-report.png)
