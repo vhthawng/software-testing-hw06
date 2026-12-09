@@ -24,7 +24,7 @@ Nguồn: [2026.HW06.API Testing_En.pdf](../2026.HW06.API%20Testing_En.pdf), đ�
 | HW06-14 | Mọi request có `X-Student-Id` — §6.4 | 1/3.5/4 — AI thiết lập, HUMAN xác nhận | Pre-request script gắn `X-Student-Id: 23120355` trên mọi request + log Postman CLI | **Đạt** |
 | HW06-15 | Ảnh console thật từ pre-request script chứng minh header — §11 | 3.5/5 — HUMAN | `evidence/postman-console-x-student-id.png` hiển thị `X-Student-Id: 23120355` | **Đạt** |
 | HW06-16 | Newman output thật, hostname khớp deployment; localhost hợp lệ — §11 | 3.5/4 — AI tạo qua chạy thật, HUMAN review | `evidence/full-suite/runs/1796766658278-faa9150c/` (`http://127.0.0.1:3000`) | **Đạt** |
-| HW06-17 | Bug thật ghi Markdown và GitHub Issues, mỗi issue có ảnh — §6.5 | 3.6/5 — AI tái hiện/soạn, HUMAN review/chụp | `BUG-REPORT.md`, `bugs/API-*-*.md`, GitHub Issues `#1`–`#15` | **Đã có 15 issues + Markdown** (`#1`–`#2` đã có ảnh; `#3`–`#15` chờ SV bổ sung ảnh) |
+| HW06-17 | Bug thật ghi Markdown và GitHub Issues, mỗi issue có ảnh — §6.5 | 3.6/5 — AI tái hiện/soạn, HUMAN review/chụp | `BUG-REPORT.md/.pdf`, `bugs/API-*-*.md`, `bugs/screenshots/*`, GitHub Issues `#1`–`#15` (15/15 issues đính kèm ảnh Newman) | **Đạt** |
 | HW06-18 | Dùng nhiều tính năng Postman phù hợp và liệt kê thực tế — §6 | 1/3/4 — AI + HUMAN | `docs/POSTMAN-FEATURES.md` (9 tính năng có bằng chứng, gồm data-driven `iterationData`) | **Đạt** |
 | HW06-19 | Tích hợp API tests vào CI/CD — §6 | 3/4 — AI + HUMAN | `.github/workflows/api-tests.yml` chạy SUT cô lập + Newman + upload artifact | **Đạt** |
 | HW06-20 | Hai commit/run mẫu: all-pass và một case fail — §6 | 3 — HUMAN/AI | Run xanh `48114952562` (`5bedead`, 2 pass); run đỏ `48115249862` (`bdae8c7`, 2 pass + 1 fail) | **Đạt** |

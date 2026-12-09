@@ -8,8 +8,6 @@
   - **High:** 4 lỗi (`API-B-002`, `API-B-003`, `API-B-004`, `API-C-003`)
   - **Medium:** 7 lỗi (`API-A-001`, `API-B-005`, `API-B-006`, `API-B-007`, `API-C-004`, `API-C-005`, `API-C-006`)
 
-> **Lưu ý về ảnh chụp màn hình trên GitHub Issues:** Issues `#1` và `#2` đã đính kèm ảnh chụp report Newman thực tế; các issues `#3`–`#15` hiện đã có đầy đủ bước tái hiện, payload, expected/actual, mã nguồn/trace đối chiếu và link báo cáo Newman HTML/JSON trên `main`. Sinh viên bổ sung ảnh chụp màn hình vào từng issue `#3`–`#15` trước khi đóng gói nộp Moodle để đáp ứng đầy đủ §6.5 và §14.
-
 ---
 
 ## 1. Bảng tổng hợp 15 nhóm lỗi
@@ -68,3 +66,41 @@ Một kết quả nổi bật của quy trình cộng tác HUMAN–AI trong HW06
 - **`API-C-004` (Medium — [Issue #13](https://github.com/vhthawng/software-testing-hw06/issues/13)):** Chấp nhận tên sản phẩm rỗng, `null`, thiếu trường hoặc vượt quá 255 ký tự (FR-15 yêu cầu `1..255` ký tự). Chi tiết: [bugs/API-C-004-invalid-name-accepted.md](bugs/API-C-004-invalid-name-accepted.md).
 - **`API-C-005` (Medium — [Issue #14](https://github.com/vhthawng/software-testing-hw06/issues/14)):** Không kiểm tra tính hợp lệ và toàn vẹn tham chiếu của `category_id` (chấp nhận ID không tồn tại, danh mục đã xóa `C-048`, `0`, `-1`, `null`, thiếu trường và chuỗi `"abc"`). Chi tiết: [bugs/API-C-005-invalid-category-id-accepted.md](bugs/API-C-005-invalid-category-id-accepted.md).
 - **`API-C-006` (Medium — [Issue #15](https://github.com/vhthawng/software-testing-hw06/issues/15)):** `GET /api/products/:id` trả trường `price` ở kiểu `string` cho sản phẩm có ID chẵn nhưng kiểu `number` cho sản phẩm có ID lẻ, phá vỡ tính nhất quán contract dữ liệu phía client. Chi tiết: [bugs/API-C-006-get-product-price-type-inconsistency.md](bugs/API-C-006-get-product-price-type-inconsistency.md).
+
+---
+
+## 4. Ảnh chụp trang GitHub Issues & Danh mục ảnh bằng chứng (15/15 Issues)
+
+Toàn bộ 15 GitHub Issues (`#1`–`#15`) đều đã đính kèm ảnh chụp màn hình Newman HTML report thực tế (mở rộng chi tiết assertion lỗi) trên repository công khai https://github.com/vhthawng/software-testing-hw06/issues.
+
+### 4.1. Trang danh sách GitHub Issues (`#1`–`#15`)
+
+![Danh sách 15 GitHub Issues (#1–#15) trên vhthawng/software-testing-hw06](bugs/screenshots/github-issues-list.png)
+
+### 4.2. Ảnh chụp minh họa các GitHub Issue chi tiết kèm bằng chứng Newman
+
+![GitHub Issue #3 (API-B-001 Critical — tin total_amount từ client) kèm ảnh Newman Failed Tests](bugs/screenshots/github-issue-3-api-b-001.png)
+
+![GitHub Issue #11 (API-C-002 Critical DoS — crash backend server.js:162) kèm ảnh Newman Failed Tests](bugs/screenshots/github-issue-11-api-c-002.png)
+
+![GitHub Issue #15 (API-C-006 — bất nhất kiểu price ID chẵn/lẻ phát hiện qua Human Audit) kèm ảnh Newman Failed Tests](bugs/screenshots/github-issue-15-api-c-006.png)
+
+### 4.3. Truy vết ảnh bằng chứng cho từng Issue (`#1`–`#15`)
+
+| Issue | Bug ID | Case đại diện | Ảnh chụp Newman report đính kèm trên GitHub Issue & trong repo |
+|---|---|---|---|
+| [#1](https://github.com/vhthawng/software-testing-hw06/issues/1) | `API-A-001` | `A-002` | [A-002-report.png](evidence/api-a/runs/1796749499791-b1bb8112/A-002-report.png) |
+| [#2](https://github.com/vhthawng/software-testing-hw06/issues/2) | `API-A-002` | `A-030` | [A-030-report.png](evidence/api-a/runs/1796750099615-d7cbc5b0/A-030-report.png) |
+| [#3](https://github.com/vhthawng/software-testing-hw06/issues/3) | `API-B-001` | `B-004` | [B-004-report.png](evidence/api-b/runs/1796764056746-6168fe43/B-004-report.png) |
+| [#4](https://github.com/vhthawng/software-testing-hw06/issues/4) | `API-B-002` | `B-001` | [B-001-report.png](evidence/api-b/runs/1796764056746-6168fe43/B-001-report.png) |
+| [#5](https://github.com/vhthawng/software-testing-hw06/issues/5) | `API-B-003` | `B-030` | [B-030-report.png](evidence/api-b/runs/1796764056746-6168fe43/B-030-report.png) |
+| [#6](https://github.com/vhthawng/software-testing-hw06/issues/6) | `API-B-004` | `B-029` | [B-029-report.png](evidence/api-b/runs/1796764056746-6168fe43/B-029-report.png) |
+| [#7](https://github.com/vhthawng/software-testing-hw06/issues/7) | `API-B-005` | `B-039` | [B-039-report.png](evidence/api-b/runs/1796764056746-6168fe43/B-039-report.png) |
+| [#8](https://github.com/vhthawng/software-testing-hw06/issues/8) | `API-B-006` | `B-041` | [B-041-report.png](evidence/api-b/runs/1796764056746-6168fe43/B-041-report.png) |
+| [#9](https://github.com/vhthawng/software-testing-hw06/issues/9) | `API-B-007` | `B-047` | [B-047-report.png](evidence/api-b/runs/1796764056746-6168fe43/B-047-report.png) |
+| [#10](https://github.com/vhthawng/software-testing-hw06/issues/10) | `API-C-001` | `C-029` | [C-029-report.png](evidence/api-c/runs/1796765725143-60ee21fb/C-029-report.png) |
+| [#11](https://github.com/vhthawng/software-testing-hw06/issues/11) | `API-C-002` | `C-016` | [C-016-report.png](evidence/api-c/runs/1796765725143-60ee21fb/C-016-report.png) |
+| [#12](https://github.com/vhthawng/software-testing-hw06/issues/12) | `API-C-003` | `C-011` | [C-011-report.png](evidence/api-c/runs/1796765725143-60ee21fb/C-011-report.png) |
+| [#13](https://github.com/vhthawng/software-testing-hw06/issues/13) | `API-C-004` | `C-004` | [C-004-report.png](evidence/api-c/runs/1796765725143-60ee21fb/C-004-report.png) |
+| [#14](https://github.com/vhthawng/software-testing-hw06/issues/14) | `API-C-005` | `C-020` | [C-020-report.png](evidence/api-c/runs/1796765725143-60ee21fb/C-020-report.png) |
+| [#15](https://github.com/vhthawng/software-testing-hw06/issues/15) | `API-C-006` | `C-044` | [C-044-report.png](evidence/api-c/runs/1796765725143-60ee21fb/C-044-report.png) |

@@ -200,7 +200,7 @@ Trong HW06, AI giúp tăng tốc phân tích đặc tả và tạo khung 132 tes
 | CI/CD Report + 2 sample runs + Full suite run | `docs/CI-REPORT.md`, `docs/CI-REPORT.pdf`, `evidence/ci/*` | Hoàn tất |
 | Excel Test Cases & Test Summary | `HW06-Test-Cases-and-Summary.xlsx` | Hoàn tất (6 sheets, 151 cases, công thức khớp raw data) |
 | AI Test-Generator Diagram + Pseudocode + Skills | `test-diagram.png`, `test-diagram.excalidraw`, `docs/generator-pseudocode.md`, `.agents/skills/*` | Hoàn tất |
-| Bug Report + GitHub Issues | `BUG-REPORT.md`, `BUG-REPORT.pdf`, `bugs/*.md`, Issues `#1`–`#15` | Hoàn tất báo cáo & 15 Issues |
+| Bug Report + GitHub Issues | `BUG-REPORT.md`, `BUG-REPORT.pdf`, `bugs/*.md`, `bugs/screenshots/*`, Issues `#1`–`#15` | Hoàn tất (15/15 Issues kèm ảnh Newman & ảnh trang GitHub Issues) |
 | AI Critique + AI Audit Report (Markdown + PDF) | `AI-Critique.md/.pdf`, `AI-Audit-Report.md/.pdf`, `audit-evidence/*` | Hoàn tất (41/41 artifacts đã gắn verdict, AI Critique 279 từ) |
 | Git Commit Log (text) | `git-commit-log.txt` | Hoàn tất |
 | README có Test Summary & Self-Assessment | `README.md` | Hoàn tất (tự chấm 100/100) |
