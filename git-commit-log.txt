@@ -1,3 +1,63 @@
+commit 54fd6ed1798f3d2f5dcc07bc666f0ab72126fbae
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 07:34:59 +0700
+
+    docs(bugs): embed GitHub Issues screenshots in BUG-REPORT, remove TODO note and export PDF
+
+ BUG-REPORT.md                                  |  40 +++++++++++++++++++++++--
+ BUG-REPORT.pdf                                 | Bin 341010 -> 1013583 bytes
+ REPORT.md                                      |   2 +-
+ REPORT.pdf                                     | Bin 920377 -> 921120 bytes
+ bugs/screenshots/github-issue-11-api-c-002.png | Bin 0 -> 167193 bytes
+ bugs/screenshots/github-issue-15-api-c-006.png | Bin 0 -> 184559 bytes
+ bugs/screenshots/github-issue-3-api-b-001.png  | Bin 0 -> 201795 bytes
+ bugs/screenshots/github-issues-list.png        | Bin 0 -> 232484 bytes
+ docs/requirements-checklist.md                 |   2 +-
+ 9 files changed, 40 insertions(+), 4 deletions(-)
+
+commit bd913235d1c4553216822b5885dd4caa53e864b3
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 07:31:48 +0700
+
+    docs(bugs): add Newman failure screenshots for Issues #3-#15 and link in bugs/*.md
+
+ bugs/API-B-001-client-total-amount-trusted.md           |   4 ++++
+ bugs/API-B-002-cart-not-cleared-after-checkout.md       |   4 ++++
+ bugs/API-B-003-admin-order-status-missing-role-check.md |   4 ++++
+ bugs/API-B-004-order-detail-idor-missing-ownership.md   |   4 ++++
+ bugs/API-B-005-user-can-cancel-shipping-order.md        |   4 ++++
+ ...-B-006-canceled-order-can-transition-to-delivered.md |   4 ++++
+ bugs/API-B-007-cart-duplicate-item-not-merged.md        |   4 ++++
+ bugs/API-C-001-missing-auth-and-admin-role-check.md     |   4 ++++
+ bugs/API-C-002-null-price-crashes-backend-server.md     |   4 ++++
+ bugs/API-C-003-invalid-price-accepted.md                |   4 ++++
+ bugs/API-C-004-invalid-name-accepted.md                 |   4 ++++
+ bugs/API-C-005-invalid-category-id-accepted.md          |   4 ++++
+ bugs/API-C-006-get-product-price-type-inconsistency.md  |   4 ++++
+ .../api-b/runs/1796764056746-6168fe43/B-001-report.png  | Bin 0 -> 34167 bytes
+ .../api-b/runs/1796764056746-6168fe43/B-004-report.png  | Bin 0 -> 53586 bytes
+ .../api-b/runs/1796764056746-6168fe43/B-029-report.png  | Bin 0 -> 35901 bytes
+ .../api-b/runs/1796764056746-6168fe43/B-030-report.png  | Bin 0 -> 56011 bytes
+ .../api-b/runs/1796764056746-6168fe43/B-039-report.png  | Bin 0 -> 55026 bytes
+ .../api-b/runs/1796764056746-6168fe43/B-041-report.png  | Bin 0 -> 53426 bytes
+ .../api-b/runs/1796764056746-6168fe43/B-047-report.png  | Bin 0 -> 54982 bytes
+ .../api-c/runs/1796765725143-60ee21fb/C-004-report.png  | Bin 0 -> 55124 bytes
+ .../api-c/runs/1796765725143-60ee21fb/C-011-report.png  | Bin 0 -> 52100 bytes
+ .../api-c/runs/1796765725143-60ee21fb/C-016-report.png  | Bin 0 -> 58336 bytes
+ .../api-c/runs/1796765725143-60ee21fb/C-020-report.png  | Bin 0 -> 54138 bytes
+ .../api-c/runs/1796765725143-60ee21fb/C-029-report.png  | Bin 0 -> 55041 bytes
+ .../api-c/runs/1796765725143-60ee21fb/C-044-report.png  | Bin 0 -> 40328 bytes
+ 26 files changed, 52 insertions(+)
+
+commit 8ee3d8e4747105e789d7855afd1048e293bca933
+Author: vhthawng <vohuuthangwork@gmail.com>
+Date:   2026-12-09 07:18:37 +0700
+
+    docs(final): update git-commit-log.txt before packaging
+
+ git-commit-log.txt | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+
 commit 209aaeb758ca1afa7c08f91b87bc30958a09a554
 Author: vhthawng <vohuuthangwork@gmail.com>
 Date:   2026-12-09 07:18:35 +0700
